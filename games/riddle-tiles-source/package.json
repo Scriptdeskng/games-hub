@@ -1,0 +1,12 @@
+{
+  "name": "riddle-tiles",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Riddle Tiles - HTML5 game for Vuma Games",
+  "scripts": {
+    "build": "sh build.sh"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

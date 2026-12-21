@@ -1,0 +1,327 @@
+{
+ "summit": 1,
+ "id": "wordbunch",
+ "name": "Word Bunch",
+ "version": "1.0.0",
+ "resolution": [
+  1080,
+  1920
+ ],
+ "orientation": "portrait",
+ "startScene": "menu",
+ "main": "scripts/main.js",
+ "styles": "styles.css",
+ "themeColor": "#3d8dff",
+ "defaultFont": "Tajawal",
+ "fonts": [
+  {
+   "family": "Tajawal",
+   "file": "assets/fonts/Tajawal-Black.woff2",
+   "weight": 900
+  },
+  {
+   "family": "TajawalXB",
+   "file": "assets/fonts/Tajawal-ExtraBold.woff2"
+  }
+ ],
+ "page": {
+  "color": "#58aef5"
+ },
+ "display": {
+  "scaleMode": "expand",
+  "letterbox": "#58aef5",
+  "fitVisible": true
+ },
+ "dimColor": "#0b2a5cb8",
+ "buttonSound": "click",
+ "devConsole": false,
+ "save": {
+  "key": "wordbunch_save_v1",
+  "defaults": {
+   "level": 1,
+   "coins": 150,
+   "total": 0,
+   "best": {},
+   "bestPts": {},
+   "sound": true,
+   "music": true,
+   "seenGuide": false
+  },
+  "keepOnReset": [
+   "sound",
+   "music",
+   "coins",
+   "total",
+   "seenGuide"
+  ]
+ },
+ "audio": {
+  "base": "assets/audio/",
+  "sfx": {
+   "click": "button_click.mp3",
+   "popup": "booster_click.mp3",
+   "close": "closebuttonclick.mp3",
+   "merge": "words_in_group_merge.mp3",
+   "correct": "answer_correct.mp3",
+   "wrong": "answer_incorrect.mp3",
+   "bonus": "bonus.mp3",
+   "bonus2": "bonus_sound.mp3",
+   "booster": "booster_click.mp3",
+   "hint": "buttonhintclick.mp3",
+   "warn": "warningmessageshow.mp3",
+   "fail": "fail_screen.mp3"
+  },
+  "volumes": {
+   "click": 0.55,
+   "popup": 0.45,
+   "merge": 0.8,
+   "correct": 0.65,
+   "wrong": 0.6,
+   "bonus": 0.7,
+   "bonus2": 0.7,
+   "warn": 0.55,
+   "fail": 0.7
+  },
+  "music": {
+   "main": {
+    "file": "music.mp3",
+    "duration": 60.0294
+   }
+  },
+  "musicVolume": 0.28
+ },
+ "fx": {
+  "sparkle": "assets/fx/spark.png"
+ },
+ "portals": {
+  "active": "vuma",
+  "targets": {
+   "vuma": {
+    "type": "vuma",
+    "score": true,
+    "lives": {
+     "lifeCost": 60,
+     "pointCost": 100
+    }
+   }
+  }
+ },
+ "skins": {
+  "white": {
+   "nine": "assets/ui/tile.png",
+   "slice": [
+    72,
+    76,
+    80,
+    74
+   ],
+   "border": [
+    36,
+    38,
+    40,
+    37
+   ],
+   "textStyle": "btnWhite"
+  },
+  "blue": {
+   "nine": "assets/ui/tile_blue.png",
+   "slice": [
+    72,
+    76,
+    80,
+    74
+   ],
+   "border": [
+    36,
+    38,
+    40,
+    37
+   ],
+   "textStyle": "btnBlue"
+  },
+  "green": {
+   "nine": "assets/ui/tile_green.png",
+   "slice": [
+    72,
+    76,
+    80,
+    74
+   ],
+   "border": [
+    36,
+    38,
+    40,
+    37
+   ],
+   "textStyle": "btnGreen"
+  },
+  "orange": {
+   "nine": "assets/ui/tile_orange.png",
+   "slice": [
+    72,
+    76,
+    80,
+    74
+   ],
+   "border": [
+    36,
+    38,
+    40,
+    37
+   ],
+   "textStyle": "btnOrange"
+  },
+  "pink": {
+   "nine": "assets/ui/tile_pink.png",
+   "slice": [
+    72,
+    76,
+    80,
+    74
+   ],
+   "border": [
+    36,
+    38,
+    40,
+    37
+   ],
+   "textStyle": "btnPink"
+  },
+  "gold": {
+   "nine": "assets/ui/tile_gold.png",
+   "slice": [
+    72,
+    76,
+    80,
+    74
+   ],
+   "border": [
+    36,
+    38,
+    40,
+    37
+   ],
+   "textStyle": "btnGold"
+  },
+  "red": {
+   "nine": "assets/ui/tile_red.png",
+   "slice": [
+    72,
+    76,
+    80,
+    74
+   ],
+   "border": [
+    36,
+    38,
+    40,
+    37
+   ],
+   "textStyle": "btnPink"
+  },
+  "roundBlue": {
+   "sprite": "assets/ui/circle_blue.png",
+   "textStyle": "btnBlue"
+  },
+  "roundOrange": {
+   "sprite": "assets/ui/circle_orange.png",
+   "textStyle": "btnOrange"
+  },
+  "roundWhite": {
+   "sprite": "assets/ui/circle_white.png",
+   "textStyle": "btnWhite"
+  },
+  "plain": {
+   "textStyle": "btnWhite"
+  }
+ },
+ "textStyles": {
+  "title": {
+   "font": "Tajawal",
+   "size": 84,
+   "color": "#ffffff",
+   "wrap": false,
+   "shadow": "0 6px 0 #1b4f9c, 0 0 4px #1b4f9c"
+  },
+  "head": {
+   "font": "Tajawal",
+   "size": 60,
+   "color": "#2a4a7f",
+   "wrap": false
+  },
+  "headW": {
+   "font": "Tajawal",
+   "size": 58,
+   "color": "#ffffff",
+   "wrap": false,
+   "shadow": "0 4px 0 #1b4f9c"
+  },
+  "body": {
+   "font": "Tajawal",
+   "size": 38,
+   "color": "#3d5a86",
+   "wrap": true,
+   "lineHeight": 1.2
+  },
+  "small": {
+   "font": "Tajawal",
+   "size": 30,
+   "color": "#5d78a3",
+   "wrap": false
+  },
+  "hud": {
+   "font": "Tajawal",
+   "size": 46,
+   "color": "#2a4a7f",
+   "wrap": false
+  },
+  "hudW": {
+   "font": "Tajawal",
+   "size": 44,
+   "color": "#ffffff",
+   "wrap": false,
+   "shadow": "0 3px 0 #1b4f9c"
+  },
+  "btnWhite": {
+   "font": "Tajawal",
+   "size": 50,
+   "color": "#2f6fd6",
+   "wrap": false
+  },
+  "btnBlue": {
+   "font": "Tajawal",
+   "size": 54,
+   "color": "#ffffff",
+   "wrap": false,
+   "shadow": "0 4px 0 #1e5fc0"
+  },
+  "btnGreen": {
+   "font": "Tajawal",
+   "size": 54,
+   "color": "#ffffff",
+   "wrap": false,
+   "shadow": "0 4px 0 #1d8a3c"
+  },
+  "btnOrange": {
+   "font": "Tajawal",
+   "size": 50,
+   "color": "#ffffff",
+   "wrap": false,
+   "shadow": "0 4px 0 #c46a10"
+  },
+  "btnPink": {
+   "font": "Tajawal",
+   "size": 50,
+   "color": "#ffffff",
+   "wrap": false,
+   "shadow": "0 4px 0 #c23a62"
+  },
+  "btnGold": {
+   "font": "Tajawal",
+   "size": 50,
+   "color": "#ffffff",
+   "wrap": false,
+   "shadow": "0 4px 0 #c0861a"
+  }
+ }
+}

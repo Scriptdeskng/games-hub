@@ -1,0 +1,722 @@
+[
+{
+"q": "TWO HEADS ARE BETTER THAN ONE",
+"by": "Proverb",
+"cat": "Friendship"
+},
+{
+"q": "ALL THAT GLITTERS IS NOT GOLD",
+"by": "William Shakespeare",
+"cat": "Wealth"
+},
+{
+"q": "WHAT WE THINK, WE BECOME",
+"by": "Proverb",
+"cat": "GreatMinds"
+},
+{
+"q": "LOST TIME IS NEVER FOUND AGAIN",
+"by": "Benjamin Franklin",
+"cat": "Time"
+},
+{
+"q": "HOPE IS A WAKING DREAM",
+"by": "Aristotle",
+"cat": "Dreams"
+},
+{
+"q": "BETTER LATE THAN NEVER",
+"by": "Proverb",
+"cat": "Time"
+},
+{
+"q": "WELL BEGUN IS HALF DONE",
+"by": "Aristotle",
+"cat": "GreatMinds"
+},
+{
+"q": "ROME WAS NOT BUILT IN A DAY",
+"by": "Proverb",
+"cat": "Proverbs"
+},
+{
+"q": "TIME IS MONEY",
+"by": "Benjamin Franklin",
+"cat": "Time"
+},
+{
+"q": "WHATEVER YOU ARE, BE A GOOD ONE",
+"by": "Abraham Lincoln",
+"cat": "Life"
+},
+{
+"q": "LAUGHTER IS SUNSHINE IN A HOUSE",
+"by": "William Makepeace Thackeray",
+"cat": "Humor"
+},
+{
+"q": "TOO MANY COOKS SPOIL THE BROTH",
+"by": "Proverb",
+"cat": "Food"
+},
+{
+"q": "LAUGHTER IS THE BEST MEDICINE",
+"by": "Proverb",
+"cat": "Humor"
+},
+{
+"q": "OUR DOUBTS ARE TRAITORS",
+"by": "William Shakespeare",
+"cat": "Hope"
+},
+{
+"q": "HE WHO IS BRAVE IS FREE",
+"by": "Seneca",
+"cat": "Hope"
+},
+{
+"q": "SLOW AND STEADY WINS THE RACE",
+"by": "Aesop",
+"cat": "Proverbs"
+},
+{
+"q": "EVERY CLOUD HAS A SILVER LINING",
+"by": "Proverb",
+"cat": "Hope"
+},
+{
+"q": "LOVE CONQUERS ALL",
+"by": "Virgil",
+"cat": "Love"
+},
+{
+"q": "BREVITY IS THE SOUL OF WIT",
+"by": "William Shakespeare",
+"cat": "Humor"
+},
+{
+"q": "KNOWLEDGE IS POWER",
+"by": "Francis Bacon",
+"cat": "Knowledge"
+},
+{
+"q": "LET SLEEPING DOGS LIE",
+"by": "Proverb",
+"cat": "Pets"
+},
+{
+"q": "FORTUNE FAVORS THE BOLD",
+"by": "Virgil",
+"cat": "Hope"
+},
+{
+"q": "HUNGER IS THE BEST SAUCE",
+"by": "Proverb",
+"cat": "Food"
+},
+{
+"q": "TO TRAVEL IS TO LIVE",
+"by": "Hans Christian Andersen",
+"cat": "Travel"
+},
+{
+"q": "THE EARLY BIRD CATCHES THE WORM",
+"by": "Proverb",
+"cat": "Proverbs"
+},
+{
+"q": "THE EARTH LAUGHS IN FLOWERS",
+"by": "Ralph Waldo Emerson",
+"cat": "Plants"
+},
+{
+"q": "THERE IS NO PLACE LIKE HOME",
+"by": "Proverb",
+"cat": "Life"
+},
+{
+"q": "TRUTH WILL COME TO LIGHT",
+"by": "William Shakespeare",
+"cat": "Truth"
+},
+{
+"q": "HONESTY IS THE BEST POLICY",
+"by": "Proverb",
+"cat": "Truth"
+},
+{
+"q": "LOVE IS PATIENT, LOVE IS KIND",
+"by": "Proverb",
+"cat": "Love"
+},
+{
+"q": "PRACTICE MAKES PERFECT",
+"by": "Proverb",
+"cat": "Proverbs"
+},
+{
+"q": "WHILE WE TEACH, WE LEARN",
+"by": "Seneca",
+"cat": "Knowledge"
+},
+{
+"q": "A PENNY SAVED IS A PENNY EARNED",
+"by": "Benjamin Franklin",
+"cat": "Wealth"
+},
+{
+"q": "HAPPINESS DEPENDS UPON OURSELVES",
+"by": "Aristotle",
+"cat": "TrueHappiness"
+},
+{
+"q": "ACTIONS SPEAK LOUDER THAN WORDS",
+"by": "Proverb",
+"cat": "Proverbs"
+},
+{
+"q": "WHERE WORDS FAIL, MUSIC SPEAKS",
+"by": "Hans Christian Andersen",
+"cat": "Music"
+},
+{
+"q": "WHERE THERE IS LOVE THERE IS LIFE",
+"by": "Proverb",
+"cat": "Love"
+},
+{
+"q": "WHEREVER YOU GO, GO WITH ALL YOUR HEART",
+"by": "Confucius",
+"cat": "Life"
+},
+{
+"q": "GRATITUDE IS THE PARENT OF ALL VIRTUES",
+"by": "Cicero",
+"cat": "TrueHappiness"
+},
+{
+"q": "THE ONLY WAY TO HAVE A FRIEND IS TO BE ONE",
+"by": "Ralph Waldo Emerson",
+"cat": "Friendship"
+},
+{
+"q": "MUSIC GIVES A SOUL TO THE UNIVERSE",
+"by": "Plato",
+"cat": "Music"
+},
+{
+"q": "SILENCE IS A SOURCE OF GREAT STRENGTH",
+"by": "Lao Tzu",
+"cat": "Relaxation"
+},
+{
+"q": "A SMOOTH SEA NEVER MADE A SKILLED SAILOR",
+"by": "Proverb",
+"cat": "Sea"
+},
+{
+"q": "NOTHING IS IMPOSSIBLE TO A WILLING HEART",
+"by": "Proverb",
+"cat": "Hope"
+},
+{
+"q": "THE PEN IS MIGHTIER THAN THE SWORD",
+"by": "Edward Bulwer-Lytton",
+"cat": "Knowledge"
+},
+{
+"q": "BEAUTY IS IN THE EYE OF THE BEHOLDER",
+"by": "Proverb",
+"cat": "Love"
+},
+{
+"q": "WELL DONE IS BETTER THAN WELL SAID",
+"by": "Benjamin Franklin",
+"cat": "Proverbs"
+},
+{
+"q": "ENERGY AND PERSISTENCE CONQUER ALL THINGS",
+"by": "Benjamin Franklin",
+"cat": "Hope"
+},
+{
+"q": "MUSIC IS THE UNIVERSAL LANGUAGE OF MANKIND",
+"by": "Henry Wadsworth Longfellow",
+"cat": "Music"
+},
+{
+"q": "A SNAIL CAN SLEEP FOR THREE YEARS",
+"by": "Fact",
+"cat": "UnknownFacts"
+},
+{
+"q": "I AM A SLOW WALKER, BUT I NEVER WALK BACK",
+"by": "Abraham Lincoln",
+"cat": "Hope"
+},
+{
+"q": "VERY LITTLE IS NEEDED TO MAKE A HAPPY LIFE",
+"by": "Marcus Aurelius",
+"cat": "TrueHappiness"
+},
+{
+"q": "IMAGINATION IS THE EYE OF THE SOUL",
+"by": "Joseph Joubert",
+"cat": "Creativity"
+},
+{
+"q": "WHERE THERE IS A WILL THERE IS A WAY",
+"by": "Proverb",
+"cat": "Hope"
+},
+{
+"q": "TO LIVE IS THE RAREST THING IN THE WORLD",
+"by": "Oscar Wilde",
+"cat": "Life"
+},
+{
+"q": "YOU CANNOT HAVE YOUR CAKE AND EAT IT TOO",
+"by": "Proverb",
+"cat": "Food"
+},
+{
+"q": "ART IS NEVER FINISHED, ONLY ABANDONED",
+"by": "Leonardo da Vinci",
+"cat": "Creativity"
+},
+{
+"q": "QUALITY IS NOT AN ACT, IT IS A HABIT",
+"by": "Aristotle",
+"cat": "GreatMinds"
+},
+{
+"q": "NO GREAT THING IS CREATED SUDDENLY",
+"by": "Epictetus",
+"cat": "Creativity"
+},
+{
+"q": "A FRIEND IS ONE SOUL LIVING IN TWO BODIES",
+"by": "Aristotle",
+"cat": "Friendship"
+},
+{
+"q": "PATIENCE IS BITTER, BUT ITS FRUIT IS SWEET",
+"by": "Aristotle",
+"cat": "Proverbs"
+},
+{
+"q": "BUTTERFLIES TASTE WITH THEIR FEET",
+"by": "Fact",
+"cat": "UnknownFacts"
+},
+{
+"q": "HONEY NEVER SPOILS IF IT IS KEPT SEALED",
+"by": "Fact",
+"cat": "Food"
+},
+{
+"q": "LEARNING NEVER EXHAUSTS THE MIND",
+"by": "Leonardo da Vinci",
+"cat": "Knowledge"
+},
+{
+"q": "LIFE IS A JOURNEY, NOT A DESTINATION",
+"by": "Proverb",
+"cat": "Travel"
+},
+{
+"q": "A FRIEND IN NEED IS A FRIEND INDEED",
+"by": "Proverb",
+"cat": "Friendship"
+},
+{
+"q": "OCTOPUSES HAVE THREE HEARTS AND BLUE BLOOD",
+"by": "Fact",
+"cat": "Sea"
+},
+{
+"q": "AN APPLE A DAY KEEPS THE DOCTOR AWAY",
+"by": "Proverb",
+"cat": "Food"
+},
+{
+"q": "NECESSITY IS THE MOTHER OF INVENTION",
+"by": "Proverb",
+"cat": "Creativity"
+},
+{
+"q": "THE TRUTH IS RARELY PURE AND NEVER SIMPLE",
+"by": "Oscar Wilde",
+"cat": "Truth"
+},
+{
+"q": "LOVE ALL, TRUST A FEW, DO WRONG TO NONE",
+"by": "William Shakespeare",
+"cat": "Love"
+},
+{
+"q": "SIMPLICITY IS THE ULTIMATE SOPHISTICATION",
+"by": "Leonardo da Vinci",
+"cat": "Creativity"
+},
+{
+"q": "MOUNT EVEREST GROWS A FEW MILLIMETRES EVERY YEAR",
+"by": "Fact",
+"cat": "PlanetEarth"
+},
+{
+"q": "THE ONLY TRUE WISDOM IS IN KNOWING YOU KNOW NOTHING",
+"by": "Socrates",
+"cat": "GreatMinds"
+},
+{
+"q": "NATURE DOES NOT HURRY, YET EVERYTHING IS ACCOMPLISHED",
+"by": "Lao Tzu",
+"cat": "PlanetEarth"
+},
+{
+"q": "CATS SPEND ABOUT TWO THIRDS OF THEIR LIVES ASLEEP",
+"by": "Fact",
+"cat": "Pets"
+},
+{
+"q": "TREES TALK TO EACH OTHER THROUGH THEIR ROOTS",
+"by": "Fact",
+"cat": "Plants"
+},
+{
+"q": "DO NOT COUNT YOUR CHICKENS BEFORE THEY HATCH",
+"by": "Aesop",
+"cat": "Proverbs"
+},
+{
+"q": "ADOPT THE PACE OF NATURE: HER SECRET IS PATIENCE",
+"by": "Ralph Waldo Emerson",
+"cat": "PlanetEarth"
+},
+{
+"q": "BAMBOO CAN GROW ALMOST A METRE IN A SINGLE DAY",
+"by": "Fact",
+"cat": "Plants"
+},
+{
+"q": "THE MOON HAS NO AIR, SO THERE IS NO SOUND THERE",
+"by": "Fact",
+"cat": "Space"
+},
+{
+"q": "THE HARDER THE CONFLICT, THE MORE GLORIOUS THE TRIUMPH",
+"by": "Thomas Paine",
+"cat": "Sports"
+},
+{
+"q": "EXPERIENCE IS SIMPLY THE NAME WE GIVE OUR MISTAKES",
+"by": "Oscar Wilde",
+"cat": "Humor"
+},
+{
+"q": "THE SAHARA WAS ONCE GREEN WITH LAKES AND GRASS",
+"by": "Fact",
+"cat": "PlanetEarth"
+},
+{
+"q": "WE KNOW WHAT WE ARE, BUT KNOW NOT WHAT WE MAY BE",
+"by": "William Shakespeare",
+"cat": "Dreams"
+},
+{
+"q": "KNOWING YOURSELF IS THE BEGINNING OF ALL WISDOM",
+"by": "Aristotle",
+"cat": "GreatMinds"
+},
+{
+"q": "DO NOT PUT OFF UNTIL TOMORROW WHAT YOU CAN DO TODAY",
+"by": "Benjamin Franklin",
+"cat": "Time"
+},
+{
+"q": "A JOURNEY OF A THOUSAND MILES BEGINS WITH A SINGLE STEP",
+"by": "Lao Tzu",
+"cat": "Travel"
+},
+{
+"q": "A DAY ON VENUS IS LONGER THAN A YEAR ON VENUS",
+"by": "Fact",
+"cat": "Space"
+},
+{
+"q": "A BOLT OF LIGHTNING CAN LIGHT A TOWN FOR A WHOLE DAY",
+"by": "Fact",
+"cat": "Science"
+},
+{
+"q": "WINTER IS THE TIME FOR COMFORT AND GOOD FOOD",
+"by": "Proverb",
+"cat": "Winter"
+},
+{
+"q": "THE WISE MAN DOES NOT LAY UP HIS OWN TREASURES",
+"by": "Lao Tzu",
+"cat": "Wealth"
+},
+{
+"q": "BE YOURSELF; EVERYONE ELSE IS ALREADY TAKEN",
+"by": "Oscar Wilde",
+"cat": "Life"
+},
+{
+"q": "FRIENDSHIP DOUBLES OUR JOYS AND DIVIDES OUR GRIEFS",
+"by": "Proverb",
+"cat": "Friendship"
+},
+{
+"q": "THE SECRET OF GETTING AHEAD IS GETTING STARTED",
+"by": "Mark Twain",
+"cat": "Life"
+},
+{
+"q": "THE COURSE OF TRUE LOVE NEVER DID RUN SMOOTH",
+"by": "William Shakespeare",
+"cat": "Love"
+},
+{
+"q": "GO CONFIDENTLY IN THE DIRECTION OF YOUR DREAMS",
+"by": "Henry David Thoreau",
+"cat": "Dreams"
+},
+{
+"q": "BANANAS ARE BERRIES, BUT STRAWBERRIES ARE NOT",
+"by": "Fact",
+"cat": "Food"
+},
+{
+"q": "AN INVESTMENT IN KNOWLEDGE PAYS THE BEST INTEREST",
+"by": "Benjamin Franklin",
+"cat": "Wealth"
+},
+{
+"q": "WATER EXPANDS WHEN IT FREEZES, WHICH IS WHY ICE FLOATS",
+"by": "Fact",
+"cat": "Science"
+},
+{
+"q": "THE EIFFEL TOWER GROWS TALLER IN SUMMER HEAT",
+"by": "Fact",
+"cat": "UnknownFacts"
+},
+{
+"q": "BEING DEEPLY LOVED BY SOMEONE GIVES YOU STRENGTH",
+"by": "Lao Tzu",
+"cat": "Love"
+},
+{
+"q": "A GOOD LAUGH AND A LONG SLEEP ARE THE BEST CURES",
+"by": "Proverb",
+"cat": "Relaxation"
+},
+{
+"q": "A GROUP OF FLAMINGOS IS CALLED A FLAMBOYANCE",
+"by": "Fact",
+"cat": "UnknownFacts"
+},
+{
+"q": "A ROOM WITHOUT BOOKS IS LIKE A BODY WITHOUT A SOUL",
+"by": "Cicero",
+"cat": "Knowledge"
+},
+{
+"q": "HEAVEN IS UNDER OUR FEET AS WELL AS OVER OUR HEADS",
+"by": "Henry David Thoreau",
+"cat": "PlanetEarth"
+},
+{
+"q": "NOTHING GREAT WAS EVER ACHIEVED WITHOUT ENTHUSIASM",
+"by": "Ralph Waldo Emerson",
+"cat": "Creativity"
+},
+{
+"q": "THE BEGINNING IS THE MOST IMPORTANT PART OF THE WORK",
+"by": "Plato",
+"cat": "GreatMinds"
+},
+{
+"q": "YOUR HEART BEATS ABOUT ONE HUNDRED THOUSAND TIMES A DAY",
+"by": "Fact",
+"cat": "Science"
+},
+{
+"q": "SEA OTTERS HOLD HANDS WHILE THEY SLEEP SO THEY DO NOT DRIFT APART",
+"by": "Fact",
+"cat": "Sea"
+},
+{
+"q": "WASTE NO MORE TIME ARGUING WHAT A GOOD MAN SHOULD BE. BE ONE",
+"by": "Marcus Aurelius",
+"cat": "Truth"
+},
+{
+"q": "LIFE IS REALLY SIMPLE, BUT WE INSIST ON MAKING IT COMPLICATED",
+"by": "Confucius",
+"cat": "Life"
+},
+{
+"q": "IT DOES NOT MATTER HOW SLOWLY YOU GO AS LONG AS YOU DO NOT STOP",
+"by": "Confucius",
+"cat": "Hope"
+},
+{
+"q": "FIRST SAY TO YOURSELF WHAT YOU WOULD BE; AND THEN DO WHAT YOU HAVE TO DO",
+"by": "Epictetus",
+"cat": "Dreams"
+},
+{
+"q": "ALL OUR DREAMS CAN COME TRUE IF WE HAVE THE COURAGE TO PURSUE THEM",
+"by": "Proverb",
+"cat": "Dreams"
+},
+{
+"q": "SATURN COULD FLOAT IN WATER BECAUSE IT IS SO LIGHT FOR ITS SIZE",
+"by": "Fact",
+"cat": "Space"
+},
+{
+"q": "THE SUN IS A STAR, AND IT IS JUST ONE OF BILLIONS IN OUR GALAXY",
+"by": "Fact",
+"cat": "Space"
+},
+{
+"q": "I HAVE NOT FAILED. I HAVE JUST FOUND TEN THOUSAND WAYS THAT WILL NOT WORK",
+"by": "Thomas Edison",
+"cat": "Science"
+},
+{
+"q": "COURAGE IS RESISTANCE TO FEAR, MASTERY OF FEAR, NOT ABSENCE OF FEAR",
+"by": "Mark Twain",
+"cat": "Hope"
+},
+{
+"q": "A DOG IS THE ONLY THING ON EARTH THAT LOVES YOU MORE THAN HE LOVES HIMSELF",
+"by": "Josh Billings",
+"cat": "Pets"
+},
+{
+"q": "NOTHING IS SOFTER OR MORE FLEXIBLE THAN WATER, YET NOTHING CAN RESIST IT",
+"by": "Lao Tzu",
+"cat": "GreatMinds"
+},
+{
+"q": "LIGHT FROM THE SUN TAKES ABOUT EIGHT MINUTES TO REACH THE EARTH",
+"by": "Fact",
+"cat": "Space"
+},
+{
+"q": "TWENTY YEARS FROM NOW YOU WILL BE MORE DISAPPOINTED BY THE THINGS YOU DID NOT DO",
+"by": "Mark Twain",
+"cat": "Dreams"
+},
+{
+"q": "THE WORLD IS A BOOK, AND THOSE WHO DO NOT TRAVEL READ ONLY ONE PAGE",
+"by": "Saint Augustine",
+"cat": "Travel"
+},
+{
+"q": "ALWAYS FORGIVE YOUR ENEMIES; NOTHING ANNOYS THEM SO MUCH",
+"by": "Oscar Wilde",
+"cat": "Humor"
+},
+{
+"q": "THE OCEAN COVERS MORE THAN SEVENTY PERCENT OF THE EARTH",
+"by": "Fact",
+"cat": "Sea"
+},
+{
+"q": "BE KIND, FOR EVERYONE YOU MEET IS FIGHTING A HARD BATTLE",
+"by": "Ian Maclaren",
+"cat": "Friendship"
+},
+{
+"q": "WEALTH CONSISTS NOT IN HAVING GREAT POSSESSIONS, BUT IN HAVING FEW WANTS",
+"by": "Epictetus",
+"cat": "Wealth"
+},
+{
+"q": "WE ARE ALL IN THE GUTTER, BUT SOME OF US ARE LOOKING AT THE STARS",
+"by": "Oscar Wilde",
+"cat": "Space"
+},
+{
+"q": "LIGHTNING IS ABOUT FIVE TIMES HOTTER THAN THE SURFACE OF THE SUN",
+"by": "Fact",
+"cat": "Science"
+},
+{
+"q": "HE WHO HAS HEALTH HAS HOPE, AND HE WHO HAS HOPE HAS EVERYTHING",
+"by": "Proverb",
+"cat": "Hope"
+},
+{
+"q": "OUR LIFE IS FRITTERED AWAY BY DETAIL. SIMPLIFY, SIMPLIFY",
+"by": "Henry David Thoreau",
+"cat": "Relaxation"
+},
+{
+"q": "CURIOSITY KILLED THE CAT, BUT SATISFACTION BROUGHT IT BACK",
+"by": "Proverb",
+"cat": "Pets"
+},
+{
+"q": "WHENEVER YOU FIND YOURSELF ON THE SIDE OF THE MAJORITY, PAUSE AND REFLECT",
+"by": "Mark Twain",
+"cat": "Truth"
+},
+{
+"q": "IF YOU TELL THE TRUTH, YOU DO NOT HAVE TO REMEMBER ANYTHING",
+"by": "Mark Twain",
+"cat": "Truth"
+},
+{
+"q": "IF YOU HAVE A GARDEN AND A LIBRARY, YOU HAVE EVERYTHING YOU NEED",
+"by": "Cicero",
+"cat": "Plants"
+},
+{
+"q": "JUST LIVING IS NOT ENOUGH. ONE MUST HAVE SUNSHINE, FREEDOM AND A LITTLE FLOWER",
+"by": "Hans Christian Andersen",
+"cat": "Plants"
+},
+{
+"q": "GENIUS IS ONE PERCENT INSPIRATION AND NINETY NINE PERCENT PERSPIRATION",
+"by": "Thomas Edison",
+"cat": "Science"
+},
+{
+"q": "EARLY TO BED AND EARLY TO RISE MAKES A MAN HEALTHY AND WISE",
+"by": "Benjamin Franklin",
+"cat": "Relaxation"
+},
+{
+"q": "LUCK IS WHAT HAPPENS WHEN PREPARATION MEETS OPPORTUNITY",
+"by": "Seneca",
+"cat": "Wealth"
+},
+{
+"q": "IT IS NOT WHETHER YOU WIN OR LOSE, IT IS HOW YOU PLAY THE GAME",
+"by": "Proverb",
+"cat": "Sports"
+},
+{
+"q": "KINDNESS IS THE LANGUAGE WHICH THE DEAF CAN HEAR AND THE BLIND CAN SEE",
+"by": "Mark Twain",
+"cat": "Friendship"
+},
+{
+"q": "THE HAPPINESS OF YOUR LIFE DEPENDS UPON THE QUALITY OF YOUR THOUGHTS",
+"by": "Marcus Aurelius",
+"cat": "TrueHappiness"
+},
+{
+"q": "SOUND TRAVELS ABOUT FOUR TIMES FASTER IN WATER THAN IN AIR",
+"by": "Fact",
+"cat": "Science"
+}
+]

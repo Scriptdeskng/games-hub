@@ -1,0 +1,264 @@
+{
+ "kind": "popup",
+ "objects": [
+  {
+   "type": "sprite",
+   "id": "bg",
+   "src": "assets/bg/bg_pop.jpg",
+   "x": 0,
+   "y": 0,
+   "w": null,
+   "h": null,
+   "fit": "cover",
+   "anchor": "stretch",
+   "style": {
+    "width": "100%",
+    "height": "100%"
+   }
+  },
+  {
+   "type": "button",
+   "id": "backBtn",
+   "skin": "plain",
+   "x": 30,
+   "y": 40,
+   "w": 130,
+   "h": 130,
+   "onTap": "call:resume",
+   "sound": "close",
+   "icon": {
+    "src": "assets/icons/back.png",
+    "scale": 1
+   }
+  },
+  {
+   "type": "text",
+   "id": "setTitle",
+   "text": "SETTINGS",
+   "x": 140,
+   "y": 150,
+   "w": 800,
+   "h": 120,
+   "textStyle": "title",
+   "size": 92
+  },
+  {
+   "type": "group",
+   "id": "musicRow",
+   "x": 190,
+   "y": 420,
+   "w": 700,
+   "h": 150,
+   "children": [
+    {
+     "type": "sprite",
+     "id": "musicIcon",
+     "src": "assets/icons/music.png",
+     "x": 0,
+     "y": 25,
+     "w": 100,
+     "h": 100,
+     "style": {
+      "filter": "drop-shadow(0 4px 0 #1b4f9c)"
+     }
+    },
+    {
+     "type": "text",
+     "id": "musicLbl",
+     "text": "MUSIC",
+     "x": 130,
+     "y": 30,
+     "w": 260,
+     "h": 90,
+     "textStyle": "headW",
+     "size": 58,
+     "align": "left"
+    },
+    {
+     "type": "button",
+     "id": "musicToggle",
+     "skin": "plain",
+     "x": 450,
+     "y": 20,
+     "w": 250,
+     "h": 110,
+     "onTap": "call:toggleMusic",
+     "sound": "booster",
+     "children": [
+      {
+       "type": "nine",
+       "id": "musicTrack",
+       "src": "assets/ui/tile_green.png",
+       "slice": [
+        72,
+        76,
+        80,
+        74
+       ],
+       "border": [
+        29,
+        30,
+        32,
+        30
+       ],
+       "x": 0,
+       "y": 0,
+       "w": 250,
+       "h": 110
+      },
+      {
+       "type": "sprite",
+       "id": "musicKnob",
+       "src": "assets/ui/circle_white.png",
+       "x": 136,
+       "y": 2,
+       "w": 106,
+       "h": 106
+      },
+      {
+       "type": "text",
+       "id": "musicState",
+       "text": "ON",
+       "x": 30,
+       "y": 22,
+       "w": 110,
+       "h": 66,
+       "textStyle": "btnGreen",
+       "size": 42
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "soundRow",
+   "x": 190,
+   "y": 620,
+   "w": 700,
+   "h": 150,
+   "children": [
+    {
+     "type": "sprite",
+     "id": "soundIcon",
+     "src": "assets/icons/sound.png",
+     "x": 0,
+     "y": 25,
+     "w": 100,
+     "h": 100,
+     "style": {
+      "filter": "drop-shadow(0 4px 0 #1b4f9c)"
+     }
+    },
+    {
+     "type": "text",
+     "id": "soundLbl",
+     "text": "SOUND",
+     "x": 130,
+     "y": 30,
+     "w": 260,
+     "h": 90,
+     "textStyle": "headW",
+     "size": 58,
+     "align": "left"
+    },
+    {
+     "type": "button",
+     "id": "soundToggle",
+     "skin": "plain",
+     "x": 450,
+     "y": 20,
+     "w": 250,
+     "h": 110,
+     "onTap": "call:toggleSound",
+     "sound": "booster",
+     "children": [
+      {
+       "type": "nine",
+       "id": "soundTrack",
+       "src": "assets/ui/tile_green.png",
+       "slice": [
+        72,
+        76,
+        80,
+        74
+       ],
+       "border": [
+        29,
+        30,
+        32,
+        30
+       ],
+       "x": 0,
+       "y": 0,
+       "w": 250,
+       "h": 110
+      },
+      {
+       "type": "sprite",
+       "id": "soundKnob",
+       "src": "assets/ui/circle_white.png",
+       "x": 136,
+       "y": 2,
+       "w": 106,
+       "h": 106
+      },
+      {
+       "type": "text",
+       "id": "soundState",
+       "text": "ON",
+       "x": 30,
+       "y": 22,
+       "w": 110,
+       "h": 66,
+       "textStyle": "btnGreen",
+       "size": 42
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "id": "resetBtn",
+   "skin": "red",
+   "x": 240,
+   "y": 880,
+   "w": 600,
+   "h": 160,
+   "onTap": "call:askReset",
+   "label": {
+    "text": "RESET GAME",
+    "size": 52
+   }
+  },
+  {
+   "type": "button",
+   "id": "homeBtn2",
+   "skin": "blue",
+   "x": 240,
+   "y": 1080,
+   "w": 600,
+   "h": 160,
+   "onTap": "call:pauseHome",
+   "label": {
+    "text": "HOME",
+    "size": 56
+   }
+  },
+  {
+   "type": "button",
+   "id": "resume",
+   "skin": "green",
+   "x": 290,
+   "y": 1500,
+   "w": 500,
+   "h": 170,
+   "onTap": "call:resume",
+   "label": {
+    "text": "\u2039  BACK",
+    "size": 60
+   }
+  }
+ ]
+}

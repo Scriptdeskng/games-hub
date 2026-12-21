@@ -1,0 +1,177 @@
+/* Summit runtime base styles. Every game gets these; its own styles.css is added after.
+   Elements moved by Tweenline never get a CSS transform here (Tweenline owns it): use `translate`, `rotate`, `scale`. */
+html, body { margin: 0; height: 100%; overflow: hidden; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+img { -webkit-user-drag: none; }
+
+.s-stage { position: fixed; left: 50%; top: 50%; transform-origin: 50% 50%; }
+/* taps on empty parts of the game stage reach whatever is behind it (a fullscreen 3D world) */
+.s-game-stage { pointer-events: none; }
+.s-game-stage > .s-screen { pointer-events: auto; }
+/* "passThrough" screens: only their buttons and tappable objects catch taps (e.g. a HUD over a 3D world) */
+.s-game-stage > .s-screen.s-pass, .s-scene.s-pass { pointer-events: none; }
+.s-pass .s-node:not(.s-group):not(.s-textbox), .s-pass .s-tappable { pointer-events: auto; }
+
+.s-game-stage { overflow: hidden; }
+.s-pop-stage { pointer-events: none; z-index: 10; }
+.s-pop-stage > * { pointer-events: auto; }
+.s-pop-stage > .s-fx-top { pointer-events: none; }
+.s-top-stage { pointer-events: none; z-index: 50; }
+.s-brand-bg { position: fixed; inset: 0; z-index: 49; transition: opacity .35s; }
+.s-brand-bg.s-gone { opacity: 0; pointer-events: none; }
+.s-dim { position: fixed; inset: 0; background: #000a; opacity: 0; pointer-events: none; z-index: 5; }
+
+.s-scene { position: absolute; inset: 0; }
+.s-popup { pointer-events: none; }
+.s-popup .s-node { pointer-events: auto; }
+.s-overlay { pointer-events: none; z-index: 30; }
+.s-overlay .s-node { pointer-events: auto; }
+.s-scene-bg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.s-hidden { display: none !important; }
+.s-fx { position: absolute; inset: 0; pointer-events: none; z-index: 40; }
+.s-fx-top { z-index: 50; }
+
+.s-node { position: absolute; box-sizing: border-box; }
+.s-group:not(.s-tappable) { pointer-events: none; }
+.s-group:not(.s-tappable) > .s-node { pointer-events: auto; }
+.s-sprite { display: block; }
+.s-textbox { display: flex; line-height: 1.15; white-space: pre-line; }
+:where(.s-svg) svg { width: 100%; height: 100%; display: block; }   /* zero specificity: project styles win */
+.s-tappable { cursor: pointer; }
+
+.s-button { cursor: pointer; }
+.s-btn-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.s-btn-icon { position: absolute; left: 50%; top: 50%; translate: -50% -50%; max-width: 60%; max-height: 60%; pointer-events: none; }
+.s-btn-label { position: absolute; inset: 0; display: flex; pointer-events: none; line-height: 1; }
+.s-btn-sub { margin-top: 8px; font-size: 0.5em; opacity: .95; letter-spacing: 0; }
+.s-button.s-down { translate: 0 6px; filter: brightness(.94); }
+.s-off { filter: grayscale(1) opacity(.55); }
+
+.spark { position: absolute; pointer-events: none; z-index: 20; }
+.float { position: absolute; z-index: 30; pointer-events: none; white-space: nowrap; translate: -50% -50%; }
+.feel-text { font-size: 60px; font-weight: 800; color: #fff; -webkit-text-stroke: 9px #0009; paint-order: stroke fill; }
+.s-fly { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 60; }
+
+/* ---------------------------------------------------------------- 0.3.4 kit: tilemaps, animations, dialogue, dev console */
+.s-tilemap { overflow: visible; }
+.s-tilemap-layers { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.s-tilemap-layer { position: absolute; inset: 0; pointer-events: none; }
+.s-tilemap-layer canvas { position: absolute; display: block; }
+.s-pixelated, .s-pixelated canvas, .s-pixelated img, .s-pixelated .s-anim-frame { image-rendering: pixelated; image-rendering: crisp-edges; }
+.s-anim { overflow: visible; }
+.s-anim-frame { position: absolute; background-repeat: no-repeat; pointer-events: none; }
+
+.s-dlg { position: absolute; left: 0; right: 0; bottom: 0; padding: 28px; z-index: 50; font-size: 42px; pointer-events: auto; }
+.s-dlg-panel { position: relative; display: flex; gap: 24px; align-items: flex-start; min-height: 220px; padding: 30px 36px 44px;
+  background: rgba(16, 18, 32, 0.92); color: #fff; border: 4px solid rgba(255, 255, 255, 0.85); border-radius: 26px; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5); }
+.s-dlg-face { width: 170px; height: 170px; object-fit: contain; flex: none; border-radius: 16px; background: rgba(255, 255, 255, 0.08); }
+.s-dlg-body { flex: 1; min-width: 0; }
+.s-dlg-name { font-weight: 800; color: #ffd75e; margin-bottom: 10px; font-size: 0.85em; letter-spacing: 0.02em; }
+.s-dlg-text { line-height: 1.3; white-space: pre-wrap; min-height: 2.6em; }
+.s-dlg-opts { display: flex; flex-direction: column; gap: 14px; margin-top: 18px; }
+.s-dlg-opt { font: inherit; font-size: 0.9em; text-align: left; padding: 18px 26px; border-radius: 16px; border: 3px solid #ffd75e; background: rgba(255, 215, 94, 0.12); color: #fff; cursor: pointer; }
+.s-dlg-opt:disabled { opacity: 0.35; border-color: #888; }
+.s-dlg-more { position: absolute; right: 30px; bottom: 10px; font-size: 26px; opacity: 0; animation: s-dlg-blink 0.9s infinite; }
+.s-dlg-ready .s-dlg-more { opacity: 1; }
+.s-dlg-choosing .s-dlg-more { display: none; }
+.s-dlg-hidden-wait { visibility: hidden; }
+@keyframes s-dlg-blink { 50% { transform: translateY(6px); } }
+
+.s-dev { position: fixed; left: 0; right: 0; top: 0; height: 46vh; z-index: 2147483000; display: flex; flex-direction: column; font: 12px/1.45 ui-monospace, Menlo, Consolas, monospace;
+  color: #e8e8f0; background: rgba(14, 15, 22, 0.94); border-bottom: 1px solid #3a3d52; box-shadow: 0 6px 30px rgba(0, 0, 0, 0.5); }
+.s-dev[hidden], .s-dev-pill[hidden] { display: none; }
+.s-dev-bar { display: flex; align-items: center; gap: 4px; padding: 5px 8px; background: #1c1e2b; border-bottom: 1px solid #3a3d52; }
+.s-dev-bar b { color: #ffb23d; margin-right: 6px; }
+.s-dev-bar button, .s-dev-cmd button { font: inherit; color: #cfd2e6; background: #2a2d40; border: 1px solid #3f4360; border-radius: 4px; padding: 3px 10px; cursor: pointer; }
+.s-dev-bar button.on { background: #3d7cf0; border-color: #3d7cf0; color: #fff; }
+.s-dev-fps { margin-left: auto; color: #8bd17c; padding: 0 8px; }
+.s-dev-body { flex: 1; overflow: auto; padding: 6px 8px; user-select: text; }
+.s-dev-line { white-space: pre-wrap; word-break: break-word; padding: 1px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.04); }
+.s-dev-warn { color: #ffd36b; } .s-dev-error { color: #ff7a7a; } .s-dev-cmd { color: #8fb6ff; } .s-dev-result { color: #9ee69e; }
+.s-dev-info { color: #9fc7ff; }
+.s-dev-empty { color: #888; padding: 10px 0; }
+.s-dev-table { border-collapse: collapse; width: 100%; } .s-dev-table td { padding: 3px 8px; border-bottom: 1px solid #2a2d40; vertical-align: top; } .s-dev-table td:first-child { color: #ffb23d; width: 30%; }
+.s-dev-scene { margin: 8px 0 2px; color: #ffb23d; }
+.s-dev-tree { list-style: none; margin: 0; padding: 0; }
+.s-dev-tree li { display: flex; justify-content: space-between; gap: 10px; padding: 1px 0; }
+.s-dev-tree li span { color: #8a8fa8; }
+.s-dev-cmd { display: flex; gap: 6px; padding: 6px 8px; border-top: 1px solid #3a3d52; background: #161722; }
+.s-dev-cmd input { flex: 1; font: inherit; color: #fff; background: #0e0f16; border: 1px solid #3f4360; border-radius: 4px; padding: 5px 8px; outline: none; }
+.s-dev-pill { position: fixed; left: 8px; top: 8px; z-index: 2147483000; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 12px; background: #e5484d; color: #fff;
+  font: bold 13px/24px system-ui, sans-serif; text-align: center; cursor: pointer; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4); }
+
+/* Summit Motion: the layer a sequence's spawned objects live in (above popups) */
+.s-motion { position: absolute; inset: 0; z-index: 500; pointer-events: none; }
+.s-motion.s-motion-skip { pointer-events: auto; cursor: pointer; }
+.s-motion .s-node { pointer-events: none; }
+.s-motion-flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+
+@font-face { font-family: 'Orbitron'; src: url('assets/fonts/Orbitron-Bold.otf') format('truetype'); font-display: block; }
+@font-face { font-family: 'OrbitronBlack'; src: url('assets/fonts/Orbitron-Black.otf') format('truetype'); font-display: block; }
+html, body { background: #f7c86a; font-family: 'Orbitron', system-ui, sans-serif; }
+.s-dim { background: #3b1c00a8; }
+/* Hexa Bloom: board, tray and small extras. Scenes hold the layout; these are the pieces made by main.js. */
+
+.hb-screen { mix-blend-mode: screen; }
+.hb-off { opacity: .45; }
+
+/* ---------- hex cells and tray pieces ---------- */
+.hb-cell, .hb-piece { position: absolute; pointer-events: auto; }
+.hb-hex-o, .hb-hex-i { position: absolute; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+.hb-hex-o { inset: 0; background: #c98a2e; }
+.hb-hex-i { inset: 6%; background: linear-gradient(#fff6dc, #ffe3a6); }
+.hb-num { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: 'OrbitronBlack', 'Orbitron', system-ui, sans-serif;
+  color: #6b3200; line-height: 1; pointer-events: none; }
+
+/* empty cell: soft honey glass */
+.hb-cell.hb-empty .hb-hex-o { background: #e8b25e99; }
+.hb-cell.hb-empty .hb-hex-i { background: radial-gradient(circle at 50% 40%, #fff9eccc, #ffe7b3aa); }
+/* given numbers: cream, brown number */
+.hb-cell.hb-given .hb-hex-o { background: #a5641c; }
+.hb-cell.hb-given .hb-hex-i { background: linear-gradient(#fffaf0, #ffe7b0); }
+.hb-cell.hb-end .hb-hex-i { background: linear-gradient(#fff1a8, #ffc94d); }
+/* placed by the player: a petal colour per number */
+.hb-cell.hb-placed .hb-hex-o, .hb-piece .hb-hex-o { background: hsl(var(--h) 60% 42%); }
+.hb-cell.hb-placed .hb-hex-i, .hb-piece .hb-hex-i { background: linear-gradient(hsl(var(--h) 95% 82%), hsl(var(--h) 85% 66%)); }
+.hb-cell.hb-placed .hb-num, .hb-piece .hb-num { color: #fff; -webkit-text-stroke: .12em hsl(var(--h) 60% 30%); paint-order: stroke fill; }
+
+/* bloom when the board is solved */
+.hb-cell.hb-bloom .hb-hex-o { background: hsl(var(--h) 60% 42%); }
+.hb-cell.hb-bloom .hb-hex-i { background: linear-gradient(hsl(var(--h) 95% 84%), hsl(var(--h) 85% 64%)); }
+.hb-cell.hb-bloom .hb-num { color: #fff; -webkit-text-stroke: .12em hsl(var(--h) 60% 30%); paint-order: stroke fill; }
+
+/* where the selected number can go (early levels) and where a drag would drop */
+.hb-cell.hb-cand .hb-hex-o { background: #3cbf5a; animation: hb-pulse .9s ease-in-out infinite alternate; }
+.hb-cell.hb-hover .hb-hex-o { background: #2f9bff; }
+.hb-cell.hb-wrong .hb-hex-o { background: #e5484d; }
+.hb-cell.hb-wrong .hb-hex-i { background: #ffd3d3; }
+@keyframes hb-pulse { from { filter: brightness(1); } to { filter: brightness(1.35); } }
+
+/* little bridges between consecutive numbers */
+.hb-links { position: absolute; inset: 0; pointer-events: none; }
+.hb-link { position: absolute; border-radius: 50%; background: #fffdf5; box-shadow: 0 0 0 4px #7a3500, 0 3px 0 4px #7a350066; translate: -50% -50%; }
+
+/* ---------- tray ---------- */
+.hb-tray-view { position: absolute; inset: 0; overflow: hidden; touch-action: none; pointer-events: auto; }
+.hb-strip { position: absolute; left: 0; top: 0; display: grid; grid-auto-flow: column; grid-template-rows: repeat(2, 160px);
+  grid-auto-columns: 140px; column-gap: 12px; row-gap: 14px; padding: 6px 10px; }
+.hb-strip .hb-piece { position: relative; width: 138px; height: 160px; cursor: grab; }
+.hb-piece.hb-sel { translate: 0 -16px; filter: drop-shadow(0 12px 0 #7a350066) brightness(1.08); }
+.hb-piece.hb-gone { visibility: hidden; }
+.hb-ghost { position: absolute; z-index: 60; pointer-events: none !important; translate: -50% -60%; filter: drop-shadow(0 18px 10px #0005); }
+.hb-tray-fade { position: absolute; top: 0; bottom: 0; width: 46px; pointer-events: none; }
+.hb-tray-fade.l { left: 0; background: linear-gradient(90deg, #fff6dc, #fff6dc00); }
+.hb-tray-fade.r { right: 0; background: linear-gradient(270deg, #fff6dc, #fff6dc00); }
+
+/* ---------- hearts ---------- */
+.hb-hearts { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 10px; }
+.hb-heart { object-fit: contain; }
+.hb-heart.hb-empty { filter: grayscale(1) brightness(1.4); opacity: .35; }
+.hb-bought { font-family: 'OrbitronBlack', system-ui, sans-serif; color: #b03a7a; }
+
+/* ---------- toast ---------- */
+.hb-toast { position: absolute; left: 50%; top: 318px; translate: -50% 0; z-index: 90; padding: 22px 40px; border-radius: 40px; white-space: nowrap;
+  background: #7a3500ee; color: #fff; font: 700 36px/1.2 'Orbitron', system-ui, sans-serif; pointer-events: none; box-shadow: 0 8px 0 #3b1c0066; }
+.float.hb-plus { font: 900 52px/1 'OrbitronBlack', system-ui, sans-serif; color: #fff; -webkit-text-stroke: 10px #7a3500; paint-order: stroke fill; }
+.float.hb-minus { font: 900 52px/1 'OrbitronBlack', system-ui, sans-serif; color: #fff; -webkit-text-stroke: 10px #c0392b; paint-order: stroke fill; }
+
+.hb-fx { position: absolute; pointer-events: none; z-index: 45; }

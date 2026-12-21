@@ -1,0 +1,15 @@
+{
+  "kind": "popup",
+  "objects": [
+    { "type": "rect", "id": "panel", "x": 110, "y": 380, "w": 860, "h": 1140, "fill": "#fff6dc", "radius": 60, "shadow": "0 16px 0 #7a3500, 0 30px 60px #0006", "children": [
+      { "type": "sprite", "id": "lock", "src": "assets/ui/lock.png", "x": 300, "y": 40, "w": 260, "h": 260, "enter": { "anim": "elasticIn" } },
+      { "type": "text", "id": "title", "text": "OUT OF LIVES", "x": 30, "y": 310, "w": 800, "h": 100, "textStyle": "title", "size": 62 },
+      { "type": "text", "id": "msg", "text": "Your 3 free lives come back in", "x": 60, "y": 430, "w": 740, "h": 60, "textStyle": "body", "size": 34 },
+      { "type": "text", "id": "count", "text": "{{countdown}}", "x": 60, "y": 500, "w": 740, "h": 110, "textStyle": "head", "size": 80, "color": "#d35400" },
+      { "type": "button", "id": "buy", "skin": "green", "label": { "text": "BUY A LIFE", "sub": "{{lifeCost}} coins · −{{pointCost}} points", "size": 48, "subSize": 30 }, "x": 110, "y": 660, "w": 640, "h": 190, "onTap": "call:buyAndPlay", "idle": { "anim": "breathe", "amt": 1.03 } },
+      { "type": "button", "id": "home", "skin": "yellow", "label": { "text": "HOME", "size": 40 }, "x": 230, "y": 880, "w": 400, "h": 130, "onTap": "call:closeHome" },
+      { "type": "text", "id": "coinsNote", "text": "You have {{coins}} coins", "x": 60, "y": 1040, "w": 740, "h": 60, "textStyle": "small", "size": 30 }
+    ] }
+  ],
+  "preview": { "countdown": "5h 12m", "lifeCost": 60, "pointCost": 100, "coins": 40 }
+}

@@ -1,0 +1,257 @@
+{
+  "kind": "screen",
+  "music": "main",
+  "background": {
+    "color": "#f7c86a",
+    "image": "assets/ui/bg_sunrise.jpg",
+    "fit": "cover"
+  },
+  "objects": [
+    {
+      "type": "group",
+      "id": "topbar",
+      "x": 0,
+      "y": 0,
+      "w": 1080,
+      "h": 160,
+      "anchor": "stretch-x top",
+      "children": [
+        {
+          "type": "rect",
+          "id": "pointsPill",
+          "x": 30,
+          "y": 40,
+          "w": 330,
+          "h": 96,
+          "fill": "#7a3500cc",
+          "radius": 48,
+          "anchor": "top-left",
+          "children": [
+            {
+              "type": "sprite",
+              "id": "pointsStar",
+              "src": "assets/ui/star.png",
+              "x": 6,
+              "y": 2,
+              "w": 92,
+              "h": 90
+            },
+            {
+              "type": "text",
+              "id": "pointsText",
+              "text": "{{total}}",
+              "x": 100,
+              "y": 0,
+              "w": 210,
+              "h": 96,
+              "textStyle": "hud",
+              "size": 42,
+              "outline": "0px #0000"
+            }
+          ]
+        },
+        {
+          "type": "rect",
+          "id": "coinPill",
+          "x": 750,
+          "y": 40,
+          "w": 300,
+          "h": 96,
+          "fill": "#7a3500cc",
+          "radius": 48,
+          "anchor": "top-right",
+          "children": [
+            {
+              "type": "sprite",
+              "id": "coinIcon",
+              "src": "assets/ui/coin.png",
+              "x": 4,
+              "y": 2,
+              "w": 92,
+              "h": 92
+            },
+            {
+              "type": "text",
+              "id": "coinText",
+              "text": "{{coins}}",
+              "x": 100,
+              "y": 0,
+              "w": 180,
+              "h": 96,
+              "textStyle": "hud",
+              "size": 42,
+              "outline": "0px #0000"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "sprite",
+      "id": "logo",
+      "src": "assets/ui/logo.png",
+      "x": 70,
+      "y": 220,
+      "w": 940,
+      "h": 526,
+      "enter": {
+        "anim": "elasticIn",
+        "dur": 0.9
+      },
+      "idle": {
+        "anim": "bob",
+        "px": 10,
+        "dur": 2.2
+      }
+    },
+    {
+      "type": "text",
+      "id": "levelText",
+      "text": "LEVEL {{level}}",
+      "x": 140,
+      "y": 800,
+      "w": 800,
+      "h": 100,
+      "textStyle": "title",
+      "size": 72,
+      "enter": {
+        "anim": "riseIn",
+        "delay": 0.25
+      }
+    },
+    {
+      "type": "rect",
+      "id": "livesPanel",
+      "x": 190,
+      "y": 930,
+      "w": 700,
+      "h": 200,
+      "fill": "#fff6dcdd",
+      "radius": 44,
+      "shadow": "0 10px 0 #7a350055",
+      "enter": {
+        "anim": "popIn",
+        "delay": 0.35
+      },
+      "children": [
+        {
+          "type": "group",
+          "id": "menuHearts",
+          "x": 0,
+          "y": 18,
+          "w": 700,
+          "h": 120
+        },
+        {
+          "type": "text",
+          "id": "livesNote",
+          "text": "{{livesNote}}",
+          "x": 20,
+          "y": 138,
+          "w": 660,
+          "h": 50,
+          "textStyle": "small",
+          "size": 28
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "id": "play",
+      "skin": "green",
+      "label": "PLAY",
+      "x": 240,
+      "y": 1190,
+      "w": 600,
+      "h": 170,
+      "onTap": "call:play",
+      "enter": {
+        "anim": "popIn",
+        "delay": 0.45
+      },
+      "idle": {
+        "anim": "breathe",
+        "amt": 1.04
+      }
+    },
+    {
+      "type": "button",
+      "id": "buyLife",
+      "skin": "yellow",
+      "label": {
+        "text": "BUY A LIFE",
+        "size": 40
+      },
+      "x": 270,
+      "y": 1390,
+      "w": 540,
+      "h": 150,
+      "onTap": "call:openShop",
+      "enter": {
+        "anim": "popIn",
+        "delay": 0.55
+      }
+    },
+    {
+      "type": "group",
+      "id": "bottombar",
+      "x": 0,
+      "y": 1740,
+      "w": 1080,
+      "h": 160,
+      "anchor": "stretch-x bottom",
+      "children": [
+        {
+          "type": "button",
+          "id": "soundBtn",
+          "skin": "round",
+          "x": 40,
+          "y": 10,
+          "w": 130,
+          "h": 130,
+          "icon": {
+            "src": "assets/ui/ic_sound.svg",
+            "scale": 0.5
+          },
+          "onTap": "call:toggleSound",
+          "anchor": "bottom-left"
+        },
+        {
+          "type": "button",
+          "id": "musicBtn",
+          "skin": "round",
+          "x": 190,
+          "y": 10,
+          "w": 130,
+          "h": 130,
+          "icon": {
+            "src": "assets/ui/ic_music.svg",
+            "scale": 0.5
+          },
+          "onTap": "call:toggleMusic",
+          "anchor": "bottom-left"
+        },
+        {
+          "type": "button",
+          "id": "howBtn",
+          "skin": "round",
+          "x": 910,
+          "y": 10,
+          "w": 130,
+          "h": 130,
+          "label": {
+            "text": "?",
+            "font": "OrbitronBlack",
+            "size": 64,
+            "color": "#8a4400"
+          },
+          "onTap": "call:howTo",
+          "anchor": "bottom-right"
+        }
+      ]
+    }
+  ],
+  "preview": {
+    "livesNote": "Free lives refill in 5h 12m"
+  }
+}

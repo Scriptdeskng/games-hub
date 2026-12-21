@@ -1,0 +1,184 @@
+{
+  "kind": "screen",
+  "music": "menu",
+  "objects": [
+    {
+      "type": "sprite",
+      "id": "bg",
+      "src": "assets/kit/main/bg.png",
+      "x": 0,
+      "y": 0,
+      "w": 1080,
+      "h": 1920,
+      "fit": "cover"
+    },
+    {
+      "type": "button",
+      "id": "settingsBtn",
+      "icon": "assets/kit/gameplay/menu-icon.png",
+      "x": 940,
+      "y": 50,
+      "w": 100,
+      "h": 102,
+      "onTap": "call:settings",
+      "tapFeel": "buttonPress"
+    },
+    {
+      "type": "rect",
+      "class": "pill",
+      "x": 40,
+      "y": 56,
+      "w": 230,
+      "h": 92,
+      "children": [
+        {
+          "type": "sprite",
+          "id": "heartIcon",
+          "src": "assets/ui/heart.png",
+          "x": 20,
+          "y": 14,
+          "w": 64,
+          "h": 64
+        },
+        {
+          "type": "text",
+          "id": "lives",
+          "text": "{{lives}}",
+          "x": 92,
+          "y": 0,
+          "w": 120,
+          "h": 92,
+          "textStyle": "hud",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "type": "rect",
+      "class": "pill",
+      "x": 290,
+      "y": 56,
+      "w": 280,
+      "h": 92,
+      "children": [
+        {
+          "type": "sprite",
+          "src": "assets/kit/settings/coins.png",
+          "x": 22,
+          "y": 8,
+          "w": 54,
+          "h": 77
+        },
+        {
+          "type": "text",
+          "id": "coins",
+          "text": "{{coins}}",
+          "x": 92,
+          "y": 0,
+          "w": 170,
+          "h": 92,
+          "textStyle": "hud",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "type": "sprite",
+      "id": "logo",
+      "src": "assets/ui/logo.png",
+      "x": 90,
+      "y": 210,
+      "w": 900,
+      "h": 508,
+      "enter": {
+        "anim": "elasticIn",
+        "delay": 0.1
+      },
+      "idle": {
+        "anim": "breathe",
+        "amt": 1.025,
+        "dur": 1.4
+      }
+    },
+    {
+      "type": "sprite",
+      "id": "mascot",
+      "src": "assets/kit/main/icon1.png",
+      "x": 380,
+      "y": 760,
+      "w": 320,
+      "h": 358,
+      "enter": {
+        "anim": "popIn",
+        "delay": 0.35
+      },
+      "idle": {
+        "anim": "bob",
+        "px": 14,
+        "dur": 1.8
+      }
+    },
+    {
+      "type": "text",
+      "id": "levelText",
+      "text": "LEVEL {{level}}",
+      "textStyle": "title",
+      "x": 0,
+      "y": 1160,
+      "w": 1080,
+      "h": 120,
+      "enter": {
+        "anim": "riseIn",
+        "delay": 0.45
+      }
+    },
+    {
+      "type": "button",
+      "id": "play",
+      "skin": "green",
+      "label": "PLAY",
+      "x": 160,
+      "y": 1310,
+      "w": 760,
+      "h": 132,
+      "onTap": "call:play",
+      "enter": {
+        "anim": "popIn",
+        "delay": 0.55
+      },
+      "idle": {
+        "anim": "breathe",
+        "amt": 1.04,
+        "dur": 0.9
+      }
+    },
+    {
+      "type": "button",
+      "id": "howto",
+      "skin": "blue",
+      "label": "HOW TO PLAY",
+      "x": 160,
+      "y": 1480,
+      "w": 760,
+      "h": 132,
+      "onTap": "call:howto",
+      "enter": {
+        "anim": "popIn",
+        "delay": 0.65
+      },
+      "tapFeel": "buttonPress"
+    },
+    {
+      "type": "text",
+      "id": "pointsText",
+      "text": "Points: {{points}}",
+      "x": 0,
+      "y": 1690,
+      "w": 1080,
+      "h": 80,
+      "size": 52,
+      "color": "#ffffff",
+      "class": "outline-thin"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "park-out",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Park Out - HTML5 game for Vuma Games",
+  "scripts": {
+    "build": "sh build.sh"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  },
+  "dependencies": {
+    "three": "0.170.0"
+  }
+}

@@ -1,0 +1,158 @@
+{
+ "kind": "popup",
+ "openSound": "win",
+ "preset": "level-complete-v2",
+ "preview": {
+  "lvl": 12,
+  "score": 420,
+  "best": 420,
+  "earned": 20,
+  "quote": "KNOWLEDGE IS POWER",
+  "author": "Francis Bacon"
+ },
+ "slots": {
+  "back": {
+   "onTap": "call:home"
+  },
+  "title": {
+   "text": "LEVEL {{lvl}}",
+   "size": 100
+  },
+  "subtitle": {
+   "text": "CRACKED!"
+  },
+  "score": {
+   "text": "SCORE"
+  },
+  "scoreValue": {
+   "text": "0",
+   "size": 80
+  },
+  "best": {
+   "text": "BEST"
+  },
+  "bestValue": {
+   "text": "{{best}}",
+   "size": 80
+  },
+  "youGot": {
+   "text": "YOU GOT"
+  },
+  "youGotValue": {
+   "text": "+{{earned}}"
+  },
+  "diamond": {
+   "src": "assets/icons/coin.png"
+  },
+  "share": false,
+  "restart": {
+   "onTap": "call:home",
+   "icon": false,
+   "label": {
+    "text": "MENU"
+   }
+  },
+  "next": {
+   "onTap": "call:next",
+   "label": {
+    "text": "NEXT"
+   }
+  }
+ },
+ "objects": [
+  {
+   "type": "sprite",
+   "id": "bg",
+   "src": "assets/bg/bg_pop.jpg",
+   "x": 0,
+   "y": 0,
+   "w": null,
+   "h": null,
+   "fit": "cover",
+   "anchor": "stretch",
+   "style": {
+    "width": "100%",
+    "height": "100%"
+   },
+   "under": true
+  },
+  {
+   "type": "sprite",
+   "id": "rays",
+   "src": "assets/fx/shine.png",
+   "x": 40,
+   "y": 0,
+   "w": 1000,
+   "h": 1000,
+   "opacity": 0,
+   "under": true
+  },
+  {
+   "type": "nine",
+   "id": "coinBar",
+   "src": "assets/ui/tile_white.png",
+   "slice": [
+    34,
+    34,
+    34,
+    34
+   ],
+   "border": [
+    27,
+    27,
+    27,
+    27
+   ],
+   "x": 744,
+   "y": 48,
+   "w": 300,
+   "h": 112,
+   "children": [
+    {
+     "type": "sprite",
+     "id": "coinIcon",
+     "src": "assets/icons/coin.png",
+     "x": 6,
+     "y": 6,
+     "w": 100,
+     "h": 100
+    },
+    {
+     "type": "text",
+     "id": "coinText",
+     "text": "{{coins}}",
+     "x": 100,
+     "y": 14,
+     "w": 180,
+     "h": 84,
+     "textStyle": "hud",
+     "align": "center"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "quoteLine",
+   "text": "\u201c{{quote}}\u201d",
+   "x": 90,
+   "y": 1176,
+   "w": 900,
+   "h": 96,
+   "textStyle": "headW",
+   "size": 40,
+   "wrap": true,
+   "overflow": "shrink"
+  },
+  {
+   "type": "text",
+   "id": "authorLine",
+   "text": "\u2014 {{author}}",
+   "x": 90,
+   "y": 1290,
+   "w": 900,
+   "h": 60,
+   "textStyle": "headW",
+   "size": 34
+  }
+ ]
+}

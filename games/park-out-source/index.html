@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Park Out</title>
+  <link rel="icon" href="assets/ui/icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game"></div>
+
+  <!-- Loading -->
+  <div id="loading">
+    <div class="title-text">PARK<span>OUT</span></div>
+    <div class="bar"><div id="load-bar"></div></div>
+    <div id="load-text">Loading…</div>
+  </div>
+
+  <!-- Start screen (tap anywhere) -->
+  <div id="start" class="hidden">
+    <div class="title-text">PARK<span>OUT</span></div>
+    <div id="start-level">LEVEL 1</div>
+    <div id="start-lives" class="lives-row big"></div>
+    <div class="tap">TAP TO PLAY</div>
+  </div>
+
+  <!-- In-game HUD -->
+  <div id="hud" class="hidden">
+    <div class="top">
+      <div class="left-col">
+        <button id="btn-settings" class="icon-btn" aria-label="Settings"><img src="assets/ui/ui_icon_settings.png" alt=""></button>
+        <button id="btn-garage" class="icon-btn garage" aria-label="Garage">
+          <svg viewBox="0 0 32 32" width="32" height="32"><path fill="#fff" d="M6 18l2.6-6.4A3 3 0 0 1 11.4 9.7h9.2a3 3 0 0 1 2.8 1.9L26 18v6a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1v-1H10v1a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1zm4.2-1h11.6l-1.7-4.3a1 1 0 0 0-.9-.7h-6.4a1 1 0 0 0-.9.7zM9.5 21.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zm13 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"/></svg>
+        </button>
+      </div>
+      <div class="center">
+        <div id="level-label">LEVEL 1</div>
+        <div id="score-wrap"><span id="score-label">0</span><span id="combo-label" class="hidden">x2</span></div>
+        <div id="moves" class="hidden">MOVES <span id="moves-label">0</span></div>
+      </div>
+      <div class="right-col">
+        <div id="coins-pill"><img src="assets/ui/coin.png" alt=""><span id="coins-label">0</span></div>
+        <div id="hud-lives" class="lives-row"></div>
+      </div>
+    </div>
+    <div class="bottom">
+      <button id="btn-replay" class="round-btn off" aria-label="Replay"><img src="assets/ui/game_replay_icon_alt.png" alt=""></button>
+      <button id="btn-undo" class="round-btn off" aria-label="Undo">
+        <svg viewBox="0 0 32 32" width="36" height="36"><path fill="#3a8be8" d="M12.5 7.5 5 14l7.5 6.5V16h6a5 5 0 0 1 0 10H14v4h4.5a9 9 0 0 0 0-18h-6z"/></svg>
+      </button>
+      <button id="btn-hint" class="round-btn" aria-label="Hint">
+        <svg viewBox="0 0 32 32" width="38" height="38"><path fill="#7d6cf0" d="M16 3a9 9 0 0 0-5.4 16.2c.9.7 1.4 1.6 1.4 2.6V23h8v-1.2c0-1 .5-1.9 1.4-2.6A9 9 0 0 0 16 3zm-4 22h8v1.5a2.5 2.5 0 0 1-2.5 2.5h-3A2.5 2.5 0 0 1 12 26.5z"/></svg>
+        <span class="cost"><img src="assets/ui/coin.png" alt=""><span id="hint-cost">25</span></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Tutorial hint -->
+  <div id="hint" class="hidden"><div class="trail"></div><div class="finger"></div><div class="hint-text">Swipe a car to drive it out!</div></div>
+
+  <!-- Win -->
+  <div id="win" class="hidden">
+    <div class="win-title">LEVEL COMPLETE!</div>
+    <div id="score-card">
+      <div class="sc-row"><span>Cars</span><b id="sc-cars">0</b></div>
+      <div class="sc-row"><span>Speed bonus</span><b id="sc-time">0</b></div>
+      <div class="sc-row"><span>No-undo bonus</span><b id="sc-clean">0</b></div>
+      <div class="sc-total"><span>LEVEL SCORE</span><b id="sc-level">0</b></div>
+      <div class="sc-best">TOTAL <b id="sc-total">0</b> · BEST LEVEL <b id="sc-best">0</b></div>
+    </div>
+    <div class="reward">
+      <img class="beams" src="assets/ui/light_beams.png" alt="">
+      <img class="big-coin" src="assets/ui/coin.png" alt="">
+    </div>
+    <div id="win-coins">+15</div>
+    <button id="btn-continue" class="btn green">CONTINUE</button>
+  </div>
+
+  <!-- Out of moves (only for levels with a moves limit) -->
+  <div id="outofmoves" class="hidden modal">
+    <div class="panel">
+      <div class="panel-title">OUT OF MOVES</div>
+      <div id="oom-lives" class="lives-row big"></div>
+      <div id="oom-text" class="panel-note">You lost a life</div>
+      <button id="btn-buy-life" class="btn green life-btn">+1 <svg class="heart-ico" viewBox="0 0 32 32"><path d="M16 28S3 20 3 11.5C3 7 6.5 4 10.2 4c2.6 0 4.6 1.4 5.8 3.4C17.2 5.4 19.2 4 21.8 4 25.5 4 29 7 29 11.5 29 20 16 28 16 28z"/></svg> &amp; +<span id="oom-moves">3</span> MOVES <span class="price"><img src="assets/ui/coin.png" alt=""><span id="oom-cost">60</span></span></button>
+      <div class="points-note">A bought life costs <b id="oom-points">100</b> points</div>
+      <button id="btn-retry" class="btn orange">RETRY</button>
+    </div>
+  </div>
+
+  <!-- No lives left: locked until tomorrow (Vuma rules) -->
+  <div id="lockout" class="hidden modal">
+    <div class="panel">
+      <div class="panel-title">OUT OF LIVES</div>
+      <div id="lock-lives" class="lives-row big"></div>
+      <div class="panel-note">New lives in</div>
+      <div id="lock-countdown" class="countdown">--</div>
+      <button id="btn-lock-buy" class="btn green life-btn">BUY +1 <svg class="heart-ico" viewBox="0 0 32 32"><path d="M16 28S3 20 3 11.5C3 7 6.5 4 10.2 4c2.6 0 4.6 1.4 5.8 3.4C17.2 5.4 19.2 4 21.8 4 25.5 4 29 7 29 11.5 29 20 16 28 16 28z"/></svg> <span class="price"><img src="assets/ui/coin.png" alt=""><span id="lock-cost">60</span></span></button>
+      <div class="points-note">A bought life costs <b id="lock-points">100</b> points</div>
+    </div>
+  </div>
+
+  <!-- Garage: paint jobs bought with coins -->
+  <div id="garage" class="hidden modal">
+    <div class="panel wide">
+      <button id="btn-garage-close" class="close" aria-label="Close"><img src="assets/ui/close_icon.png" alt=""></button>
+      <div class="panel-title">GARAGE</div>
+      <div class="garage-coins"><img src="assets/ui/coin.png" alt=""><span id="garage-coins">0</span></div>
+      <div id="paint-list"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden"></div>
+
+  <!-- Settings -->
+  <div id="settings" class="hidden modal">
+    <div class="panel">
+      <button id="btn-settings-close" class="close" aria-label="Close"><img src="assets/ui/close_icon.png" alt=""></button>
+      <div class="panel-title">SETTINGS</div>
+      <div class="row"><span>Sound</span><button id="tgl-sound" class="toggle"><i></i></button></div>
+      <div class="row"><span>Music</span><button id="tgl-music" class="toggle"><i></i></button></div>
+      <div class="row"><span>Vibration</span><button id="tgl-vibration" class="toggle"><i></i></button></div>
+      <button id="btn-reset" class="btn-text danger">Reset game</button>
+    </div>
+  </div>
+
+  <!-- Reset confirmation -->
+  <div id="confirm-reset" class="hidden modal">
+    <div class="panel">
+      <div class="panel-title">RESET GAME?</div>
+      <p class="confirm-text">This erases your level progress, coins, score and paint jobs. It can't be undone.</p>
+      <button id="btn-reset-yes" class="btn red">RESET</button>
+      <button id="btn-reset-no" class="btn-text">Cancel</button>
+    </div>
+  </div>
+
+  <!-- Optional portal hooks (no ads). Define window.GamePortal before game.js (see platform.js). -->
+  <script src="portal.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

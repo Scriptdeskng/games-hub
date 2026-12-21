@@ -1,0 +1,316 @@
+{
+  "summit": 1,
+  "id": "wordpeaks",
+  "name": "Word Peaks",
+  "version": "1.0.0",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "orientation": "portrait",
+  "startScene": "menu",
+  "main": "scripts/main.js",
+  "styles": "styles.css",
+  "themeColor": "#3d9bff",
+  "defaultFont": "Lilita",
+  "fonts": [
+    {
+      "family": "Lilita",
+      "file": "assets/fonts/LilitaOne.woff2"
+    }
+  ],
+  "page": {
+    "color": "#5ec8ff"
+  },
+  "display": {
+    "scaleMode": "expand",
+    "letterbox": "#5ec8ff",
+    "fitVisible": true
+  },
+  "dimColor": "#06153ab0",
+  "buttonSound": "click",
+  "devConsole": false,
+  "save": {
+    "key": "wordpeaks_save_v1",
+    "defaults": {
+      "level": 1,
+      "coins": 150,
+      "total": 0,
+      "best": {},
+      "sound": true,
+      "music": true,
+      "vibration": true,
+      "seenGuide": false
+    },
+    "keepOnReset": [
+      "sound",
+      "music",
+      "vibration",
+      "coins",
+      "total",
+      "seenGuide"
+    ]
+  },
+  "audio": {
+    "base": "assets/audio/",
+    "sfx": {
+      "click": "click.mp3",
+      "popup": "pop.mp3",
+      "denied": "word_wrong.mp3",
+      "l0": "letter0.mp3",
+      "l1": "letter1.mp3",
+      "l2": "letter2.mp3",
+      "l3": "letter3.mp3",
+      "l4": "letter4.mp3",
+      "l5": "letter5.mp3",
+      "l6": "letter6.mp3",
+      "l7": "letter7.mp3",
+      "u1": "unletter1.mp3",
+      "u2": "unletter2.mp3",
+      "u3": "unletter3.mp3",
+      "u4": "unletter4.mp3",
+      "u5": "unletter5.mp3",
+      "u6": "unletter6.mp3",
+      "u7": "unletter7.mp3",
+      "u8": "unletter8.mp3",
+      "right": "word_right.mp3",
+      "wrong": "word_wrong.mp3",
+      "already": "word_already.mp3",
+      "bonus": "word_bonus.mp3",
+      "coin": "coin.mp3",
+      "coindone": "coindone.mp3",
+      "hint": "hint.mp3",
+      "shuffle": "shuffle.mp3",
+      "start": "play.mp3",
+      "welldone": "welldone.mp3",
+      "win": "win.mp3",
+      "v_victory1": "v_victory1.mp3",
+      "v_victory2": "v_victory2.mp3",
+      "v_victory3": "v_victory3.mp3",
+      "v_cool1": "v_cool1.mp3",
+      "v_cool2": "v_cool2.mp3",
+      "v_wow1": "v_wow1.mp3",
+      "v_wow2": "v_wow2.mp3",
+      "v_fail": "v_fail.mp3",
+      "collect1": "collect1.mp3",
+      "collect2": "collect2.mp3"
+    },
+    "volumes": {
+      "click": 0.5,
+      "popup": 0.45,
+      "right": 0.7,
+      "wrong": 0.6,
+      "already": 0.6,
+      "bonus": 0.7,
+      "coin": 0.5,
+      "coindone": 0.6,
+      "win": 0.7,
+      "welldone": 0.75,
+      "start": 0.5
+    },
+    "music": {
+      "main": {
+        "file": "music.mp3",
+        "duration": 98.0898
+      }
+    },
+    "musicVolume": 0.3
+  },
+  "fx": {
+    "sparkle": "assets/fx/star_white.png"
+  },
+  "portals": {
+    "active": "vuma",
+    "targets": {
+      "vuma": {
+        "type": "vuma",
+        "score": true,
+        "lives": {
+          "lifeCost": 60,
+          "pointCost": 100
+        }
+      }
+    }
+  },
+  "skins": {
+    "green": {
+      "nine": "assets/ui/btn_green.png",
+      "slice": [
+        30,
+        32,
+        165,
+        32
+      ],
+      "border": [
+        23,
+        25,
+        127,
+        25
+      ],
+      "textStyle": "btnGreen"
+    },
+    "yellow": {
+      "nine": "assets/ui/btn_yellow.png",
+      "slice": [
+        28,
+        32,
+        167,
+        32
+      ],
+      "border": [
+        22,
+        25,
+        129,
+        25
+      ],
+      "textStyle": "btnYellow"
+    },
+    "blue": {
+      "nine": "assets/ui/btn_blue.png",
+      "slice": [
+        30,
+        31,
+        165,
+        33
+      ],
+      "border": [
+        23,
+        24,
+        127,
+        25
+      ],
+      "textStyle": "btnBlue"
+    },
+    "red": {
+      "nine": "assets/ui/btn_red.png",
+      "slice": [
+        27,
+        32,
+        168,
+        31
+      ],
+      "border": [
+        21,
+        25,
+        129,
+        24
+      ],
+      "textStyle": "btnRed"
+    },
+    "orange": {
+      "nine": "assets/ui/btn_orange.png",
+      "slice": [
+        25,
+        31,
+        170,
+        33
+      ],
+      "border": [
+        19,
+        24,
+        131,
+        25
+      ],
+      "textStyle": "btnOrange"
+    },
+    "roundBlue": {
+      "sprite": "assets/ui/circle_blue.png"
+    },
+    "roundOrange": {
+      "sprite": "assets/ui/circle_orange.png"
+    },
+    "roundGreen": {
+      "sprite": "assets/ui/circle_green.png"
+    }
+  },
+  "textStyles": {
+    "title": {
+      "font": "Lilita",
+      "size": 84,
+      "color": "#ffffff",
+      "shadow": "0 6px 0 #0a2a6b, 0 0 3px #0a2a6b",
+      "outline": "10px #123f99",
+      "wrap": false
+    },
+    "head": {
+      "font": "Lilita",
+      "size": 56,
+      "color": "#ffffff",
+      "shadow": "0 4px 0 #0a2a6b",
+      "wrap": false
+    },
+    "body": {
+      "font": "Lilita",
+      "size": 38,
+      "color": "#e8f2ff",
+      "lineHeight": 1.25
+    },
+    "small": {
+      "font": "Lilita",
+      "size": 30,
+      "color": "#cfe3ff"
+    },
+    "hud": {
+      "font": "Lilita",
+      "size": 46,
+      "color": "#ffffff",
+      "shadow": "0 3px 0 #06153a",
+      "wrap": false
+    },
+    "btnGreen": {
+      "font": "Lilita",
+      "size": 56,
+      "color": "#ffffff",
+      "shadow": "0 4px 0 #1f7a12, 0 0 2px #1f7a12",
+      "wrap": false
+    },
+    "btnYellow": {
+      "font": "Lilita",
+      "size": 48,
+      "color": "#ffffff",
+      "shadow": "0 4px 0 #b06a00, 0 0 2px #b06a00",
+      "wrap": false
+    },
+    "btnBlue": {
+      "font": "Lilita",
+      "size": 48,
+      "color": "#ffffff",
+      "shadow": "0 4px 0 #0a3f8a, 0 0 2px #0a3f8a",
+      "wrap": false
+    },
+    "btnRed": {
+      "font": "Lilita",
+      "size": 48,
+      "color": "#ffffff",
+      "shadow": "0 4px 0 #8a1616, 0 0 2px #8a1616",
+      "wrap": false
+    },
+    "btnOrange": {
+      "font": "Lilita",
+      "size": 48,
+      "color": "#ffffff",
+      "shadow": "0 4px 0 #9a4300, 0 0 2px #9a4300",
+      "wrap": false
+    }
+  },
+  "motion": {
+    "titles3d": false
+  },
+  "preview": {
+    "level": 12,
+    "coins": 240,
+    "total": 5230,
+    "moves": 4,
+    "points": 420,
+    "earned": 25,
+    "countdown": "5h 12m",
+    "lifeCost": 60,
+    "pointCost": 100,
+    "hintCost": 30,
+    "extraMoves": 3,
+    "boughtLives": 1,
+    "livesNote": "3 free lives today",
+    "theme": "FRUITS",
+    "wordsLeft": "4 words to build"
+  }
+}

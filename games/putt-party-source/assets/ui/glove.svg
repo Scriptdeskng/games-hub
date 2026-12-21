@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 170">
+  <!-- Putt Party tutorial glove (original art). Fingertip of the index finger is at (50, 10). -->
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#dfe7f5"/>
+    </linearGradient>
+    <linearGradient id="c" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd23f"/>
+      <stop offset="1" stop-color="#f29a1a"/>
+    </linearGradient>
+  </defs>
+  <g transform="rotate(-14 65 90)">
+    <!-- outline: every shape drawn fat in the outline colour first -->
+    <g fill="#1b2a5a" stroke="#1b2a5a" stroke-width="12" stroke-linejoin="round">
+      <rect x="38" y="6" width="25" height="84" rx="12.5"/>
+      <circle cx="74" cy="66" r="13"/>
+      <circle cx="93" cy="71" r="12"/>
+      <circle cx="107" cy="84" r="10.5"/>
+      <ellipse cx="34" cy="100" rx="14" ry="22" transform="rotate(-32 34 100)"/>
+      <rect x="32" y="60" width="80" height="72" rx="24"/>
+      <rect x="40" y="126" width="68" height="34" rx="10"/>
+    </g>
+    <!-- glove -->
+    <g fill="url(#g)">
+      <rect x="38" y="6" width="25" height="84" rx="12.5"/>
+      <circle cx="74" cy="66" r="13"/>
+      <circle cx="93" cy="71" r="12"/>
+      <circle cx="107" cy="84" r="10.5"/>
+      <ellipse cx="34" cy="100" rx="14" ry="22" transform="rotate(-32 34 100)"/>
+      <rect x="32" y="60" width="80" height="72" rx="24"/>
+    </g>
+    <!-- creases -->
+    <g fill="none" stroke="#9fb0cf" stroke-width="4" stroke-linecap="round">
+      <path d="M63 70 q4 8 0 16"/>
+      <path d="M83 74 q4 7 0 14"/>
+      <path d="M100 84 q3 6 0 12"/>
+      <path d="M44 22 h12"/>
+      <path d="M58 110 q16 8 34 0"/>
+    </g>
+    <!-- cuff -->
+    <rect x="40" y="126" width="68" height="34" rx="10" fill="url(#c)"/>
+    <g stroke="#c26a08" stroke-width="4" stroke-linecap="round">
+      <path d="M56 132 v22"/><path d="M74 132 v22"/><path d="M92 132 v22"/>
+    </g>
+    <!-- shine -->
+    <path d="M44 16 q-2 26 0 52" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+  </g>
+</svg>

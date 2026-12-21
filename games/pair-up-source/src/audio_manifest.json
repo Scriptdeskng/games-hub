@@ -1,0 +1,36 @@
+{
+ "sfx": {
+  "flip": "flip.mp3",
+  "flipBack": "flipBack.mp3",
+  "match": "match.mp3",
+  "combo": "combo.mp3",
+  "miss": "miss.mp3",
+  "tick": "tick.mp3",
+  "shuffle": "shuffle.mp3",
+  "star": "star.mp3",
+  "win": "win.mp3",
+  "timeup": "timeup.mp3",
+  "peek": "peek.mp3",
+  "go": "go.mp3",
+  "deal": "deal.mp3",
+  "popup": "popup.mp3",
+  "button": "button.mp3",
+  "denied": "denied.mp3",
+  "coin": "coin.mp3",
+  "coinBig": "coinBig.mp3",
+  "voiceWow": "voiceWow.mp3",
+  "voiceWow2": "voiceWow2.mp3",
+  "voiceCool": "voiceCool.mp3",
+  "voiceFail": "voiceFail.mp3"
+ },
+ "music": {
+  "menu": {
+   "file": "music_menu.mp3",
+   "duration": 34.8764
+  },
+  "game": {
+   "file": "music_game.mp3",
+   "duration": 30.72
+  }
+ }
+}

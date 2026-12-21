@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#8fdcff">
+<title>Pair Up!</title>
+<link rel="icon" href="assets/ui/logo.webp">
+<link rel="preload" href="assets/fonts/fredoka-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ftp">
+
+<!-- ========== Start ========== -->
+<section id="start" class="screen">
+  <button id="btn-start-settings" class="btn btn-icon btn-sm c-blue corner-btn" aria-label="Settings"><img src="assets/ui/glyph_gear.webp" alt=""></button>
+  <div class="title-wrap">
+    <div class="title-cards" aria-hidden="true">
+      <div class="tc tc1" id="tc1"><img src="assets/img/animals_lion.webp" alt=""></div>
+      <div class="tc tc2 back" id="tc2"><img src="assets/ui/card_back_emblem.webp" alt=""></div>
+      <div class="tc tc3" id="tc3"><img src="assets/img/food_apple.webp" alt=""></div>
+    </div>
+    <div id="logo-wrap" class="logo-wrap"><h1 class="logo-h1"><img id="logo" class="logo" src="assets/ui/logo.webp" alt="Pair Up!"></h1></div>
+  </div>
+  <div class="start-stats">
+    <div class="stat"><b id="start-level">1</b><small>Level</small></div>
+    <div class="stat"><b id="start-total">0</b><small>Score</small></div>
+    <div class="stat"><b id="start-best">0</b><small>Best</small></div>
+  </div>
+  <div class="lives lives-big start-lives"></div>
+  <button id="btn-play" class="btn btn-lg c-green play-btn"><img src="assets/ui/glyph_play.webp" alt=""><span>PLAY</span></button>
+</section>
+
+<!-- ========== Game ========== -->
+<section id="game" class="screen hidden">
+  <header class="hud">
+    <div class="hud-top">
+      <button id="btn-pause" class="btn btn-icon btn-sm c-blue" aria-label="Pause"><img src="assets/ui/glyph_pause.webp" alt=""></button>
+      <div class="hud-title">
+        <div class="hud-level t-out c-blue">Level <span id="hud-level">1</span></div>
+        <div class="hud-theme" id="hud-theme">Animals</div>
+      </div>
+      <div class="hud-right">
+        <div class="pill" id="hud-coin-pill"><img class="pill-ico" src="assets/ui/icon_coin.webp" alt=""><span id="hud-coins">0</span></div>
+        <div class="lives lives-hud"></div>
+      </div>
+    </div>
+    <div class="hud-row">
+      <div class="timer">
+        <img src="assets/ui/icon_clock.webp" alt="">
+        <div class="bar c-green" id="timer-bar"><i id="timer-fill"></i></div>
+        <b id="timer-text">0:45</b>
+      </div>
+    </div>
+    <div class="hud-row stats">
+      <div class="stat"><b id="hud-score">0</b><small>Score</small></div>
+      <div class="stat"><b id="hud-pairs">0/5</b><small>Pairs</small></div>
+      <div class="stat" id="stat-miss"><b id="hud-misses">0</b><small>Misses</small></div>
+    </div>
+  </header>
+
+  <main id="board-wrap"><div id="board"></div><div id="fx"></div></main>
+
+  <footer class="powerups">
+    <button id="btn-peek" class="btn btn-sm c-purple pu"><img src="assets/ui/icon_eye.webp" alt=""><span>Peek</span><span class="price"><img src="assets/ui/icon_coin.webp" alt=""><span id="peek-cost">30</span></span></button>
+    <button id="btn-hint" class="btn btn-sm c-orange pu"><img src="assets/ui/icon_bulb.webp" alt=""><span>Hint</span><span class="price"><img src="assets/ui/icon_coin.webp" alt=""><span id="hint-cost">20</span></span></button>
+  </footer>
+</section>
+
+<!-- ========== Level intro ========== -->
+<div id="intro" class="overlay hidden">
+  <div class="panel intro-panel">
+    <div class="ribbon c-blue"><span class="rib-end rib-l"></span><div class="rib-face">Level <span id="intro-level">1</span></div><span class="rib-end rib-r"></span></div>
+    <div class="intro-theme" id="intro-theme">Animals</div>
+    <p class="intro-text" id="intro-text">Find the matching pairs</p>
+    <div class="intro-facts">
+      <span><i class="mini-card"></i><b id="intro-cards">10</b> cards</span>
+      <span><img src="assets/ui/icon_clock.webp" alt=""><b id="intro-time">45s</b></span>
+    </div>
+    <p class="intro-twist hidden" id="intro-twist"><img src="assets/ui/icon_shuffle.webp" alt=""> Every <b id="intro-shuffle">5</b> misses the cards shuffle!</p>
+    <button id="btn-go" class="btn c-green btn-wide">GO!</button>
+  </div>
+</div>
+
+<!-- ========== Level complete ========== -->
+<div id="win" class="overlay hidden">
+  <div class="rays win-rays"></div>
+  <div class="panel win-panel"><div id="win-fx" class="win-fx"></div>
+    <div class="ribbon c-green"><span class="rib-end rib-l"></span><div class="rib-face">Level Complete!</div><span class="rib-end rib-r"></span></div>
+    <div class="stars" id="win-stars">
+      <img src="assets/ui/icon_star_empty.webp" alt=""><img src="assets/ui/icon_star_empty.webp" alt=""><img src="assets/ui/icon_star_empty.webp" alt="">
+    </div>
+    <div class="well breakdown">
+      <div><span>Pairs matched</span><b id="w-pairs">+0</b></div>
+      <div><span>Combo bonus</span><b id="w-combo">+0</b></div>
+      <div><span>Time bonus</span><b id="w-time">+0</b></div>
+      <div class="neg"><span>Too many misses</span><b id="w-miss">0</b></div>
+      <div class="sum"><span>Level score</span><b id="w-level">0</b></div>
+      <div class="total"><span>Total</span><b id="w-total">0</b></div>
+    </div>
+    <div class="win-coins"><img id="w-coins-ico" src="assets/ui/icon_coin.webp" alt=""> +<span id="w-coins">0</span></div>
+    <button id="btn-next" class="btn c-green btn-wide"><span>NEXT</span><img src="assets/ui/glyph_arrow_right.webp" alt=""></button>
+  </div>
+</div>
+
+<!-- ========== Time's up ========== -->
+<div id="timeup" class="overlay hidden">
+  <div class="panel">
+    <div class="ribbon c-red"><span class="rib-end rib-l"></span><div class="rib-face">Time's Up!</div><span class="rib-end rib-r"></span></div>
+    <img class="panel-art" id="tu-clock" src="assets/ui/icon_clock.webp" alt="">
+    <p class="panel-text"><b id="tu-left">3</b> pairs still hidden</p>
+    <div class="lives lives-big" id="tu-lives"></div>
+    <p class="panel-text sub" id="tu-lives-text">You lost a life</p>
+    <button id="btn-buy-life" class="btn c-green btn-wide life-btn"><span>+1</span><img src="assets/ui/icon_heart.webp" alt=""><span>&amp; +<span id="life-time">15</span>s</span><span class="price"><img src="assets/ui/icon_coin.webp" alt=""><span id="life-cost">50</span></span></button>
+    <p class="points-note">A bought life costs <b id="life-points">15</b> points</p>
+    <button id="btn-retry" class="btn c-orange btn-wide"><img src="assets/ui/glyph_retry.webp" alt=""><span id="tu-retry-label">RETRY</span></button>
+  </div>
+</div>
+
+<!-- ========== No lives: locked until tomorrow (Vuma rules) ========== -->
+<div id="lockout" class="overlay hidden">
+  <div class="panel">
+    <div class="ribbon c-red"><span class="rib-end rib-l"></span><div class="rib-face">Out of Lives</div><span class="rib-end rib-r"></span></div>
+    <div class="lives lives-big"></div>
+    <p class="panel-text sub">New lives in</p>
+    <div class="countdown" id="lock-countdown">--</div>
+    <button id="btn-lock-buy" class="btn c-green btn-wide life-btn"><span>BUY +1</span><img src="assets/ui/icon_heart.webp" alt=""><span class="price"><img src="assets/ui/icon_coin.webp" alt=""><span id="lock-cost">50</span></span></button>
+    <p class="points-note">A bought life costs <b id="lock-points">15</b> points</p>
+    <button id="btn-lock-home" class="btn c-blue btn-wide"><img src="assets/ui/glyph_home.webp" alt=""><span>HOME</span></button>
+  </div>
+</div>
+
+<!-- ========== Pause / settings ========== -->
+<div id="pause" class="overlay hidden">
+  <div class="panel">
+    <div class="ribbon c-purple"><span class="rib-end rib-l"></span><div class="rib-face" id="pause-title">Paused</div><span class="rib-end rib-r"></span></div>
+    <button id="btn-pause-close" class="btn btn-icon btn-sm c-red panel-close" aria-label="Close"><img src="assets/ui/glyph_close.webp" alt=""></button>
+    <div class="settings">
+      <div class="row"><span class="row-ico c-blue"><img src="assets/ui/glyph_sound.webp" alt=""></span><span class="row-label">Sound</span><button id="tgl-sound" class="toggle" aria-pressed="true" aria-label="Sound"></button></div>
+      <div class="row"><span class="row-ico c-orange"><img src="assets/ui/glyph_music.webp" alt=""></span><span class="row-label">Music</span><button id="tgl-music" class="toggle" aria-pressed="true" aria-label="Music"></button></div>
+      <div class="row"><span class="row-ico c-green"><img src="assets/ui/glyph_vibrate.webp" alt=""></span><span class="row-label">Vibration</span><button id="tgl-vibration" class="toggle" aria-pressed="true" aria-label="Vibration"></button></div>
+    </div>
+    <div class="pause-actions">
+      <button id="btn-resume" class="btn c-green btn-wide"><img src="assets/ui/glyph_play.webp" alt=""><span>RESUME</span></button>
+      <button id="btn-home" class="btn c-blue btn-wide"><img src="assets/ui/glyph_home.webp" alt=""><span>HOME</span></button>
+    </div>
+    <button id="btn-reset" class="link-btn">Reset game</button>
+  </div>
+</div>
+
+<!-- ========== Reset confirmation ========== -->
+<div id="confirm" class="overlay hidden">
+  <div class="panel">
+    <div class="ribbon c-red"><span class="rib-end rib-l"></span><div class="rib-face">Reset?</div><span class="rib-end rib-r"></span></div>
+    <p class="panel-text">This erases your level, score and coins. It can't be undone.</p>
+    <button id="btn-reset-yes" class="btn c-red btn-wide"><span>RESET</span></button>
+    <button id="btn-reset-no" class="btn c-grey btn-wide"><span>CANCEL</span></button>
+  </div>
+</div>
+
+<div id="toast" class="hidden"></div>
+
+<!-- Optional portal hooks (no ads). Define window.GamePortal before game.js (see portal.js). -->
+<script src="portal.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+{
+ "kind": "popup",
+ "openSound": "wrong",
+ "preview": {
+  "countdown": "05:12:44",
+  "lifeCost": 60,
+  "pointCost": 100
+ },
+ "objects": [
+  {
+   "type": "sprite",
+   "id": "bg",
+   "src": "assets/bg/bg_pop.jpg",
+   "x": 0,
+   "y": 0,
+   "w": null,
+   "h": null,
+   "fit": "cover",
+   "anchor": "stretch",
+   "style": {
+    "width": "100%",
+    "height": "100%"
+   }
+  },
+  {
+   "type": "button",
+   "id": "backBtn",
+   "skin": "plain",
+   "x": 30,
+   "y": 40,
+   "w": 130,
+   "h": 130,
+   "onTap": "call:closeHome",
+   "sound": "close",
+   "icon": {
+    "src": "assets/icons/back.png",
+    "scale": 1
+   }
+  },
+  {
+   "type": "text",
+   "id": "nlTitle",
+   "text": "NO LIVES LEFT",
+   "x": 60,
+   "y": 220,
+   "w": 960,
+   "h": 120,
+   "textStyle": "title",
+   "size": 88
+  },
+  {
+   "type": "sprite",
+   "id": "nlHeart",
+   "src": "assets/icons/heart_off.png",
+   "x": 390,
+   "y": 420,
+   "w": 300,
+   "h": 280
+  },
+  {
+   "type": "nine",
+   "id": "timerCard",
+   "src": "assets/ui/tile_white.png",
+   "slice": [
+    34,
+    34,
+    34,
+    34
+   ],
+   "border": [
+    31,
+    31,
+    31,
+    31
+   ],
+   "x": 190,
+   "y": 820,
+   "w": 700,
+   "h": 260,
+   "children": [
+    {
+     "type": "text",
+     "id": "nlLbl",
+     "text": "FREE LIVES BACK IN",
+     "x": 0,
+     "y": 40,
+     "w": 700,
+     "h": 60,
+     "textStyle": "small",
+     "size": 38
+    },
+    {
+     "type": "text",
+     "id": "nlTime",
+     "text": "{{countdown}}",
+     "x": 0,
+     "y": 100,
+     "w": 700,
+     "h": 120,
+     "textStyle": "head",
+     "size": 96
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "nlMsg",
+   "text": "Buy a life to keep playing today. Bought lives never run out and keep between days.",
+   "x": 110,
+   "y": 1120,
+   "w": 860,
+   "h": 150,
+   "textStyle": "headW",
+   "size": 38,
+   "wrap": true,
+   "overflow": "shrink"
+  },
+  {
+   "type": "button",
+   "id": "buy",
+   "skin": "green",
+   "x": 210,
+   "y": 1320,
+   "w": 660,
+   "h": 170,
+   "onTap": "call:buyAndPlay",
+   "idle": {
+    "anim": "breathe",
+    "amt": 1.03
+   },
+   "label": {
+    "text": "BUY A LIFE",
+    "sub": "{{lifeCost}} coins  \u00b7  \u2212{{pointCost}} points",
+    "size": 60,
+    "subSize": 30
+   }
+  }
+ ]
+}

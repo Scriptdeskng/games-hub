@@ -1,0 +1,33 @@
+/* Word Peaks: pieces made by main.js (grid cells, wheel letters, the word pill, effects). */
+
+/* ---------- crossword ---------- */
+.wp-cell { position: absolute; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+.wp-cell-letter { font-family: 'Lilita', system-ui, sans-serif; color: #123f99; line-height: 1; margin-top: -8%; }
+.wp-cell-letter.hinted { color: #3d9bff; }
+
+/* ---------- jigsaw blocks ---------- */
+.wp-block { position: absolute; cursor: grab; pointer-events: auto; touch-action: none; }
+.wp-block.wp-lift { opacity: .25; }
+.wp-btile { position: absolute; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+.wp-btile .wp-cell-letter { color: #fff; text-shadow: 0 4px 0 #0004, 0 0 3px #0006; }
+.wp-ghost { position: absolute; z-index: 60; pointer-events: none !important; filter: drop-shadow(0 18px 10px #0006); }
+.wp-cell.wp-hover { filter: brightness(1.15) drop-shadow(0 0 10px #ffd84a); }
+.wp-cell.wp-bad { filter: hue-rotate(-30deg) saturate(3) brightness(.9); }
+.wp-hand { position: absolute; width: 130px; height: 132px; pointer-events: none; z-index: 70; }
+.wp-wordpop { position: absolute; translate: -50% -50%; z-index: 55; pointer-events: none; font: 78px/1 'Lilita', system-ui, sans-serif; color: #fff;
+  -webkit-text-stroke: 12px #123f99; paint-order: stroke fill; letter-spacing: 4px; }
+[data-id="tray"] { pointer-events: auto !important; }
+
+/* ---------- hearts, toast, tips ---------- */
+.wp-hearts { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.wp-heart { object-fit: contain; filter: drop-shadow(0 4px 0 #0005); }
+.wp-bought { font-family: 'Lilita', system-ui, sans-serif; color: #ffd84a; text-shadow: 0 3px 0 #06153a; }
+.wp-toast { position: absolute; left: 50%; top: 320px; translate: -50% 0; z-index: 90; padding: 22px 44px; border-radius: 40px; white-space: nowrap;
+  background: #0a2a6bee; color: #fff; font: 40px/1.2 'Lilita', system-ui, sans-serif; pointer-events: none; box-shadow: 0 8px 0 #06153a66; border: 4px solid #3d9bff; }
+.wp-tip { position: absolute; left: 50%; top: 985px; translate: -50% 0; padding: 16px 36px; border-radius: 34px; white-space: nowrap; z-index: 30;
+  background: #fffffff0; color: #123f99; font: 40px/1.2 'Lilita', system-ui, sans-serif; box-shadow: 0 6px 0 #0a2a6b55; pointer-events: none; }
+.wp-fx { position: absolute; pointer-events: none; z-index: 45; }
+.float.wp-plus { font: 64px/1 'Lilita', system-ui, sans-serif; color: #ffd84a; -webkit-text-stroke: 10px #123f99; paint-order: stroke fill; }
+.float.wp-minus { font: 52px/1 'Lilita', system-ui, sans-serif; color: #fff; -webkit-text-stroke: 10px #c62828; paint-order: stroke fill; }
+
+

@@ -1,0 +1,134 @@
+{
+  "kind": "popup",
+  "objects": [
+    {
+      "type": "sprite",
+      "src": "assets/kit/popups/box4.png",
+      "x": 145,
+      "y": 330,
+      "w": 790,
+      "h": 1026
+    },
+    {
+      "type": "button",
+      "id": "closeX",
+      "icon": "assets/kit/popups/close.png",
+      "x": 860,
+      "y": 290,
+      "w": 113,
+      "h": 119,
+      "onTap": "call:close"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "text": "{{title}}",
+      "x": 145,
+      "y": 380,
+      "w": 790,
+      "h": 110,
+      "size": 84,
+      "color": "#213a47"
+    },
+    {
+      "type": "button",
+      "id": "soundBtn",
+      "x": 250,
+      "y": 520,
+      "w": 240,
+      "h": 260,
+      "onTap": "call:sound",
+      "children": [
+        {
+          "type": "sprite",
+          "id": "soundIcon",
+          "src": "assets/kit/settings/on2.png",
+          "x": 70,
+          "y": 0,
+          "w": 101,
+          "h": 156,
+          "fit": "contain"
+        },
+        {
+          "type": "text",
+          "text": "SOUND",
+          "x": 0,
+          "y": 170,
+          "w": 240,
+          "h": 70,
+          "size": 46,
+          "color": "#7a8b95"
+        }
+      ],
+      "tapFeel": "buttonPress"
+    },
+    {
+      "type": "button",
+      "id": "musicBtn",
+      "x": 590,
+      "y": 520,
+      "w": 240,
+      "h": 260,
+      "onTap": "call:music",
+      "children": [
+        {
+          "type": "sprite",
+          "id": "musicIcon",
+          "src": "assets/kit/settings/on2.png",
+          "x": 70,
+          "y": 0,
+          "w": 101,
+          "h": 156,
+          "fit": "contain"
+        },
+        {
+          "type": "text",
+          "text": "MUSIC",
+          "x": 0,
+          "y": 170,
+          "w": 240,
+          "h": 70,
+          "size": 46,
+          "color": "#7a8b95"
+        }
+      ],
+      "tapFeel": "buttonPress"
+    },
+    {
+      "type": "button",
+      "id": "resume",
+      "skin": "green",
+      "label": "RESUME",
+      "x": 215,
+      "y": 850,
+      "w": 650,
+      "h": 126,
+      "onTap": "call:close",
+      "tapFeel": "buttonPress"
+    },
+    {
+      "type": "button",
+      "id": "help",
+      "skin": "blue",
+      "label": "HOW TO PLAY",
+      "x": 215,
+      "y": 1000,
+      "w": 650,
+      "h": 126,
+      "onTap": "call:howto",
+      "tapFeel": "buttonPress"
+    },
+    {
+      "type": "button",
+      "id": "quit",
+      "skin": "red",
+      "label": "MENU",
+      "x": 215,
+      "y": 1150,
+      "w": 650,
+      "h": 126,
+      "onTap": "call:quit",
+      "tapFeel": "buttonPress"
+    }
+  ]
+}

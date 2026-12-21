@@ -1,0 +1,42 @@
+/* Quote Crack: board cells, keyboard, effects */
+[data-id="board"], [data-id="keyboard"], [data-id="demo"] { pointer-events: auto !important; }
+.qc-panel { position: absolute; inset: 0; pointer-events: none; filter: drop-shadow(0 10px 0 #1b4f9c55); }
+
+/* ---------- cells ---------- */
+.qc-cell { position: absolute; cursor: pointer; user-select: none; touch-action: manipulation; }
+.qc-box { position: absolute; left: 0; right: 0; top: 0; border-radius: 14px; display: flex; align-items: center; justify-content: center; transition: background-color .15s; }
+.qc-letter { font-family: 'Oswald', system-ui, sans-serif; color: #24407a; line-height: 1; display: flex; align-items: center; justify-content: center; }
+.qc-punct { cursor: default; }
+.qc-punct .qc-letter { position: absolute; inset: 0 0 auto 0; color: #24407a; }
+.qc-line { position: absolute; left: 6%; right: 6%; height: 5px; border-radius: 3px; background: #9fb3d1; }
+.qc-num { position: absolute; left: 0; right: 0; text-align: center; font-family: 'Oswald', system-ui, sans-serif; color: #24407a; line-height: 1; }
+.qc-given .qc-letter { color: #24407a; }
+.qc-given .qc-line { background: #d7e0ee; }
+.qc-done .qc-letter { color: #2f6fd6; }
+.qc-hinted .qc-letter { color: #ff8a1a; }
+.qc-numdone .qc-num { opacity: 0; }
+.qc-same .qc-box { background: #dcebff; }
+.qc-sel .qc-box { background: #3d8dff; box-shadow: 0 6px 0 #1e5fc0; }
+.qc-sel .qc-line { background: #1e5fc0; }
+.qc-sel .qc-num { color: #1e5fc0; }
+.qc-bad .qc-box { background: #ff5454 !important; box-shadow: 0 6px 0 #c02a2a !important; }
+.qc-bad .qc-letter { color: #fff !important; }
+.qc-win .qc-box { background: #35c25a; box-shadow: 0 5px 0 #1d8a3c; transition: background-color .25s; }
+.qc-win .qc-letter { color: #fff !important; }
+.qc-win .qc-line { opacity: 0; }
+
+/* ---------- keyboard ---------- */
+.qc-key { position: absolute; background: center / 100% 100% no-repeat; display: flex; align-items: center; justify-content: center; cursor: pointer;
+  user-select: none; touch-action: manipulation; filter: drop-shadow(0 6px 0 #1b4f9c66); transition: opacity .2s; }
+.qc-keych { font: 64px/1 'Oswald', system-ui, sans-serif; color: #24407a; padding-bottom: 6px; }
+.qc-keyoff { opacity: .45; }
+
+/* ---------- hearts, toast, effects ---------- */
+.qc-dot { position: absolute; object-fit: contain; filter: drop-shadow(0 3px 0 #0002); }
+.qc-hearts { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.qc-heart { object-fit: contain; filter: drop-shadow(0 4px 0 #0002); }
+.qc-bought { font-family: 'Oswald', system-ui, sans-serif; color: #ff9a2a; }
+.qc-toast { position: absolute; left: 50%; top: 330px; translate: -50% 0; z-index: 90; padding: 20px 48px 22px; border-radius: 44px; white-space: nowrap;
+  background: #ffffffee; color: #24407a; font: 42px/1.2 'Oswald', system-ui, sans-serif; pointer-events: none; box-shadow: 0 8px 0 #1b4f9c55; }
+.qc-fx { position: absolute; pointer-events: none; z-index: 45; }
+.s-btn-text, .s-btn-sub { padding-top: 0; }

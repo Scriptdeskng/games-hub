@@ -1,0 +1,488 @@
+{
+  "kind": "popup",
+  "openSound": "win",
+  "preview": {
+    "lvl": 12,
+    "score": 420,
+    "best": 420,
+    "earned": 20,
+    "quote": "KNOWLEDGE IS POWER",
+    "author": "Francis Bacon"
+  },
+  "objects": [
+    {
+      "type": "sprite",
+      "id": "bg",
+      "src": "assets/bg/bg_pop.jpg",
+      "x": 0,
+      "y": 0,
+      "w": null,
+      "h": null,
+      "fit": "cover",
+      "anchor": "stretch",
+      "style": {
+        "width": "100%",
+        "height": "100%"
+      },
+      "under": true,
+      "enter": {
+        "anim": "popIn"
+      }
+    },
+    {
+      "type": "sprite",
+      "id": "rays",
+      "src": "assets/fx/shine.png",
+      "x": 40,
+      "y": 0,
+      "w": 1000,
+      "h": 1000,
+      "opacity": 0,
+      "under": true,
+      "enter": {
+        "anim": "popIn",
+        "delay": 0.06
+      }
+    },
+    {
+      "type": "button",
+      "id": "back",
+      "x": 57.8,
+      "y": 57.6,
+      "w": 72,
+      "h": 72,
+      "sound": "close",
+      "children": [
+        {
+          "type": "sprite",
+          "id": "backIcon",
+          "x": 0,
+          "y": 0,
+          "w": 72,
+          "h": 72,
+          "src": "assets/icons/back.png",
+          "fit": "contain"
+        }
+      ],
+      "anchor": "top-left",
+      "onTap": "call:home",
+      "enter": {
+        "anim": "riseIn",
+        "delay": 0.18
+      },
+      "tapFeel": "press"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "x": 238.6,
+      "y": 177.9,
+      "w": 602.8,
+      "h": 114,
+      "text": "LEVEL {{lvl}}",
+      "textStyle": "title",
+      "size": 100,
+      "wrap": false,
+      "overflow": "shrink",
+      "anchor": "top",
+      "enter": {
+        "anim": "dropIn",
+        "delay": 0.24
+      }
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "x": 164.7,
+      "y": 305.5,
+      "w": 750.7,
+      "h": 126.2,
+      "text": "CRACKED!",
+      "textStyle": "headW",
+      "size": 104,
+      "wrap": false,
+      "overflow": "shrink",
+      "enter": {
+        "anim": "dropIn",
+        "delay": 0.3
+      }
+    },
+    {
+      "type": "sprite",
+      "id": "star2",
+      "x": 489.6,
+      "y": 513.8,
+      "w": 100.7,
+      "h": 100.7,
+      "src": "assets/icons/star.png",
+      "fit": "contain",
+      "scale": 1.5,
+      "_star": {
+        "src": "assets/icons/star.png",
+        "emptySrc": "assets/icons/star_off.png",
+        "color": "#ffd23f",
+        "emptyColor": "#ffffff55"
+      },
+      "class": "set-stars",
+      "enter": {
+        "anim": "popIn",
+        "delay": 0.36
+      }
+    },
+    {
+      "type": "sprite",
+      "id": "star3",
+      "x": 633.4,
+      "y": 514.2,
+      "w": 100.7,
+      "h": 100.7,
+      "src": "assets/icons/star_off.png",
+      "fit": "contain",
+      "scale": 1.5,
+      "_star": {
+        "src": "assets/icons/star.png",
+        "emptySrc": "assets/icons/star_off.png",
+        "color": "#ffd23f",
+        "emptyColor": "#ffffff55"
+      },
+      "class": "set-stars",
+      "enter": {
+        "anim": "popIn",
+        "delay": 0.42
+      }
+    },
+    {
+      "type": "sprite",
+      "id": "star1",
+      "x": 346.3,
+      "y": 515,
+      "w": 100.7,
+      "h": 100.7,
+      "src": "assets/icons/star.png",
+      "fit": "contain",
+      "scale": 1.5,
+      "_star": {
+        "src": "assets/icons/star.png",
+        "emptySrc": "assets/icons/star_off.png",
+        "color": "#ffd23f",
+        "emptyColor": "#ffffff55"
+      },
+      "class": "set-stars",
+      "enter": {
+        "anim": "popIn",
+        "delay": 0.48
+      }
+    },
+    {
+      "id": "scoreCard",
+      "x": 144.8,
+      "y": 672.1,
+      "w": 359.9,
+      "h": 230.3,
+      "type": "nine",
+      "src": "assets/ui/tile_white.png",
+      "slice": [
+        34,
+        34,
+        34,
+        34
+      ],
+      "border": [
+        30,
+        30,
+        30,
+        30
+      ],
+      "children": [
+        {
+          "type": "text",
+          "id": "score",
+          "x": 49.5,
+          "y": 47.3,
+          "w": 260.4,
+          "h": 65.3,
+          "text": "SCORE",
+          "textStyle": "small",
+          "size": 52,
+          "wrap": false,
+          "overflow": "shrink"
+        },
+        {
+          "type": "text",
+          "id": "scoreValue",
+          "x": 49.8,
+          "y": 119.9,
+          "w": 258.7,
+          "h": 63.4,
+          "text": "0",
+          "textStyle": "head",
+          "size": 80,
+          "wrap": false,
+          "overflow": "shrink"
+        }
+      ],
+      "enter": {
+        "anim": "popIn",
+        "delay": 0.54
+      }
+    },
+    {
+      "id": "bestCard",
+      "x": 576.5,
+      "y": 672.1,
+      "w": 359.9,
+      "h": 230.3,
+      "type": "nine",
+      "src": "assets/ui/tile_white.png",
+      "slice": [
+        34,
+        34,
+        34,
+        34
+      ],
+      "border": [
+        30,
+        30,
+        30,
+        30
+      ],
+      "children": [
+        {
+          "type": "text",
+          "id": "best",
+          "x": 37.4,
+          "y": 58.4,
+          "w": 286.1,
+          "h": 42,
+          "text": "BEST",
+          "textStyle": "small",
+          "size": 52,
+          "wrap": false,
+          "overflow": "shrink"
+        },
+        {
+          "type": "text",
+          "id": "bestValue",
+          "x": 132.9,
+          "y": 131.6,
+          "w": 94.6,
+          "h": 40.7,
+          "text": "{{best}}",
+          "textStyle": "head",
+          "size": 80,
+          "wrap": false,
+          "overflow": "shrink"
+        }
+      ],
+      "enter": {
+        "anim": "popIn",
+        "delay": 0.6
+      }
+    },
+    {
+      "id": "youGotBadge",
+      "x": 410.5,
+      "y": 876.7,
+      "w": 259.1,
+      "h": 259.1,
+      "type": "group",
+      "children": [
+        {
+          "type": "sprite",
+          "id": "youGotBadgeBack",
+          "x": 0,
+          "y": 0,
+          "w": 259.1,
+          "h": 259.1,
+          "src": "assets/ui/circle_white.png",
+          "fit": "fill"
+        },
+        {
+          "type": "text",
+          "id": "youGot",
+          "x": -0.2,
+          "y": 66,
+          "w": 258.8,
+          "h": 47.1,
+          "text": "YOU GOT",
+          "textStyle": "small",
+          "size": 40,
+          "wrap": false,
+          "overflow": "shrink"
+        },
+        {
+          "type": "text",
+          "id": "youGotValue",
+          "x": 11.8,
+          "y": 117.2,
+          "w": 124.4,
+          "h": 76.3,
+          "text": "+{{earned}}",
+          "textStyle": "head",
+          "size": 52,
+          "align": "right",
+          "wrap": false,
+          "overflow": "shrink"
+        },
+        {
+          "id": "diamond",
+          "x": 151.7,
+          "y": 128.2,
+          "w": 62.1,
+          "h": 62.1,
+          "type": "sprite",
+          "src": "assets/icons/coin.png",
+          "fit": "contain"
+        }
+      ],
+      "_textColor": "#2f6fd6",
+      "enter": {
+        "anim": "popIn",
+        "delay": 0.66
+      }
+    },
+    {
+      "type": "button",
+      "id": "restart",
+      "x": 165.8,
+      "y": 1500,
+      "w": 345.4,
+      "h": 143.9,
+      "onTap": "call:home",
+      "skin": "white",
+      "children": [],
+      "label": {
+        "text": "MENU"
+      },
+      "enter": {
+        "anim": "popIn",
+        "delay": 0.84
+      },
+      "tapFeel": "press"
+    },
+    {
+      "type": "button",
+      "id": "next",
+      "x": 568.8,
+      "y": 1500.6,
+      "w": 345.4,
+      "h": 143.9,
+      "onTap": "call:next",
+      "skin": "green",
+      "children": [
+        {
+          "type": "text",
+          "id": "nextLabel",
+          "x": 40.8,
+          "y": 1.1,
+          "w": 219,
+          "h": 141.6,
+          "text": "NEXT",
+          "size": 52,
+          "wrap": false,
+          "overflow": "shrink",
+          "textStyle": "btnLight"
+        },
+        {
+          "id": "nextIcon",
+          "x": 240.4,
+          "y": 48.1,
+          "w": 46.1,
+          "h": 46.1,
+          "type": "svg",
+          "markup": "<svg id=\"Layer_1\" data-name=\"Layer 1\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\" width=\"100%\" height=\"100%\" preserveAspectRatio=\"xMidYMid meet\" fill=\"#ffffff\"><polygon points=\"14.27 40 28.73 25.19 33.81 20 28.73 14.81 14.27 0 9.2 5.19 23.65 20 9.2 34.81 14.27 40\"/></svg>"
+        }
+      ],
+      "idle": {
+        "anim": "breathe",
+        "amt": 1.03,
+        "dur": 0.9
+      },
+      "enter": {
+        "anim": "riseIn",
+        "delay": 0.9
+      },
+      "tapFeel": "press"
+    },
+    {
+      "type": "nine",
+      "id": "coinBar",
+      "src": "assets/ui/tile_white.png",
+      "slice": [
+        34,
+        34,
+        34,
+        34
+      ],
+      "border": [
+        27,
+        27,
+        27,
+        27
+      ],
+      "x": 744,
+      "y": 48,
+      "w": 300,
+      "h": 112,
+      "children": [
+        {
+          "type": "sprite",
+          "id": "coinIcon",
+          "src": "assets/icons/coin.png",
+          "x": 6,
+          "y": 6,
+          "w": 100,
+          "h": 100
+        },
+        {
+          "type": "text",
+          "id": "coinText",
+          "text": "{{coins}}",
+          "x": 100,
+          "y": 14,
+          "w": 180,
+          "h": 84,
+          "textStyle": "hud",
+          "align": "center"
+        }
+      ],
+      "enter": {
+        "anim": "popIn",
+        "delay": 0.12
+      }
+    },
+    {
+      "type": "text",
+      "id": "quoteLine",
+      "text": "“{{quote}}”",
+      "x": 90,
+      "y": 1176,
+      "w": 900,
+      "h": 96,
+      "textStyle": "headW",
+      "size": 40,
+      "wrap": true,
+      "overflow": "shrink",
+      "enter": {
+        "anim": "dropIn",
+        "delay": 0.72
+      }
+    },
+    {
+      "type": "text",
+      "id": "authorLine",
+      "text": "— {{author}}",
+      "x": 90,
+      "y": 1290,
+      "w": 900,
+      "h": 60,
+      "textStyle": "headW",
+      "size": 34,
+      "enter": {
+        "anim": "dropIn",
+        "delay": 0.78
+      }
+    }
+  ],
+  "bakedFrom": "level-complete-v2"
+}

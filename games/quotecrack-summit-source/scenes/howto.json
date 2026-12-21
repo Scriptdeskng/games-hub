@@ -1,0 +1,108 @@
+{
+  "kind": "popup",
+  "objects": [
+    {
+      "type": "nine",
+      "id": "panel",
+      "src": "assets/ui/tile_white.png",
+      "slice": [
+        34,
+        34,
+        34,
+        34
+      ],
+      "border": [
+        48,
+        48,
+        48,
+        48
+      ],
+      "x": 90,
+      "y": 370,
+      "w": 900,
+      "h": 1180,
+      "enter": {
+        "anim": "popIn"
+      }
+    },
+    {
+      "type": "text",
+      "id": "htTitle",
+      "text": "HOW TO PLAY",
+      "x": 140,
+      "y": 420,
+      "w": 800,
+      "h": 100,
+      "textStyle": "head",
+      "size": 72,
+      "enter": {
+        "anim": "dropIn",
+        "delay": 0.06
+      }
+    },
+    {
+      "type": "group",
+      "id": "demo",
+      "x": 140,
+      "y": 540,
+      "w": 800,
+      "h": 340,
+      "children": [],
+      "enter": {
+        "anim": "popIn",
+        "delay": 0.12
+      }
+    },
+    {
+      "type": "text",
+      "id": "ht1",
+      "text": "Every letter of the quote has a number. The same number is always the same letter.",
+      "x": 150,
+      "y": 900,
+      "w": 780,
+      "h": 150,
+      "textStyle": "body",
+      "size": 36,
+      "wrap": true,
+      "enter": {
+        "anim": "dropIn",
+        "delay": 0.18
+      }
+    },
+    {
+      "type": "text",
+      "id": "ht2",
+      "text": "Tap a box, then type its letter. A wrong letter costs a mistake.",
+      "x": 150,
+      "y": 1060,
+      "w": 780,
+      "h": 110,
+      "textStyle": "body",
+      "size": 36,
+      "wrap": true,
+      "enter": {
+        "anim": "dropIn",
+        "delay": 0.24
+      }
+    },
+    {
+      "type": "button",
+      "id": "htOk",
+      "skin": "green",
+      "x": 340,
+      "y": 1210,
+      "w": 400,
+      "h": 140,
+      "onTap": "close",
+      "label": {
+        "text": "GOT IT",
+        "size": 56
+      },
+      "enter": {
+        "anim": "popIn",
+        "delay": 0.3
+      },
+      "tapFeel": "press"
+    }
+  ]
+}

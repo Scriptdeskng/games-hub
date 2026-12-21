@@ -1,0 +1,14 @@
+{
+  "kind": "popup",
+  "objects": [
+    { "type": "rect", "id": "panel", "x": 110, "y": 430, "w": 860, "h": 1040, "fill": "#fff6dc", "radius": 60, "shadow": "0 16px 0 #7a3500, 0 30px 60px #0006", "children": [
+      { "type": "text", "id": "title", "text": "BUY A LIFE", "x": 30, "y": 50, "w": 800, "h": 110, "textStyle": "title", "size": 66 },
+      { "type": "sprite", "id": "icon", "src": "assets/ui/life_bought.png", "x": 330, "y": 170, "w": 200, "h": 174, "idle": { "anim": "bob" } },
+      { "type": "text", "id": "msg", "text": "A bought life costs {{lifeCost}} coins and {{pointCost}} leaderboard points.\nIt keeps until you use it and gives +{{extraMoves}} moves.", "x": 60, "y": 370, "w": 740, "h": 230, "textStyle": "body", "size": 34 },
+      { "type": "text", "id": "have", "text": "Bought lives: {{boughtLives}}  ·  Coins: {{coins}}", "x": 60, "y": 610, "w": 740, "h": 60, "textStyle": "small", "size": 30 },
+      { "type": "button", "id": "buy", "skin": "green", "label": { "text": "BUY · {{lifeCost}}", "size": 52 }, "x": 130, "y": 700, "w": 600, "h": 170, "onTap": "call:buyLife", "idle": { "anim": "breathe", "amt": 1.03 } },
+      { "type": "button", "id": "close", "skin": "yellow", "label": { "text": "CLOSE", "size": 40 }, "x": 230, "y": 890, "w": 400, "h": 130, "onTap": "close" }
+    ] }
+  ],
+  "preview": { "lifeCost": 60, "pointCost": 100, "extraMoves": 3, "boughtLives": 1, "coins": 240 }
+}

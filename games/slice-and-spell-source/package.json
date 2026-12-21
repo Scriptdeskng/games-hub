@@ -1,0 +1,12 @@
+{
+  "name": "slice-and-spell",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Slice & Spell - HTML5 game for Vuma Games",
+  "scripts": {
+    "build": "sh build.sh"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

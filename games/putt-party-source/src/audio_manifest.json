@@ -1,0 +1,58 @@
+{
+ "sfx": {
+  "putt": "putt.mp3",
+  "puttHard": "puttHard.mp3",
+  "swing": "swing.mp3",
+  "bounce": "bounce.mp3",
+  "bounce2": "bounce2.mp3",
+  "post": "post.mp3",
+  "mill": "mill.mp3",
+  "cup": "cup.mp3",
+  "cupBig": "cupBig.mp3",
+  "ace": "ace.mp3",
+  "lip": "lip.mp3",
+  "splash": "splash.mp3",
+  "bubbles": "bubbles.mp3",
+  "sand": "sand.mp3",
+  "coin": "coin.mp3",
+  "coinBig": "coinBig.mp3",
+  "button": "button.mp3",
+  "popup": "popup.mp3",
+  "denied": "denied.mp3",
+  "charge": "charge.mp3",
+  "bonus": "bonus.mp3",
+  "tick": "tick.mp3",
+  "win": "win.mp3",
+  "lose": "lose.mp3",
+  "star": "star.mp3",
+  "voiceWow": "voiceWow.mp3",
+  "voiceOh": "voiceOh.mp3",
+  "voiceCool": "voiceCool.mp3",
+  "voiceVictory": "voiceVictory.mp3",
+  "voiceFail": "voiceFail.mp3",
+  "voiceStart": "voiceStart.mp3",
+  "voiceJoy": "voiceJoy.mp3"
+ },
+ "music": {
+  "menu": {
+   "file": "music_menu.mp3",
+   "duration": 52.3637
+  },
+  "meadow": {
+   "file": "music_meadow.mp3",
+   "duration": 17.4832
+  },
+  "beach": {
+   "file": "music_beach.mp3",
+   "duration": 139.6763
+  },
+  "canyon": {
+   "file": "music_canyon.mp3",
+   "duration": 19.2747
+  },
+  "party": {
+   "file": "music_party.mp3",
+   "duration": 60.0
+  }
+ }
+}

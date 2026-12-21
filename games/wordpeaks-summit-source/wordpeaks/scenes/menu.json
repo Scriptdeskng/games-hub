@@ -1,0 +1,310 @@
+{
+ "kind": "screen",
+ "music": "main",
+ "background": {
+  "color": "#5ec8ff"
+ },
+ "objects": [
+  {
+   "type": "sprite",
+   "id": "bg",
+   "src": "assets/bg/bg_2.jpg",
+   "fit": "cover",
+   "anchor": "stretch",
+   "style": {
+    "width": "100%",
+    "height": "100%"
+   }
+  },
+  {
+   "type": "group",
+   "id": "top",
+   "x": 0,
+   "y": 0,
+   "w": 1080,
+   "h": 170,
+   "anchor": "stretch-x top",
+   "children": [
+    {
+     "type": "nine",
+     "id": "pointsBar",
+     "src": "assets/ui/bar_navy.png",
+     "slice": [
+      0,
+      15,
+      0,
+      16
+     ],
+     "border": [
+      0,
+      21.5625,
+      0,
+      23.0
+     ],
+     "x": 30,
+     "y": 44,
+     "w": 320,
+     "h": 92,
+     "children": [
+      {
+       "type": "sprite",
+       "id": "pStar",
+       "src": "assets/icons/star.png",
+       "x": -14,
+       "y": -6,
+       "w": 104,
+       "h": 104
+      },
+      {
+       "type": "text",
+       "id": "pointsText",
+       "text": "{{total}}",
+       "x": 92,
+       "y": 0,
+       "w": 210,
+       "h": 92,
+       "textStyle": "hud",
+       "size": 42
+      }
+     ],
+     "anchor": "top-left"
+    },
+    {
+     "type": "nine",
+     "id": "coinBar",
+     "src": "assets/ui/bar_navy.png",
+     "slice": [
+      0,
+      15,
+      0,
+      16
+     ],
+     "border": [
+      0,
+      21.5625,
+      0,
+      23.0
+     ],
+     "x": 730,
+     "y": 44,
+     "w": 320,
+     "h": 92,
+     "children": [
+      {
+       "type": "sprite",
+       "id": "coinIcon",
+       "src": "assets/icons/coin.png",
+       "x": -10,
+       "y": 2,
+       "w": 82,
+       "h": 89
+      },
+      {
+       "type": "text",
+       "id": "coinText",
+       "text": "{{coins}}",
+       "x": 80,
+       "y": 0,
+       "w": 220,
+       "h": 92,
+       "textStyle": "hud",
+       "size": 42
+      }
+     ],
+     "anchor": "top-right"
+    }
+   ]
+  },
+  {
+   "type": "sprite",
+   "id": "logo",
+   "src": "assets/ui/logo.png",
+   "x": 80,
+   "y": 230,
+   "w": 920,
+   "h": 423,
+   "enter": {
+    "anim": "elasticIn",
+    "dur": 0.9
+   },
+   "idle": {
+    "anim": "bob",
+    "px": 10,
+    "dur": 2.4
+   }
+  },
+  {
+   "type": "nine",
+   "id": "levelFlag",
+   "src": "assets/ui/flag_blue.png",
+   "slice": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "x": 190,
+   "y": 760,
+   "w": 700,
+   "h": 197,
+   "enter": {
+    "anim": "popIn",
+    "delay": 0.2
+   },
+   "children": [
+    {
+     "type": "text",
+     "id": "levelText",
+     "text": "LEVEL {{level}}",
+     "x": 60,
+     "y": 20,
+     "w": 580,
+     "h": 120,
+     "textStyle": "title",
+     "size": 76
+    }
+   ]
+  },
+  {
+   "type": "nine",
+   "id": "livesPanel",
+   "src": "assets/ui/bar_navy.png",
+   "slice": [
+    0,
+    15,
+    0,
+    16
+   ],
+   "border": [
+    0,
+    35.15625,
+    0,
+    37.5
+   ],
+   "x": 240,
+   "y": 985,
+   "w": 600,
+   "h": 150,
+   "children": [
+    {
+     "type": "group",
+     "id": "menuHearts",
+     "x": 0,
+     "y": 8,
+     "w": 600,
+     "h": 96
+    },
+    {
+     "type": "text",
+     "id": "livesNote",
+     "text": "{{livesNote}}",
+     "x": 10,
+     "y": 100,
+     "w": 580,
+     "h": 44,
+     "textStyle": "small",
+     "size": 28
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "id": "play",
+   "skin": "green",
+   "label": {
+    "text": "PLAY",
+    "size": 72
+   },
+   "x": 250,
+   "y": 1190,
+   "w": 580,
+   "h": 190,
+   "onTap": "call:play",
+   "enter": {
+    "anim": "popIn",
+    "delay": 0.4
+   },
+   "idle": {
+    "anim": "breathe",
+    "amt": 1.04
+   }
+  },
+  {
+   "type": "button",
+   "id": "buyLife",
+   "skin": "yellow",
+   "label": {
+    "text": "BUY A LIFE",
+    "size": 44
+   },
+   "x": 300,
+   "y": 1410,
+   "w": 480,
+   "h": 150,
+   "onTap": "call:openShop",
+   "enter": {
+    "anim": "popIn",
+    "delay": 0.5
+   }
+  },
+  {
+   "type": "group",
+   "id": "bottom",
+   "x": 0,
+   "y": 1730,
+   "w": 1080,
+   "h": 170,
+   "anchor": "stretch-x bottom",
+   "children": [
+    {
+     "type": "button",
+     "id": "soundBtn",
+     "skin": "roundBlue",
+     "x": 40,
+     "y": 0,
+     "w": 132,
+     "h": 147,
+     "icon": {
+      "src": "assets/icons/ic_sound.png",
+      "scale": 0.52
+     },
+     "onTap": "call:toggleSound",
+     "anchor": "bottom-left"
+    },
+    {
+     "type": "button",
+     "id": "musicBtn",
+     "skin": "roundBlue",
+     "x": 190,
+     "y": 0,
+     "w": 132,
+     "h": 147,
+     "icon": {
+      "src": "assets/icons/ic_music.png",
+      "scale": 0.52
+     },
+     "onTap": "call:toggleMusic",
+     "anchor": "bottom-left"
+    },
+    {
+     "type": "button",
+     "id": "helpBtn",
+     "skin": "roundOrange",
+     "x": 908,
+     "y": 0,
+     "w": 132,
+     "h": 147,
+     "icon": {
+      "src": "assets/icons/ic_help.png",
+      "scale": 0.52
+     },
+     "onTap": "call:howTo",
+     "anchor": "bottom-right"
+    }
+   ]
+  }
+ ],
+ "preview": {
+  "livesNote": "3 free lives today"
+ }
+}

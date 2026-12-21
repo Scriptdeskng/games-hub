@@ -1,0 +1,86 @@
+{
+  "kind": "popup",
+  "objects": [
+    {
+      "type": "sprite",
+      "src": "assets/kit/popups/box4.png",
+      "x": 100,
+      "y": 250,
+      "w": 880,
+      "h": 1300
+    },
+    {
+      "type": "button",
+      "id": "closeX",
+      "icon": "assets/kit/popups/close.png",
+      "x": 900,
+      "y": 210,
+      "w": 113,
+      "h": 119,
+      "onTap": "call:close"
+    },
+    {
+      "type": "text",
+      "text": "HOW TO PLAY",
+      "x": 100,
+      "y": 300,
+      "w": 880,
+      "h": 110,
+      "size": 80,
+      "color": "#213a47"
+    },
+    {
+      "type": "group",
+      "id": "demo",
+      "x": 340,
+      "y": 430,
+      "w": 400,
+      "h": 210
+    },
+    {
+      "type": "text",
+      "text": "Slide your finger across touching letters to make words (3 letters or more). Letters can touch sideways, up, down or corner to corner. Each letter once per word.",
+      "x": 160,
+      "y": 660,
+      "w": 760,
+      "h": 260,
+      "size": 40,
+      "color": "#213a47",
+      "lineHeight": 1.3
+    },
+    {
+      "type": "text",
+      "text": "2L / 3L: that letter counts 2× or 3×\n2W / 3W: the whole word counts 2× or 3×\nLong words get a bonus: 5 letters +5, 6 letters +10…",
+      "x": 160,
+      "y": 930,
+      "w": 760,
+      "h": 200,
+      "size": 38,
+      "color": "#7a8b95",
+      "lineHeight": 1.35
+    },
+    {
+      "type": "text",
+      "text": "Reach the target score in 90 seconds to pass the level. Miss it and you lose a life. You get 3 free lives a day.",
+      "x": 160,
+      "y": 1140,
+      "w": 760,
+      "h": 170,
+      "size": 40,
+      "color": "#213a47",
+      "lineHeight": 1.3
+    },
+    {
+      "type": "button",
+      "id": "ok",
+      "skin": "green",
+      "label": "GOT IT!",
+      "x": 240,
+      "y": 1350,
+      "w": 600,
+      "h": 126,
+      "onTap": "call:close",
+      "tapFeel": "buttonPress"
+    }
+  ]
+}

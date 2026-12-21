@@ -1,0 +1,361 @@
+{
+  "kind": "screen",
+  "music": "game",
+  "objects": [
+    {
+      "type": "sprite",
+      "id": "bg",
+      "src": "assets/kit/gameplay/bg.png",
+      "x": 0,
+      "y": 0,
+      "w": 1080,
+      "h": 1920,
+      "fit": "cover"
+    },
+    {
+      "type": "button",
+      "id": "pauseBtn",
+      "icon": "assets/kit/gameplay/menu-icon.png",
+      "x": 40,
+      "y": 50,
+      "w": 100,
+      "h": 102,
+      "onTap": "call:pause",
+      "tapFeel": "buttonPress"
+    },
+    {
+      "type": "text",
+      "id": "levelText",
+      "text": "LEVEL {{level}}",
+      "x": 240,
+      "y": 50,
+      "w": 600,
+      "h": 100,
+      "size": 72,
+      "color": "#ffffff",
+      "class": "outline-thin"
+    },
+    {
+      "type": "rect",
+      "class": "pill",
+      "x": 800,
+      "y": 56,
+      "w": 240,
+      "h": 92,
+      "children": [
+        {
+          "type": "sprite",
+          "src": "assets/kit/settings/coins.png",
+          "x": 20,
+          "y": 8,
+          "w": 54,
+          "h": 77
+        },
+        {
+          "type": "text",
+          "id": "coins",
+          "text": "{{coins}}",
+          "x": 84,
+          "y": 0,
+          "w": 140,
+          "h": 92,
+          "textStyle": "hud",
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "type": "rect",
+      "id": "header",
+      "class": "panel",
+      "x": 60,
+      "y": 190,
+      "w": 960,
+      "h": 300,
+      "children": [
+        {
+          "type": "text",
+          "text": "SCORE",
+          "x": 50,
+          "y": 26,
+          "w": 300,
+          "h": 60,
+          "size": 44,
+          "color": "#7a8b95",
+          "align": "left"
+        },
+        {
+          "type": "text",
+          "id": "found",
+          "text": "{{found}} WORDS",
+          "x": 330,
+          "y": 26,
+          "w": 300,
+          "h": 60,
+          "size": 44,
+          "color": "#8db833"
+        },
+        {
+          "type": "text",
+          "id": "score",
+          "text": "{{score}}",
+          "x": 50,
+          "y": 76,
+          "w": 400,
+          "h": 110,
+          "size": 110,
+          "color": "#213a47",
+          "align": "left"
+        },
+        {
+          "type": "text",
+          "text": "TARGET {{target}}",
+          "x": 470,
+          "y": 26,
+          "w": 440,
+          "h": 60,
+          "size": 44,
+          "color": "#7a8b95",
+          "align": "right"
+        },
+        {
+          "type": "text",
+          "id": "time",
+          "text": "{{time}}",
+          "x": 470,
+          "y": 76,
+          "w": 440,
+          "h": 110,
+          "size": 110,
+          "color": "#213a47",
+          "align": "right"
+        },
+        {
+          "type": "rect",
+          "id": "barTrack",
+          "class": "bar-track",
+          "x": 50,
+          "y": 206,
+          "w": 860,
+          "h": 46,
+          "children": [
+            {
+              "type": "rect",
+              "id": "barFill",
+              "class": "bar-fill",
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 46
+            }
+          ]
+        },
+        {
+          "type": "sprite",
+          "id": "star1",
+          "class": "star-mark",
+          "src": "assets/ui/star.png",
+          "x": 457,
+          "y": 192,
+          "w": 72,
+          "h": 72
+        },
+        {
+          "type": "sprite",
+          "id": "star2",
+          "class": "star-mark",
+          "src": "assets/ui/star.png",
+          "x": 672,
+          "y": 192,
+          "w": 72,
+          "h": 72
+        },
+        {
+          "type": "sprite",
+          "id": "star3",
+          "class": "star-mark",
+          "src": "assets/ui/star.png",
+          "x": 880,
+          "y": 192,
+          "w": 72,
+          "h": 72
+        }
+      ]
+    },
+    {
+      "type": "rect",
+      "id": "timeTrack",
+      "class": "bar-track",
+      "x": 110,
+      "y": 512,
+      "w": 860,
+      "h": 22,
+      "children": [
+        {
+          "type": "rect",
+          "id": "timeFill",
+          "class": "bar-fill time",
+          "x": 0,
+          "y": 0,
+          "w": 860,
+          "h": 22
+        }
+      ]
+    },
+    {
+      "type": "rect",
+      "id": "wordBar",
+      "class": "pill",
+      "x": 140,
+      "y": 560,
+      "w": 800,
+      "h": 120,
+      "children": [
+        {
+          "type": "text",
+          "id": "word",
+          "text": "{{word}}",
+          "x": 30,
+          "y": 0,
+          "w": 560,
+          "h": 120,
+          "size": 74,
+          "color": "#ffffff",
+          "align": "left",
+          "wrap": false
+        },
+        {
+          "type": "text",
+          "id": "wordScore",
+          "text": "{{wordScore}}",
+          "x": 590,
+          "y": 0,
+          "w": 180,
+          "h": 120,
+          "size": 64,
+          "color": "#ffe86b",
+          "align": "right"
+        }
+      ]
+    },
+    {
+      "type": "rect",
+      "id": "boardBg",
+      "class": "board-bg",
+      "x": 60,
+      "y": 720,
+      "w": 960,
+      "h": 960
+    },
+    {
+      "type": "group",
+      "id": "board",
+      "x": 80,
+      "y": 740,
+      "w": 920,
+      "h": 920
+    },
+    {
+      "type": "text",
+      "id": "praise",
+      "class": "praise",
+      "text": "",
+      "x": 0,
+      "y": 640,
+      "w": 1080,
+      "h": 140
+    },
+    {
+      "type": "button",
+      "id": "shuffleBtn",
+      "x": 70,
+      "y": 1730,
+      "w": 440,
+      "h": 126,
+      "onTap": "call:shuffle",
+      "children": [
+        {
+          "type": "sprite",
+          "src": "assets/kit/gameplay/shuffle.png",
+          "x": 0,
+          "y": 0,
+          "w": 440,
+          "h": 126
+        },
+        {
+          "type": "rect",
+          "class": "pill",
+          "x": 300,
+          "y": -40,
+          "w": 150,
+          "h": 66,
+          "children": [
+            {
+              "type": "sprite",
+              "src": "assets/kit/settings/coins.png",
+              "x": 10,
+              "y": 6,
+              "w": 38,
+              "h": 54
+            },
+            {
+              "type": "text",
+              "class": "cost",
+              "text": "{{shuffleCost}}",
+              "x": 54,
+              "y": 0,
+              "w": 86,
+              "h": 66,
+              "color": "#ffffff",
+              "align": "left"
+            }
+          ]
+        }
+      ],
+      "tapFeel": "buttonPress"
+    },
+    {
+      "type": "button",
+      "id": "hintBtn",
+      "skin": "small",
+      "label": "HINT",
+      "x": 570,
+      "y": 1730,
+      "w": 440,
+      "h": 126,
+      "onTap": "call:hint",
+      "children": [
+        {
+          "type": "rect",
+          "class": "pill",
+          "x": 300,
+          "y": -40,
+          "w": 150,
+          "h": 66,
+          "children": [
+            {
+              "type": "sprite",
+              "src": "assets/kit/settings/coins.png",
+              "x": 10,
+              "y": 6,
+              "w": 38,
+              "h": 54
+            },
+            {
+              "type": "text",
+              "class": "cost",
+              "text": "{{hintCost}}",
+              "x": 54,
+              "y": 0,
+              "w": 86,
+              "h": 66,
+              "color": "#ffffff",
+              "align": "left"
+            }
+          ]
+        }
+      ],
+      "tapFeel": "buttonPress"
+    }
+  ]
+}

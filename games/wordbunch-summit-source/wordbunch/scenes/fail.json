@@ -1,0 +1,203 @@
+{
+ "kind": "popup",
+ "openSound": "fail",
+ "preview": {
+  "failMsg": "Keep this board with 2 more mistakes allowed, or start it again.",
+  "groupsText": "2 / 4",
+  "lifeCost": 60
+ },
+ "objects": [
+  {
+   "type": "sprite",
+   "id": "bg",
+   "src": "assets/bg/bg_pop.jpg",
+   "x": 0,
+   "y": 0,
+   "w": null,
+   "h": null,
+   "fit": "cover",
+   "anchor": "stretch",
+   "style": {
+    "width": "100%",
+    "height": "100%"
+   }
+  },
+  {
+   "type": "text",
+   "id": "failTitle",
+   "text": "OUT OF MISTAKES",
+   "x": 60,
+   "y": 110,
+   "w": 960,
+   "h": 120,
+   "textStyle": "title",
+   "size": 84
+  },
+  {
+   "type": "group",
+   "id": "heart",
+   "x": 340,
+   "y": 250,
+   "w": 400,
+   "h": 400,
+   "children": [
+    {
+     "type": "sprite",
+     "id": "heartBack",
+     "src": "assets/ui/heart_back.png",
+     "x": 0,
+     "y": 0,
+     "w": 400,
+     "h": 400
+    },
+    {
+     "type": "sprite",
+     "id": "heartL",
+     "src": "assets/ui/heart_l.png",
+     "x": 70,
+     "y": 60,
+     "w": 163,
+     "h": 286
+    },
+    {
+     "type": "sprite",
+     "id": "heartR",
+     "src": "assets/ui/heart_r.png",
+     "x": 200,
+     "y": 60,
+     "w": 183,
+     "h": 286
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "stat1",
+   "x": 170,
+   "y": 690,
+   "w": 300,
+   "h": 300,
+   "children": [
+    {
+     "type": "sprite",
+     "id": "stat1Back",
+     "src": "assets/ui/circle_white.png",
+     "x": 0,
+     "y": 0,
+     "w": 300,
+     "h": 300
+    },
+    {
+     "type": "text",
+     "id": "stat1Lbl",
+     "text": "GROUPS",
+     "x": 0,
+     "y": 78,
+     "w": 300,
+     "h": 50,
+     "textStyle": "small",
+     "size": 34
+    },
+    {
+     "type": "text",
+     "id": "stat1Val",
+     "text": "{{groupsText}}",
+     "x": 0,
+     "y": 125,
+     "w": 300,
+     "h": 90,
+     "textStyle": "head",
+     "size": 70
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "stat2",
+   "x": 610,
+   "y": 690,
+   "w": 300,
+   "h": 300,
+   "children": [
+    {
+     "type": "sprite",
+     "id": "stat2Back",
+     "src": "assets/ui/circle_white.png",
+     "x": 0,
+     "y": 0,
+     "w": 300,
+     "h": 300
+    },
+    {
+     "type": "text",
+     "id": "stat2Lbl",
+     "text": "LIVES",
+     "x": 0,
+     "y": 78,
+     "w": 300,
+     "h": 50,
+     "textStyle": "small",
+     "size": 34
+    },
+    {
+     "type": "group",
+     "id": "failHearts",
+     "x": 30,
+     "y": 135,
+     "w": 240,
+     "h": 70,
+     "children": []
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "msg",
+   "text": "{{failMsg}}",
+   "x": 110,
+   "y": 1030,
+   "w": 860,
+   "h": 150,
+   "textStyle": "headW",
+   "size": 40,
+   "wrap": true,
+   "overflow": "shrink"
+  },
+  {
+   "type": "button",
+   "id": "continue",
+   "skin": "green",
+   "x": 190,
+   "y": 1220,
+   "w": 700,
+   "h": 190,
+   "onTap": "call:buyContinue",
+   "idle": {
+    "anim": "breathe",
+    "amt": 1.03
+   },
+   "label": {
+    "text": "+2 MISTAKES",
+    "sub": "{{lifeCost}} coins  \u00b7  \u2212{{pointCost}} points",
+    "size": 62,
+    "subSize": 32
+   }
+  },
+  {
+   "type": "button",
+   "id": "giveUp",
+   "skin": "orange",
+   "x": 240,
+   "y": 1450,
+   "w": 600,
+   "h": 170,
+   "onTap": "call:giveUp",
+   "label": {
+    "text": "TRY AGAIN",
+    "sub": "uses a life",
+    "size": 56,
+    "subSize": 30
+   }
+  }
+ ]
+}

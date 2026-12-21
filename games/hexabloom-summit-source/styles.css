@@ -1,0 +1,66 @@
+/* Hexa Bloom: board, tray and small extras. Scenes hold the layout; these are the pieces made by main.js. */
+
+.hb-screen { mix-blend-mode: screen; }
+.hb-off { opacity: .45; }
+
+/* ---------- hex cells and tray pieces ---------- */
+.hb-cell, .hb-piece { position: absolute; pointer-events: auto; }
+.hb-hex-o, .hb-hex-i { position: absolute; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+.hb-hex-o { inset: 0; background: #c98a2e; }
+.hb-hex-i { inset: 6%; background: linear-gradient(#fff6dc, #ffe3a6); }
+.hb-num { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: 'OrbitronBlack', 'Orbitron', system-ui, sans-serif;
+  color: #6b3200; line-height: 1; pointer-events: none; }
+
+/* empty cell: soft honey glass */
+.hb-cell.hb-empty .hb-hex-o { background: #e8b25e99; }
+.hb-cell.hb-empty .hb-hex-i { background: radial-gradient(circle at 50% 40%, #fff9eccc, #ffe7b3aa); }
+/* given numbers: cream, brown number */
+.hb-cell.hb-given .hb-hex-o { background: #a5641c; }
+.hb-cell.hb-given .hb-hex-i { background: linear-gradient(#fffaf0, #ffe7b0); }
+.hb-cell.hb-end .hb-hex-i { background: linear-gradient(#fff1a8, #ffc94d); }
+/* placed by the player: a petal colour per number */
+.hb-cell.hb-placed .hb-hex-o, .hb-piece .hb-hex-o { background: hsl(var(--h) 60% 42%); }
+.hb-cell.hb-placed .hb-hex-i, .hb-piece .hb-hex-i { background: linear-gradient(hsl(var(--h) 95% 82%), hsl(var(--h) 85% 66%)); }
+.hb-cell.hb-placed .hb-num, .hb-piece .hb-num { color: #fff; -webkit-text-stroke: .12em hsl(var(--h) 60% 30%); paint-order: stroke fill; }
+
+/* bloom when the board is solved */
+.hb-cell.hb-bloom .hb-hex-o { background: hsl(var(--h) 60% 42%); }
+.hb-cell.hb-bloom .hb-hex-i { background: linear-gradient(hsl(var(--h) 95% 84%), hsl(var(--h) 85% 64%)); }
+.hb-cell.hb-bloom .hb-num { color: #fff; -webkit-text-stroke: .12em hsl(var(--h) 60% 30%); paint-order: stroke fill; }
+
+/* where the selected number can go (early levels) and where a drag would drop */
+.hb-cell.hb-cand .hb-hex-o { background: #3cbf5a; animation: hb-pulse .9s ease-in-out infinite alternate; }
+.hb-cell.hb-hover .hb-hex-o { background: #2f9bff; }
+.hb-cell.hb-wrong .hb-hex-o { background: #e5484d; }
+.hb-cell.hb-wrong .hb-hex-i { background: #ffd3d3; }
+@keyframes hb-pulse { from { filter: brightness(1); } to { filter: brightness(1.35); } }
+
+/* little bridges between consecutive numbers */
+.hb-links { position: absolute; inset: 0; pointer-events: none; }
+.hb-link { position: absolute; border-radius: 50%; background: #fffdf5; box-shadow: 0 0 0 4px #7a3500, 0 3px 0 4px #7a350066; translate: -50% -50%; }
+
+/* ---------- tray ---------- */
+.hb-tray-view { position: absolute; inset: 0; overflow: hidden; touch-action: none; pointer-events: auto; }
+.hb-strip { position: absolute; left: 0; top: 0; display: grid; grid-auto-flow: column; grid-template-rows: repeat(2, 160px);
+  grid-auto-columns: 140px; column-gap: 12px; row-gap: 14px; padding: 6px 10px; }
+.hb-strip .hb-piece { position: relative; width: 138px; height: 160px; cursor: grab; }
+.hb-piece.hb-sel { translate: 0 -16px; filter: drop-shadow(0 12px 0 #7a350066) brightness(1.08); }
+.hb-piece.hb-gone { visibility: hidden; }
+.hb-ghost { position: absolute; z-index: 60; pointer-events: none !important; translate: -50% -60%; filter: drop-shadow(0 18px 10px #0005); }
+.hb-tray-fade { position: absolute; top: 0; bottom: 0; width: 46px; pointer-events: none; }
+.hb-tray-fade.l { left: 0; background: linear-gradient(90deg, #fff6dc, #fff6dc00); }
+.hb-tray-fade.r { right: 0; background: linear-gradient(270deg, #fff6dc, #fff6dc00); }
+
+/* ---------- hearts ---------- */
+.hb-hearts { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 10px; }
+.hb-heart { object-fit: contain; }
+.hb-heart.hb-empty { filter: grayscale(1) brightness(1.4); opacity: .35; }
+.hb-bought { font-family: 'OrbitronBlack', system-ui, sans-serif; color: #b03a7a; }
+
+/* ---------- toast ---------- */
+.hb-toast { position: absolute; left: 50%; top: 318px; translate: -50% 0; z-index: 90; padding: 22px 40px; border-radius: 40px; white-space: nowrap;
+  background: #7a3500ee; color: #fff; font: 700 36px/1.2 'Orbitron', system-ui, sans-serif; pointer-events: none; box-shadow: 0 8px 0 #3b1c0066; }
+.float.hb-plus { font: 900 52px/1 'OrbitronBlack', system-ui, sans-serif; color: #fff; -webkit-text-stroke: 10px #7a3500; paint-order: stroke fill; }
+.float.hb-minus { font: 900 52px/1 'OrbitronBlack', system-ui, sans-serif; color: #fff; -webkit-text-stroke: 10px #c0392b; paint-order: stroke fill; }
+
+.hb-fx { position: absolute; pointer-events: none; z-index: 45; }

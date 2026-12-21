@@ -1,0 +1,14 @@
+{
+  "kind": "popup",
+  "objects": [
+    { "type": "rect", "id": "panel", "x": 110, "y": 430, "w": 860, "h": 1060, "fill": "#fff6dc", "radius": 60, "shadow": "0 16px 0 #7a3500, 0 30px 60px #0006", "children": [
+      { "type": "text", "id": "title", "text": "OUT OF MOVES", "x": 30, "y": 50, "w": 800, "h": 110, "textStyle": "title", "size": 62 },
+      { "type": "group", "id": "failHearts", "x": 130, "y": 180, "w": 600, "h": 120 },
+      { "type": "text", "id": "msg", "text": "{{failMsg}}", "x": 60, "y": 320, "w": 740, "h": 190, "textStyle": "body", "size": 36 },
+      { "type": "button", "id": "continue", "skin": "green", "label": { "text": "+{{extraMoves}} MOVES", "sub": "{{lifeCost}} coins · −{{pointCost}} points", "size": 50, "subSize": 30 }, "x": 110, "y": 540, "w": 640, "h": 190, "onTap": "call:buyContinue", "enter": { "anim": "popIn", "delay": 0.3 }, "idle": { "anim": "breathe", "amt": 1.03 } },
+      { "type": "button", "id": "giveup", "skin": "red", "label": { "text": "GIVE UP", "sub": "uses 1 life", "size": 46, "subSize": 28 }, "x": 160, "y": 770, "w": 540, "h": 170, "onTap": "call:giveUp", "enter": { "anim": "popIn", "delay": 0.4 } },
+      { "type": "text", "id": "coinsNote", "text": "You have {{coins}} coins", "x": 60, "y": 960, "w": 740, "h": 60, "textStyle": "small", "size": 30 }
+    ] }
+  ],
+  "preview": { "failMsg": "Keep this board and get more moves,\nor give up and start it again.", "extraMoves": 3, "lifeCost": 60, "pointCost": 100, "coins": 240 }
+}

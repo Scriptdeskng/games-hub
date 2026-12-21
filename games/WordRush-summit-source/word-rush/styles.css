@@ -1,0 +1,34 @@
+/* Word Rush: text outlines, the board tiles and the bars. */
+.outline { -webkit-text-stroke: 14px #213a47; paint-order: stroke fill; }
+.outline-thin { -webkit-text-stroke: 8px #213a47; paint-order: stroke fill; }
+.pill { background: rgba(16, 52, 72, 0.55); border-radius: 60px; }
+.panel { background: rgba(255, 255, 255, 0.92); border-radius: 46px; box-shadow: 0 12px 0 rgba(20, 70, 100, 0.35); }
+.board-bg { background: rgba(255, 255, 255, 0.28); border: 6px solid rgba(255, 255, 255, 0.55); border-radius: 50px; }
+.bar-track { background: #213a47; border-radius: 30px; box-shadow: inset 0 4px 0 #0005; }
+.bar-fill { background: linear-gradient(#b9de55, #8db833); border-radius: 30px; transition: width .25s ease-out; }
+.bar-fill.time { background: linear-gradient(#ffd25e, #f2a52c); transition: none; }
+.bar-fill.time.hurry { background: linear-gradient(#ff7a6e, #d8343e); }
+.star-mark { filter: grayscale(1) brightness(.55); opacity: .9; }
+.star-mark.on { filter: drop-shadow(0 0 10px #fff8); opacity: 1; }
+.win-star { filter: grayscale(1) brightness(.8); opacity: .45; }
+.win-star.on { filter: drop-shadow(0 6px 0 #0002); opacity: 1; }
+
+/* tiles (made by scripts/main.js) */
+.tile { position: absolute; touch-action: none; pointer-events: none; }
+.tile img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tile .pts { position: absolute; right: 22px; bottom: 26px; font-size: 34px; color: #213a47; opacity: .75; }
+.tile.sel .pts, .tile.ok .pts { color: #fff; }
+.tile .badge { position: absolute; left: -10px; top: -12px; min-width: 86px; height: 58px; padding: 0 12px; border-radius: 29px; color: #fff; font-size: 38px;
+  display: flex; align-items: center; justify-content: center; border: 5px solid #fff; box-shadow: 0 5px 0 #0003; }
+.badge.dl { background: #37b9ea; } .badge.tl { background: #2a6fcc; } .badge.dw { background: #f08a2c; } .badge.tw { background: #d8343e; }
+/* the line between selected tiles (made by scripts/main.js): one capsule per step, 9-slice so the round ends keep their shape */
+.line-holder { position: absolute; inset: 0; pointer-events: none; opacity: .85; }
+.connector { position: absolute; box-sizing: border-box; transition: width .08s ease-out;
+  border: solid transparent; border-width: 0 27px; border-image: url(assets/ui/connector.png) 0 32 fill / 0 27px stretch; }
+.line-holder.ok .connector { border-image-source: url(assets/ui/connector-ok.png); }
+.line-holder.bad .connector { border-image-source: url(assets/ui/connector-bad.png); }
+.board-touch { position: absolute; inset: 0; touch-action: none; pointer-events: auto; }
+.praise { font-size: 86px; color: #ffe86b; -webkit-text-stroke: 12px #213a47; paint-order: stroke fill; white-space: nowrap; pointer-events: none; }
+.float-pts { font-size: 70px; color: #fff; -webkit-text-stroke: 10px #213a47; paint-order: stroke fill; }
+.cost { font-size: 40px; }
+.dim-btn { opacity: .5; filter: grayscale(.6); }

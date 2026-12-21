@@ -1,0 +1,244 @@
+{
+  "summit": 1,
+  "id": "hexabloom",
+  "name": "Hexa Bloom",
+  "version": "1.0.0",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "orientation": "portrait",
+  "startScene": "menu",
+  "main": "scripts/main.js",
+  "styles": "styles.css",
+  "themeColor": "#ffb347",
+  "defaultFont": "Orbitron",
+  "fonts": [
+    {
+      "family": "Orbitron",
+      "file": "assets/fonts/Orbitron-Bold.otf"
+    },
+    {
+      "family": "OrbitronBlack",
+      "file": "assets/fonts/Orbitron-Black.otf"
+    }
+  ],
+  "page": {
+    "color": "#f7c86a"
+  },
+  "display": {
+    "scaleMode": "expand",
+    "letterbox": "#f7c86a",
+    "fitVisible": true
+  },
+  "dimColor": "#3b1c00a8",
+  "buttonSound": "button",
+  "devConsole": false,
+  "save": {
+    "key": "hexabloom_save_v1",
+    "defaults": {
+      "level": 1,
+      "coins": 120,
+      "total": 0,
+      "best": {},
+      "sound": true,
+      "music": true,
+      "vibration": true,
+      "seenGuide": false
+    },
+    "keepOnReset": [
+      "sound",
+      "music",
+      "vibration",
+      "coins",
+      "total",
+      "seenGuide"
+    ]
+  },
+  "audio": {
+    "base": "assets/audio/",
+    "sfx": {
+      "button": "button.mp3",
+      "pick": "tile-pickup.mp3",
+      "place": "tile-place.mp3",
+      "chain": "butterfly_progress.mp3",
+      "start": "butterfly_begin.mp3",
+      "collect": "butterfly_collect.mp3",
+      "gift": "gift.mp3",
+      "clap": "clap.mp3",
+      "v_100": "100.mp3",
+      "v_aplus": "a-plus.mp3",
+      "v_congrats": "congratulate.mp3",
+      "v_double": "double-thumbs.mp3",
+      "v_genius": "genius.mp3",
+      "v_omg": "omg.mp3",
+      "v_thumbs": "thumbs-up.mp3",
+      "popup": "button.mp3",
+      "denied": "tile-place.mp3"
+    },
+    "volumes": {
+      "button": 0.5,
+      "pick": 0.6,
+      "place": 0.7,
+      "chain": 0.45,
+      "start": 0.55,
+      "collect": 0.6,
+      "gift": 0.6,
+      "clap": 0.55,
+      "v_100": 0.8,
+      "v_aplus": 0.8,
+      "v_congrats": 0.8,
+      "v_double": 0.8,
+      "v_genius": 0.8,
+      "v_omg": 0.8,
+      "v_thumbs": 0.8,
+      "popup": 0.35,
+      "denied": 0.4
+    },
+    "music": {
+      "main": {
+        "file": "music.mp3",
+        "duration": 241.128
+      }
+    },
+    "musicVolume": 0.32
+  },
+  "fx": {
+    "sparkle": "assets/ui/win/lotus-star.png"
+  },
+  "portals": {
+    "active": "vuma",
+    "targets": {
+      "vuma": {
+        "type": "vuma",
+        "score": true,
+        "lives": {
+          "lifeCost": 60,
+          "pointCost": 100
+        }
+      }
+    }
+  },
+  "skins": {
+    "green": {
+      "nine": "assets/ui/pill_green.png",
+      "slice": [
+        70,
+        84,
+        70,
+        84
+      ],
+      "textStyle": "button"
+    },
+    "yellow": {
+      "nine": "assets/ui/pill_yellow.png",
+      "slice": [
+        70,
+        84,
+        70,
+        84
+      ],
+      "textStyle": "buttonDark"
+    },
+    "red": {
+      "nine": "assets/ui/pill_red.png",
+      "slice": [
+        70,
+        84,
+        70,
+        84
+      ],
+      "textStyle": "buttonRed"
+    },
+    "round": {
+      "nine": "assets/ui/pill_yellow.png",
+      "slice": [
+        70,
+        84,
+        70,
+        84
+      ],
+      "border": [
+        60,
+        60,
+        60,
+        60
+      ]
+    }
+  },
+  "textStyles": {
+    "title": {
+      "font": "OrbitronBlack",
+      "size": 84,
+      "color": "#fff6d6",
+      "outline": "14px #7a3500",
+      "wrap": false
+    },
+    "head": {
+      "font": "OrbitronBlack",
+      "size": 56,
+      "color": "#7a3500",
+      "wrap": false
+    },
+    "body": {
+      "size": 40,
+      "color": "#6b3200",
+      "lineHeight": 1.3
+    },
+    "small": {
+      "size": 32,
+      "color": "#6b3200"
+    },
+    "hud": {
+      "font": "OrbitronBlack",
+      "size": 46,
+      "color": "#fffaf0",
+      "outline": "10px #7a3500",
+      "wrap": false
+    },
+    "button": {
+      "font": "OrbitronBlack",
+      "size": 50,
+      "color": "#ffffff",
+      "shadow": "0 4px 0 #2d7a12, 0 0 2px #2d7a12",
+      "wrap": false
+    },
+    "buttonDark": {
+      "font": "OrbitronBlack",
+      "size": 46,
+      "color": "#8a4400",
+      "wrap": false
+    },
+    "buttonRed": {
+      "font": "OrbitronBlack",
+      "size": 50,
+      "color": "#ffffff",
+      "shadow": "0 4px 0 #a3241c, 0 0 2px #a3241c",
+      "wrap": false
+    }
+  },
+  "motion": {
+    "titles3d": false
+  },
+  "preview": {
+    "level": 12,
+    "coins": 240,
+    "total": 5230,
+    "moves": 4,
+    "livesText": "3",
+    "points": 420,
+    "earned": 25,
+    "countdown": "5h 12m",
+    "lifeCost": 60,
+    "pointCost": 100,
+    "hintCost": 30,
+    "extraMoves": 3,
+    "boughtLives": 1,
+    "tray": 18
+  },
+  "recorder": {
+    "render": {
+      "seconds": 31
+    }
+  }
+}

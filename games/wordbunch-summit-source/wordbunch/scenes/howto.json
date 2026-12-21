@@ -1,0 +1,84 @@
+{
+ "kind": "popup",
+ "objects": [
+  {
+   "type": "nine",
+   "id": "panel",
+   "src": "assets/ui/tile.png",
+   "slice": [
+    72,
+    76,
+    80,
+    74
+   ],
+   "border": [
+    43,
+    46,
+    48,
+    44
+   ],
+   "x": 90,
+   "y": 370,
+   "w": 900,
+   "h": 1180
+  },
+  {
+   "type": "text",
+   "id": "htTitle",
+   "text": "HOW TO PLAY",
+   "x": 140,
+   "y": 420,
+   "w": 800,
+   "h": 100,
+   "textStyle": "head",
+   "size": 72
+  },
+  {
+   "type": "group",
+   "id": "demo",
+   "x": 140,
+   "y": 530,
+   "w": 800,
+   "h": 380,
+   "children": []
+  },
+  {
+   "type": "text",
+   "id": "ht1",
+   "text": "Tap two words that belong together to join them. Join every word with its category card.",
+   "x": 150,
+   "y": 920,
+   "w": 780,
+   "h": 150,
+   "textStyle": "body",
+   "size": 36,
+   "wrap": true
+  },
+  {
+   "type": "text",
+   "id": "ht2",
+   "text": "A wrong pair costs a mistake. Words that fit no group go in the bin.",
+   "x": 150,
+   "y": 1080,
+   "w": 780,
+   "h": 110,
+   "textStyle": "body",
+   "size": 36,
+   "wrap": true
+  },
+  {
+   "type": "button",
+   "id": "htOk",
+   "skin": "green",
+   "x": 340,
+   "y": 1220,
+   "w": 400,
+   "h": 150,
+   "onTap": "close",
+   "label": {
+    "text": "GOT IT",
+    "size": 56
+   }
+  }
+ ]
+}

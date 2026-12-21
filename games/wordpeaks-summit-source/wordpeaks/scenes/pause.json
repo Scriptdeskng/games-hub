@@ -1,0 +1,156 @@
+{
+ "kind": "popup",
+ "objects": [
+  {
+   "type": "nine",
+   "id": "panel",
+   "src": "assets/ui/panel_navy.png",
+   "slice": [
+    25,
+    26,
+    39,
+    26
+   ],
+   "border": [
+    44,
+    46,
+    68,
+    46
+   ],
+   "x": 140,
+   "y": 420,
+   "w": 800,
+   "h": 1060,
+   "children": [
+    {
+     "type": "button",
+     "id": "soundBtn",
+     "skin": "roundBlue",
+     "x": 200,
+     "y": 110,
+     "w": 160,
+     "h": 178,
+     "icon": {
+      "src": "assets/icons/ic_sound.png",
+      "scale": 0.52
+     },
+     "onTap": "call:toggleSound"
+    },
+    {
+     "type": "button",
+     "id": "musicBtn",
+     "skin": "roundBlue",
+     "x": 440,
+     "y": 110,
+     "w": 160,
+     "h": 178,
+     "icon": {
+      "src": "assets/icons/ic_music.png",
+      "scale": 0.52
+     },
+     "onTap": "call:toggleMusic"
+    },
+    {
+     "type": "text",
+     "id": "note",
+     "text": "Your board is saved. Leaving doesn't cost a life.",
+     "x": 50,
+     "y": 320,
+     "w": 700,
+     "h": 110,
+     "textStyle": "body",
+     "size": 34
+    },
+    {
+     "type": "button",
+     "id": "resume",
+     "skin": "green",
+     "label": {
+      "text": "RESUME",
+      "size": 60
+     },
+     "x": 110,
+     "y": 450,
+     "w": 580,
+     "h": 180,
+     "onTap": "close"
+    },
+    {
+     "type": "button",
+     "id": "home",
+     "skin": "blue",
+     "label": {
+      "text": "HOME",
+      "size": 42
+     },
+     "x": 130,
+     "y": 660,
+     "w": 260,
+     "h": 140,
+     "onTap": "call:pauseHome"
+    },
+    {
+     "type": "button",
+     "id": "reset",
+     "skin": "red",
+     "label": {
+      "text": "RESET",
+      "size": 42
+     },
+     "x": 410,
+     "y": 660,
+     "w": 260,
+     "h": 140,
+     "onTap": "call:askReset"
+    },
+    {
+     "type": "text",
+     "id": "ver",
+     "text": "Word Peaks \u00b7 v1.0",
+     "x": 50,
+     "y": 850,
+     "w": 700,
+     "h": 60,
+     "textStyle": "small",
+     "size": 26,
+     "color": "#8fb2e8"
+    }
+   ]
+  },
+  {
+   "type": "nine",
+   "id": "ribbon",
+   "src": "assets/ui/ribbon_yellow.png",
+   "slice": [
+    0,
+    128,
+    0,
+    129
+   ],
+   "border": [
+    0,
+    128,
+    0,
+    129
+   ],
+   "x": 210.0,
+   "y": 350,
+   "w": 660,
+   "h": 141,
+   "children": [
+    {
+     "type": "text",
+     "id": "ribbonText",
+     "text": "SETTINGS",
+     "x": 60,
+     "y": 18,
+     "w": 540,
+     "h": 80,
+     "textStyle": "head",
+     "size": 54,
+     "shadow": "0 4px 0 #9a5a00, 0 0 3px #9a5a00"
+    }
+   ]
+  }
+ ]
+}

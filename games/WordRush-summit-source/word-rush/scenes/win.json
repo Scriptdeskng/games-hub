@@ -1,0 +1,113 @@
+{
+  "kind": "popup",
+  "openSound": "win",
+  "objects": [
+    {
+      "type": "sprite",
+      "src": "assets/kit/popups/box1.png",
+      "x": 120,
+      "y": 150,
+      "w": 839,
+      "h": 1207
+    },
+    {
+      "type": "button",
+      "id": "closeX",
+      "x": 846,
+      "y": 284,
+      "w": 113,
+      "h": 113,
+      "onTap": "call:next"
+    },
+    {
+      "type": "text",
+      "text": "LEVEL {{level}} CLEAR!",
+      "x": 150,
+      "y": 780,
+      "w": 780,
+      "h": 90,
+      "size": 74,
+      "color": "#8db833",
+      "wrap": false
+    },
+    {
+      "type": "sprite",
+      "id": "ws1",
+      "class": "win-star",
+      "src": "assets/ui/star.png",
+      "x": 330,
+      "y": 872,
+      "w": 120,
+      "h": 120
+    },
+    {
+      "type": "sprite",
+      "id": "ws2",
+      "class": "win-star",
+      "src": "assets/ui/star.png",
+      "x": 470,
+      "y": 850,
+      "w": 140,
+      "h": 140
+    },
+    {
+      "type": "sprite",
+      "id": "ws3",
+      "class": "win-star",
+      "src": "assets/ui/star.png",
+      "x": 630,
+      "y": 872,
+      "w": 120,
+      "h": 120
+    },
+    {
+      "type": "text",
+      "text": "Score {{score}}  ·  +{{earned}} coins",
+      "x": 150,
+      "y": 995,
+      "w": 780,
+      "h": 60,
+      "textStyle": "dark",
+      "size": 48
+    },
+    {
+      "type": "text",
+      "text": "{{words}}",
+      "x": 170,
+      "y": 1065,
+      "w": 740,
+      "h": 140,
+      "size": 32,
+      "color": "#7a8b95",
+      "lineHeight": 1.3
+    },
+    {
+      "type": "button",
+      "id": "next",
+      "x": 210,
+      "y": 1240,
+      "w": 659,
+      "h": 189,
+      "onTap": "call:next",
+      "children": [
+        {
+          "type": "sprite",
+          "src": "assets/kit/popups/continue.png",
+          "x": 0,
+          "y": 0,
+          "w": 659,
+          "h": 189
+        }
+      ],
+      "enter": {
+        "anim": "popIn",
+        "delay": 0.6
+      },
+      "idle": {
+        "anim": "breathe",
+        "amt": 1.04,
+        "dur": 0.9
+      }
+    }
+  ]
+}

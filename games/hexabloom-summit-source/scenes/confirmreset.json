@@ -1,0 +1,65 @@
+{
+ "kind": "popup",
+ "objects": [
+  {
+   "type": "rect",
+   "id": "panel",
+   "x": 140,
+   "y": 600,
+   "w": 800,
+   "h": 720,
+   "fill": "#fff6dc",
+   "radius": 60,
+   "shadow": "0 16px 0 #7a3500, 0 30px 60px #0006",
+   "children": [
+    {
+     "type": "text",
+     "id": "title",
+     "text": "RESET GAME?",
+     "x": 30,
+     "y": 50,
+     "w": 740,
+     "h": 110,
+     "textStyle": "title",
+     "size": 64
+    },
+    {
+     "type": "text",
+     "id": "msg",
+     "text": "You start again from level 1.\nYour coins, leaderboard points and lives are kept.",
+     "x": 50,
+     "y": 180,
+     "w": 700,
+     "h": 170,
+     "textStyle": "body",
+     "size": 34
+    },
+    {
+     "type": "button",
+     "id": "yes",
+     "skin": "red",
+     "label": "RESET",
+     "x": 110,
+     "y": 390,
+     "w": 580,
+     "h": 150,
+     "onTap": "call:doReset"
+    },
+    {
+     "type": "button",
+     "id": "no",
+     "skin": "yellow",
+     "label": {
+      "text": "CANCEL",
+      "size": 40
+     },
+     "x": 200,
+     "y": 565,
+     "w": 400,
+     "h": 120,
+     "onTap": "close"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,76 @@
+Grab3D: free 3D models (https://grab3d.com)
+
+LICENSE: CC0 1.0 Universal (Public Domain Dedication)
+All models in this archive are dedicated to the public domain. You may copy, modify,
+distribute and use them, even for commercial purposes, without asking permission
+and without attribution.
+Legal code: https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+Downloaded: 2026-12-03
+Included files:
+- Mini Golf Windmill: mini-golf-windmill/mini-golf-windmill.glb  (https://grab3d.com/models/sports/mini-golf-windmill/)
+- Mini Golf Ball Dispenser: mini-golf-ball-dispenser/mini-golf-ball-dispenser.glb  (https://grab3d.com/models/sports/mini-golf-ball-dispenser/)
+- Mini Golf Ball Set: mini-golf-ball-set/mini-golf-ball-set.glb  (https://grab3d.com/models/sports/mini-golf-ball-set/)
+- Mini Golf Bench: mini-golf-bench/mini-golf-bench.glb  (https://grab3d.com/models/city/mini-golf-bench/)
+- Mini Golf Bridge: mini-golf-bridge/mini-golf-bridge.glb  (https://grab3d.com/models/sports/mini-golf-bridge/)
+- Mini Golf Bumper Lane: mini-golf-bumper-wall/mini-golf-bumper-wall.glb  (https://grab3d.com/models/sports/mini-golf-bumper-wall/)
+- Mini Golf Cactus Obstacle: mini-golf-cactus-obstacle/mini-golf-cactus-obstacle.glb  (https://grab3d.com/models/sports/mini-golf-cactus-obstacle/)
+- Mini Golf Castle: mini-golf-castle/mini-golf-castle.glb  (https://grab3d.com/models/sports/mini-golf-castle/)
+- Mini Golf Direction Sign: mini-golf-arrow-sign/mini-golf-arrow-sign.glb  (https://grab3d.com/models/sports/mini-golf-arrow-sign/)
+- Mini Golf Fountain: mini-golf-fountain/mini-golf-fountain.glb  (https://grab3d.com/models/sports/mini-golf-fountain/)
+- Mini Golf Giant Mushroom: mini-golf-giant-mushroom/mini-golf-giant-mushroom.glb  (https://grab3d.com/models/sports/mini-golf-giant-mushroom/)
+- Mini Golf Hole End Tile: mini-golf-track-hole-end/mini-golf-track-hole-end.glb  (https://grab3d.com/models/sports/mini-golf-track-hole-end/)
+- Mini Golf Hole Flag: mini-golf-hole-flag/mini-golf-hole-flag.glb  (https://grab3d.com/models/sports/mini-golf-hole-flag/)
+- Mini Golf Jump Ramp: mini-golf-jump-ramp/mini-golf-jump-ramp.glb  (https://grab3d.com/models/sports/mini-golf-jump-ramp/)
+- Mini Golf Lighthouse: mini-golf-lighthouse/mini-golf-lighthouse.glb  (https://grab3d.com/models/sports/mini-golf-lighthouse/)
+- Mini Golf Log Tunnel: mini-golf-log-tunnel/mini-golf-log-tunnel.glb  (https://grab3d.com/models/sports/mini-golf-log-tunnel/)
+- Mini Golf Loop: mini-golf-loop-ramp/mini-golf-loop-ramp.glb  (https://grab3d.com/models/sports/mini-golf-loop-ramp/)
+- Mini Golf Pipe Maze: mini-golf-pipe-maze/mini-golf-pipe-maze.glb  (https://grab3d.com/models/sports/mini-golf-pipe-maze/)
+- Mini Golf Putter: mini-golf-putter/mini-golf-putter.glb  (https://grab3d.com/models/sports/mini-golf-putter/)
+- Mini Golf Putter Rack: mini-golf-club-rack/mini-golf-club-rack.glb  (https://grab3d.com/models/sports/mini-golf-club-rack/)
+- Mini Golf Rotating Paddles: mini-golf-rotating-paddle/mini-golf-rotating-paddle.glb  (https://grab3d.com/models/sports/mini-golf-rotating-paddle/)
+- Mini Golf Sand Bunker: mini-golf-sand-bunker/mini-golf-sand-bunker.glb  (https://grab3d.com/models/sports/mini-golf-sand-bunker/)
+- Mini Golf Scoreboard: mini-golf-scoreboard-blank/mini-golf-scoreboard-blank.glb  (https://grab3d.com/models/sports/mini-golf-scoreboard-blank/)
+- Mini Golf Tee Tile: mini-golf-track-tee/mini-golf-track-tee.glb  (https://grab3d.com/models/sports/mini-golf-track-tee/)
+- Mini Golf Ticket Booth: mini-golf-ticket-booth/mini-golf-ticket-booth.glb  (https://grab3d.com/models/buildings/mini-golf-ticket-booth/)
+- Mini Golf Track Curve: mini-golf-track-curve/mini-golf-track-curve.glb  (https://grab3d.com/models/sports/mini-golf-track-curve/)
+- Mini Golf Track Straight: mini-golf-track-straight/mini-golf-track-straight.glb  (https://grab3d.com/models/sports/mini-golf-track-straight/)
+- Mini Golf Volcano: mini-golf-volcano/mini-golf-volcano.glb  (https://grab3d.com/models/sports/mini-golf-volcano/)
+- Mini Golf Water Hazard: mini-golf-water-hazard/mini-golf-water-hazard.glb  (https://grab3d.com/models/sports/mini-golf-water-hazard/)
+- Mini Golf Whale: mini-golf-whale-statue/mini-golf-whale-statue.glb  (https://grab3d.com/models/sports/mini-golf-whale-statue/)
+
+ORIGIN / AI DISCLOSURE
+Procedural (built with Blender scripts, no AI model produced the geometry or textures directly).
+The generator scripts were written with the help of an AI coding assistant:
+- Mini Golf Windmill (mini-golf-windmill)
+- Mini Golf Ball Dispenser (mini-golf-ball-dispenser)
+- Mini Golf Ball Set (mini-golf-ball-set)
+- Mini Golf Bench (mini-golf-bench)
+- Mini Golf Bridge (mini-golf-bridge)
+- Mini Golf Bumper Lane (mini-golf-bumper-wall)
+- Mini Golf Cactus Obstacle (mini-golf-cactus-obstacle)
+- Mini Golf Castle (mini-golf-castle)
+- Mini Golf Direction Sign (mini-golf-arrow-sign)
+- Mini Golf Fountain (mini-golf-fountain)
+- Mini Golf Giant Mushroom (mini-golf-giant-mushroom)
+- Mini Golf Hole End Tile (mini-golf-track-hole-end)
+- Mini Golf Hole Flag (mini-golf-hole-flag)
+- Mini Golf Jump Ramp (mini-golf-jump-ramp)
+- Mini Golf Lighthouse (mini-golf-lighthouse)
+- Mini Golf Log Tunnel (mini-golf-log-tunnel)
+- Mini Golf Loop (mini-golf-loop-ramp)
+- Mini Golf Pipe Maze (mini-golf-pipe-maze)
+- Mini Golf Putter (mini-golf-putter)
+- Mini Golf Putter Rack (mini-golf-club-rack)
+- Mini Golf Rotating Paddles (mini-golf-rotating-paddle)
+- Mini Golf Sand Bunker (mini-golf-sand-bunker)
+- Mini Golf Scoreboard (mini-golf-scoreboard-blank)
+- Mini Golf Tee Tile (mini-golf-track-tee)
+- Mini Golf Ticket Booth (mini-golf-ticket-booth)
+- Mini Golf Track Curve (mini-golf-track-curve)
+- Mini Golf Track Straight (mini-golf-track-straight)
+- Mini Golf Volcano (mini-golf-volcano)
+- Mini Golf Water Hazard (mini-golf-water-hazard)
+- Mini Golf Whale (mini-golf-whale-statue)
+
+Details per model: https://grab3d.com/dl/<slug>/LICENSE.txt and https://grab3d.com/dl/<slug>/manifest.json

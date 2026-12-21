@@ -1,0 +1,380 @@
+{
+ "kind": "screen",
+ "music": "main",
+ "background": {
+  "color": "#58aef5"
+ },
+ "preview": {
+  "level": 12,
+  "coins": 150,
+  "groupsText": "1 / 4",
+  "hintCost": 30
+ },
+ "objects": [
+  {
+   "type": "sprite",
+   "id": "bg",
+   "src": "assets/bg/bg_1.jpg",
+   "x": 0,
+   "y": 0,
+   "w": null,
+   "h": null,
+   "fit": "cover",
+   "anchor": "stretch",
+   "style": {
+    "width": "100%",
+    "height": "100%"
+   }
+  },
+  {
+   "type": "group",
+   "id": "hud",
+   "x": 0,
+   "y": 0,
+   "w": 1080,
+   "h": 300,
+   "children": [
+    {
+     "type": "button",
+     "id": "pauseBtn",
+     "skin": "plain",
+     "x": 30,
+     "y": 40,
+     "w": 130,
+     "h": 130,
+     "onTap": "call:pause",
+     "anchor": "top-left",
+     "icon": {
+      "src": "assets/icons/settings.png",
+      "scale": 1
+     }
+    },
+    {
+     "type": "nine",
+     "id": "levelPill",
+     "src": "assets/ui/tile_blue.png",
+     "slice": [
+      72,
+      76,
+      80,
+      74
+     ],
+     "border": [
+      36,
+      38,
+      40,
+      37
+     ],
+     "x": 350,
+     "y": 44,
+     "w": 380,
+     "h": 124,
+     "children": [
+      {
+       "type": "text",
+       "id": "levelLabel",
+       "text": "LEVEL {{level}}",
+       "x": 20,
+       "y": 16,
+       "w": 340,
+       "h": 90,
+       "textStyle": "btnBlue",
+       "size": 56
+      }
+     ],
+     "anchor": "top"
+    },
+    {
+     "type": "nine",
+     "id": "coinBar",
+     "src": "assets/ui/tile.png",
+     "slice": [
+      72,
+      76,
+      80,
+      74
+     ],
+     "border": [
+      30,
+      32,
+      34,
+      31
+     ],
+     "x": 750,
+     "y": 50,
+     "w": 300,
+     "h": 112,
+     "children": [
+      {
+       "type": "sprite",
+       "id": "coinIcon",
+       "src": "assets/icons/coin.png",
+       "x": 6,
+       "y": 6,
+       "w": 100,
+       "h": 100
+      },
+      {
+       "type": "text",
+       "id": "coinText",
+       "text": "{{coins}}",
+       "x": 100,
+       "y": 14,
+       "w": 180,
+       "h": 84,
+       "textStyle": "hud",
+       "align": "center"
+      }
+     ],
+     "anchor": "top-right"
+    },
+    {
+     "type": "nine",
+     "id": "livesPill",
+     "src": "assets/ui/tile.png",
+     "slice": [
+      72,
+      76,
+      80,
+      74
+     ],
+     "border": [
+      29,
+      30,
+      32,
+      30
+     ],
+     "x": 30,
+     "y": 180,
+     "w": 330,
+     "h": 100,
+     "anchor": "top-left",
+     "children": [
+      {
+       "type": "group",
+       "id": "gameHearts",
+       "x": 0,
+       "y": 12,
+       "w": 330,
+       "h": 70,
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "nine",
+     "id": "groupsPill",
+     "src": "assets/ui/tile.png",
+     "slice": [
+      72,
+      76,
+      80,
+      74
+     ],
+     "border": [
+      29,
+      30,
+      32,
+      30
+     ],
+     "x": 720,
+     "y": 180,
+     "w": 330,
+     "h": 100,
+     "anchor": "top-right",
+     "children": [
+      {
+       "type": "text",
+       "id": "groupsLabel",
+       "text": "GROUPS",
+       "x": 34,
+       "y": 22,
+       "w": 160,
+       "h": 56,
+       "textStyle": "small",
+       "size": 30,
+       "align": "left"
+      },
+      {
+       "type": "text",
+       "id": "groupsText",
+       "text": "{{groupsText}}",
+       "x": 170,
+       "y": 16,
+       "w": 140,
+       "h": 66,
+       "textStyle": "hud",
+       "size": 46,
+       "align": "right"
+      }
+     ]
+    }
+   ],
+   "anchor": "stretch-x top"
+  },
+  {
+   "type": "group",
+   "id": "board",
+   "x": 40,
+   "y": 310,
+   "w": 1000,
+   "h": 1180,
+   "children": []
+  },
+  {
+   "type": "nine",
+   "id": "triesRow",
+   "src": "assets/ui/tile.png",
+   "slice": [
+    72,
+    76,
+    80,
+    74
+   ],
+   "border": [
+    30,
+    32,
+    34,
+    31
+   ],
+   "x": 220,
+   "y": 1500,
+   "w": 640,
+   "h": 150,
+   "children": [
+    {
+     "type": "text",
+     "id": "triesLabel",
+     "text": "MISTAKES LEFT",
+     "x": 20,
+     "y": 22,
+     "w": 600,
+     "h": 44,
+     "textStyle": "small",
+     "size": 30
+    },
+    {
+     "type": "group",
+     "id": "triesDots",
+     "x": 20,
+     "y": 62,
+     "w": 600,
+     "h": 64,
+     "children": []
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "tools",
+   "x": 0,
+   "y": 1650,
+   "w": 1080,
+   "h": 230,
+   "children": [
+    {
+     "type": "button",
+     "id": "shuffleBtn",
+     "skin": "roundWhite",
+     "x": 90,
+     "y": 20,
+     "w": 190,
+     "h": 190,
+     "onTap": "call:shuffle",
+     "sound": "booster",
+     "icon": {
+      "src": "assets/icons/shuffle.png",
+      "scale": 0.5
+     },
+     "anchor": "bottom"
+    },
+    {
+     "type": "button",
+     "id": "trashBtn",
+     "skin": "roundWhite",
+     "x": 445,
+     "y": 20,
+     "w": 190,
+     "h": 190,
+     "onTap": "call:trash",
+     "visible": false,
+     "sound": "booster",
+     "children": [
+      {
+       "type": "sprite",
+       "id": "trashIcon",
+       "src": "assets/icons/trash.png",
+       "x": 55,
+       "y": 45,
+       "w": 80,
+       "h": 88
+      }
+     ],
+     "anchor": "bottom"
+    },
+    {
+     "type": "button",
+     "id": "hintBtn",
+     "skin": "roundWhite",
+     "x": 800,
+     "y": 20,
+     "w": 190,
+     "h": 190,
+     "onTap": "call:hint",
+     "sound": "hint",
+     "children": [
+      {
+       "type": "nine",
+       "id": "hintCostBack",
+       "src": "assets/ui/tile_blue.png",
+       "slice": [
+        72,
+        76,
+        80,
+        74
+       ],
+       "border": [
+        19,
+        20,
+        21,
+        19
+       ],
+       "x": 40,
+       "y": 150,
+       "w": 110,
+       "h": 64,
+       "children": [
+        {
+         "type": "sprite",
+         "id": "hintCoin",
+         "src": "assets/icons/coin.png",
+         "x": 2,
+         "y": 6,
+         "w": 52,
+         "h": 52
+        },
+        {
+         "type": "text",
+         "id": "hintCost",
+         "text": "{{hintCost}}",
+         "x": 50,
+         "y": 8,
+         "w": 56,
+         "h": 48,
+         "textStyle": "btnBlue",
+         "size": 34
+        }
+       ]
+      }
+     ],
+     "icon": {
+      "src": "assets/icons/lamp.png",
+      "scale": 0.5
+     },
+     "anchor": "bottom"
+    }
+   ],
+   "anchor": "stretch-x bottom"
+  }
+ ]
+}

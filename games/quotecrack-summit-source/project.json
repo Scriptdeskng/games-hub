@@ -1,0 +1,469 @@
+{
+  "summit": 2,
+  "id": "quotecrack",
+  "name": "Quote Crack",
+  "version": "1.0.0",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "orientation": "portrait",
+  "startScene": "menu",
+  "main": "scripts/main.js",
+  "styles": "styles.css",
+  "themeColor": "#3d8dff",
+  "defaultFont": "Oswald",
+  "fonts": [
+    {
+      "family": "Oswald",
+      "file": "assets/fonts/Oswald-Bold.woff2"
+    },
+    {
+      "family": "Anton",
+      "file": "assets/fonts/Anton.woff2"
+    }
+  ],
+  "page": {
+    "color": "#3a86e8"
+  },
+  "display": {
+    "scaleMode": "expand",
+    "letterbox": "#3a86e8",
+    "fitVisible": true
+  },
+  "dimColor": "#0b2a5cb8",
+  "buttonSound": "click",
+  "devConsole": false,
+  "save": {
+    "key": "quotecrack_save_v1",
+    "defaults": {
+      "level": 1,
+      "coins": 150,
+      "total": 0,
+      "best": {},
+      "bestPts": {},
+      "sound": true,
+      "music": true,
+      "seenGuide": false
+    },
+    "keepOnReset": [
+      "sound",
+      "music",
+      "coins",
+      "total",
+      "seenGuide"
+    ]
+  },
+  "audio": {
+    "base": "assets/audio/",
+    "sfx": {
+      "click": "special_buttons.mp3",
+      "key": "keyboard_click.mp3",
+      "popup": "settings.mp3",
+      "close": "settings.mp3",
+      "correct": "answercorrect.mp3",
+      "wrong": "answerincorrect.mp3",
+      "done": "colorcheck.mp3",
+      "booster": "booster.mp3",
+      "win": "level_victory.mp3",
+      "unlock": "unlock.mp3",
+      "scratch": "scratch.mp3"
+    },
+    "volumes": {
+      "click": 0.5,
+      "key": 0.6,
+      "popup": 0.4,
+      "correct": 0.5,
+      "wrong": 0.6,
+      "done": 0.6,
+      "win": 0.75
+    },
+    "music": {
+      "main": {
+        "file": "music.mp3",
+        "duration": 60.0294
+      }
+    },
+    "musicVolume": 0.25
+  },
+  "fx": {
+    "sparkle": "assets/fx/spark.png"
+  },
+  "portals": {
+    "active": "vuma",
+    "targets": {
+      "vuma": {
+        "type": "vuma",
+        "score": true,
+        "lives": {
+          "lifeCost": 60,
+          "pointCost": 100
+        }
+      }
+    }
+  },
+  "skins": {
+    "green": {
+      "nine": "assets/ui/pill_green.png",
+      "slice": [
+        0,
+        122,
+        0,
+        122
+      ],
+      "border": [
+        0,
+        60,
+        0,
+        60
+      ],
+      "textStyle": "btnLight",
+      "fitHeight": true
+    },
+    "blue": {
+      "nine": "assets/ui/pill_blue.png",
+      "slice": [
+        0,
+        122,
+        0,
+        122
+      ],
+      "border": [
+        0,
+        60,
+        0,
+        60
+      ],
+      "textStyle": "btnLight",
+      "fitHeight": true
+    },
+    "orange": {
+      "nine": "assets/ui/pill_orange.png",
+      "slice": [
+        0,
+        122,
+        0,
+        122
+      ],
+      "border": [
+        0,
+        60,
+        0,
+        60
+      ],
+      "textStyle": "btnLight",
+      "fitHeight": true
+    },
+    "red": {
+      "nine": "assets/ui/pill_red.png",
+      "slice": [
+        0,
+        122,
+        0,
+        122
+      ],
+      "border": [
+        0,
+        60,
+        0,
+        60
+      ],
+      "textStyle": "btnLight",
+      "fitHeight": true
+    },
+    "white": {
+      "nine": "assets/ui/pill_white.png",
+      "slice": [
+        0,
+        122,
+        0,
+        122
+      ],
+      "border": [
+        0,
+        60,
+        0,
+        60
+      ],
+      "textStyle": "btnDark",
+      "fitHeight": true
+    },
+    "roundBlue": {
+      "sprite": "assets/ui/circle_blue.png",
+      "textStyle": "btnLight"
+    },
+    "roundOrange": {
+      "sprite": "assets/ui/circle_orange.png",
+      "textStyle": "btnLight"
+    },
+    "roundWhite": {
+      "sprite": "assets/ui/circle_white.png",
+      "textStyle": "btnDark"
+    },
+    "plain": {
+      "textStyle": "btnLight"
+    }
+  },
+  "textStyles": {
+    "title": {
+      "font": "Anton",
+      "size": 84,
+      "color": "#ffffff",
+      "wrap": false,
+      "shadow": "0 5px 0 #1b4f9c"
+    },
+    "head": {
+      "font": "Oswald",
+      "size": 60,
+      "color": "#24407a",
+      "wrap": false
+    },
+    "headW": {
+      "font": "Oswald",
+      "size": 56,
+      "color": "#ffffff",
+      "wrap": false,
+      "shadow": "0 3px 0 #1b4f9c"
+    },
+    "body": {
+      "font": "Oswald",
+      "size": 36,
+      "color": "#3d5a86",
+      "wrap": true,
+      "lineHeight": 1.2
+    },
+    "small": {
+      "font": "Oswald",
+      "size": 30,
+      "color": "#6b84ab",
+      "wrap": false
+    },
+    "hud": {
+      "font": "Oswald",
+      "size": 46,
+      "color": "#24407a",
+      "wrap": false
+    },
+    "btnLight": {
+      "font": "Oswald",
+      "size": 52,
+      "color": "#ffffff",
+      "wrap": false,
+      "shadow": "0 3px 0 #0003"
+    },
+    "btnDark": {
+      "font": "Oswald",
+      "size": 50,
+      "color": "#2f6fd6",
+      "wrap": false
+    }
+  },
+  "uiTheme": {
+    "title": {
+      "textStyle": "title"
+    },
+    "subtitle": {
+      "textStyle": "headW"
+    },
+    "label": {
+      "textStyle": "headW",
+      "inBox": {
+        "textStyle": "small"
+      }
+    },
+    "value": {
+      "textStyle": "headW",
+      "inBox": {
+        "textStyle": "head"
+      }
+    },
+    "button": {
+      "primary": {
+        "skin": "green",
+        "idle": {
+          "anim": "breathe",
+          "amt": 1.03,
+          "dur": 0.9
+        }
+      },
+      "secondary": {
+        "skin": "white",
+        "iconColor": "#2f6fd6"
+      }
+    },
+    "bigButton": {
+      "skin": "roundBlue"
+    },
+    "iconButton": {
+      "skin": "roundBlue"
+    },
+    "back": {
+      "src": "assets/icons/back.png"
+    },
+    "card": {
+      "nine": "assets/ui/tile_white.png",
+      "slice": [
+        34,
+        34,
+        34,
+        34
+      ],
+      "border": [
+        30,
+        30,
+        30,
+        30
+      ]
+    },
+    "badge": {
+      "sprite": "assets/ui/circle_white.png"
+    },
+    "star": {
+      "src": "assets/icons/star.png",
+      "emptySrc": "assets/icons/star_off.png",
+      "scale": 1.5
+    },
+    "toggle": {
+      "on": {
+        "nine": "assets/ui/pill_green.png",
+        "slice": [
+          0,
+          122,
+          0,
+          122
+        ],
+        "border": [
+          0,
+          50,
+          0,
+          50
+        ]
+      },
+      "off": {
+        "nine": "assets/ui/pill_grey.png",
+        "slice": [
+          0,
+          122,
+          0,
+          122
+        ],
+        "border": [
+          0,
+          50,
+          0,
+          50
+        ]
+      },
+      "knob": {
+        "sprite": "assets/ui/circle_white.png"
+      },
+      "textColor": "#ffffff"
+    },
+    "logo": {
+      "src": "assets/ui/logo.png"
+    },
+    "icon": {
+      "iconColor": "#ffffff"
+    },
+    "icons": {
+      "play": "assets/icons/play.png",
+      "settings-solid-1": "assets/icons/gear.png",
+      "audio-video-solid-21": "assets/icons/music.png",
+      "audio-video-solid-8": "assets/icons/sound.png"
+    }
+  },
+  "feel": {
+    "press": {
+      "effects": [
+        {
+          "type": "squash",
+          "amount": 0.12,
+          "time": 0.3,
+          "curve": "spring"
+        }
+      ]
+    },
+    "point": {
+      "effects": [
+        {
+          "type": "punchScale",
+          "amount": 0.35,
+          "time": 0.35
+        },
+        {
+          "type": "sparkles",
+          "count": 8,
+          "spread": 70
+        },
+        {
+          "type": "vibrate",
+          "pattern": "15"
+        }
+      ]
+    },
+    "hit": {
+      "effects": [
+        {
+          "type": "freeze",
+          "time": 0.07
+        },
+        {
+          "type": "flashObject",
+          "amount": 2,
+          "time": 0.2
+        },
+        {
+          "type": "punchScale",
+          "amount": 0.25,
+          "time": 0.3
+        },
+        {
+          "type": "screenShake",
+          "amount": 0.45,
+          "time": 0.35
+        },
+        {
+          "type": "vibrate",
+          "pattern": "40"
+        }
+      ]
+    },
+    "win": {
+      "effects": [
+        {
+          "type": "slowMotion",
+          "scale": 0.3,
+          "time": 0.4,
+          "back": 0.3
+        },
+        {
+          "type": "flash",
+          "color": "#fff6c8",
+          "alpha": 0.7,
+          "time": 0.4
+        },
+        {
+          "type": "springScale",
+          "amount": 0.4,
+          "time": 0.8,
+          "bounces": 3
+        },
+        {
+          "type": "sparkles",
+          "count": 24,
+          "spread": 160,
+          "size": 1.4
+        },
+        {
+          "type": "screenShake",
+          "amount": 0.3,
+          "time": 0.4
+        },
+        {
+          "type": "sound",
+          "key": "win"
+        }
+      ]
+    }
+  }
+}

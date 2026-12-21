@@ -1,0 +1,467 @@
+{
+  "summit": 1,
+  "id": "wordrush",
+  "name": "Word Rush",
+  "version": "1.0.0",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "orientation": "portrait",
+  "startScene": "menu",
+  "main": "scripts/main.js",
+  "styles": "styles.css",
+  "themeColor": "#2aa9dc",
+  "defaultFont": "Lilita One",
+  "fonts": [
+    {
+      "family": "Lilita One",
+      "file": "assets/fonts/LilitaOne-Regular.ttf"
+    }
+  ],
+  "page": {
+    "color": "#2b9fd3"
+  },
+  "dimColor": "#0d2a3acc",
+  "buttonSound": "button",
+  "display": {
+    "scaleMode": "fit",
+    "letterbox": "#2b9fd3"
+  },
+  "portals": {
+    "active": "vuma",
+    "targets": {
+      "vuma": {
+        "type": "vuma",
+        "score": true,
+        "lives": {
+          "lifeCost": 60,
+          "pointCost": 100
+        }
+      },
+      "standalone": {
+        "type": "none"
+      }
+    }
+  },
+  "save": {
+    "key": "wordrush_save_v1",
+    "defaults": {
+      "level": 1,
+      "coins": 100,
+      "points": 0,
+      "best": {},
+      "stars": {},
+      "wordsFound": 0,
+      "longest": "",
+      "seenHelp": false,
+      "sound": true,
+      "music": true
+    }
+  },
+  "audio": {
+    "base": "assets/audio/",
+    "sfx": {
+      "button": "button.mp3",
+      "select": "select.mp3",
+      "word": "word.mp3",
+      "bigword": "bigword.mp3",
+      "invalid": "invalid.mp3",
+      "repeat": "repeat.mp3",
+      "shuffle": "shuffle.mp3",
+      "coin": "coin.mp3",
+      "hint": "hint.mp3",
+      "timeup": "timeup.mp3",
+      "win": "win.mp3",
+      "lose": "lose.mp3",
+      "popup": "popup.mp3",
+      "tick": "tick.mp3",
+      "start": "start.mp3",
+      "star": "star.mp3"
+    },
+    "volumes": {
+      "button": 0.6,
+      "select": 0.55,
+      "word": 0.7,
+      "bigword": 0.8,
+      "invalid": 0.5,
+      "repeat": 0.5,
+      "shuffle": 0.7,
+      "coin": 0.5,
+      "hint": 0.6,
+      "timeup": 0.7,
+      "win": 0.8,
+      "lose": 0.7,
+      "popup": 0.5,
+      "tick": 0.35,
+      "start": 0.6,
+      "star": 0.6
+    },
+    "music": {
+      "menu": {
+        "file": "music_menu.mp3",
+        "duration": 52.363651
+      },
+      "game": {
+        "file": "music_game.mp3",
+        "duration": 30.72
+      }
+    },
+    "musicVolume": 0.35
+  },
+  "skins": {
+    "green": {
+      "sprite": "assets/kit/main/green-button.png",
+      "textStyle": "button"
+    },
+    "blue": {
+      "sprite": "assets/kit/main/blue-button.png",
+      "textStyle": "button"
+    },
+    "red": {
+      "sprite": "assets/kit/gameplay/red-button.png",
+      "textStyle": "button"
+    },
+    "small": {
+      "sprite": "assets/kit/gameplay/green-button.png",
+      "textStyle": "button"
+    }
+  },
+  "textStyles": {
+    "title": {
+      "size": 96,
+      "color": "#ffffff",
+      "class": "outline",
+      "wrap": false
+    },
+    "button": {
+      "size": 66,
+      "color": "#ffffff",
+      "shadow": "0 4px 0 #0003"
+    },
+    "dark": {
+      "size": 54,
+      "color": "#213a47"
+    },
+    "hud": {
+      "size": 58,
+      "color": "#ffffff",
+      "wrap": false
+    }
+  },
+  "preview": {
+    "level": 7,
+    "lives": 3,
+    "coins": 140,
+    "points": 2380,
+    "score": 86,
+    "target": 150,
+    "time": "1:12",
+    "word": "PLANE",
+    "wordScore": "+14",
+    "found": 12,
+    "stars": "★★☆",
+    "earned": 25,
+    "countdown": "6h 12m",
+    "best": 214,
+    "words": "PLANETS 31 · TRAMPS 22 · SPLIT 12",
+    "missed": "PLASTER · STAPLE · PETAL",
+    "lifeCost": 60,
+    "pointCost": 100,
+    "shuffleCost": 20,
+    "hintCost": 30,
+    "sound": "ON",
+    "music": "ON"
+  },
+  "feel": {
+    "buttonPress": {
+      "effects": [
+        {
+          "type": "squash",
+          "amount": 0.1,
+          "time": 0.3
+        }
+      ]
+    },
+    "roundStart": {
+      "effects": [
+        {
+          "type": "sound",
+          "key": "start"
+        },
+        {
+          "type": "springScale",
+          "amount": 0.3,
+          "time": 0.6,
+          "bounces": 2,
+          "target": "id:levelText"
+        }
+      ]
+    },
+    "tilePick": {
+      "effects": [
+        {
+          "type": "punchScale",
+          "amount": 0.1,
+          "time": 0.2
+        }
+      ]
+    },
+    "tileFound": {
+      "effects": [
+        {
+          "type": "punchScale",
+          "amount": 0.18,
+          "time": 0.35
+        }
+      ]
+    },
+    "tileWrong": {
+      "effects": [
+        {
+          "type": "shake",
+          "px": 8,
+          "time": 0.3
+        }
+      ]
+    },
+    "hintTile": {
+      "effects": [
+        {
+          "type": "punchScale",
+          "amount": 0.22,
+          "time": 0.4
+        },
+        {
+          "type": "flashObject",
+          "amount": 1,
+          "time": 0.3
+        }
+      ]
+    },
+    "wordFound": {
+      "effects": [
+        {
+          "type": "sound",
+          "key": "word",
+          "randomRate": 0.04
+        },
+        {
+          "type": "floatText",
+          "text": "+{{value}}",
+          "cls": "float-pts",
+          "dx": -60,
+          "dy": -40
+        },
+        {
+          "type": "punchScale",
+          "amount": 0.2,
+          "time": 0.35,
+          "target": "id:score"
+        }
+      ]
+    },
+    "bigWord": {
+      "effects": [
+        {
+          "type": "sound",
+          "key": "bigword"
+        },
+        {
+          "type": "vibrate",
+          "pattern": "30"
+        },
+        {
+          "type": "floatText",
+          "text": "+{{value}}",
+          "cls": "float-pts",
+          "dx": -60,
+          "dy": -40
+        },
+        {
+          "type": "punchScale",
+          "amount": 0.3,
+          "time": 0.4,
+          "target": "id:score"
+        },
+        {
+          "type": "flash",
+          "color": "#fff6c8",
+          "alpha": 0.3,
+          "time": 0.35
+        },
+        {
+          "type": "screenShake",
+          "amount": 0.25,
+          "time": 0.3
+        },
+        {
+          "type": "sparkles",
+          "count": 16,
+          "spread": 160,
+          "size": 1.3,
+          "delay": 0.1,
+          "target": "id:praise"
+        }
+      ]
+    },
+    "wrongWord": {
+      "effects": [
+        {
+          "type": "shake",
+          "px": 16,
+          "time": 0.45
+        },
+        {
+          "type": "sound",
+          "key": "invalid"
+        },
+        {
+          "type": "vibrate",
+          "pattern": "20"
+        }
+      ]
+    },
+    "repeatWord": {
+      "effects": [
+        {
+          "type": "shake",
+          "px": 12,
+          "time": 0.4
+        },
+        {
+          "type": "sound",
+          "key": "repeat"
+        }
+      ]
+    },
+    "starEarned": {
+      "effects": [
+        {
+          "type": "springScale",
+          "amount": 0.7,
+          "time": 0.6,
+          "bounces": 3
+        },
+        {
+          "type": "sound",
+          "key": "star"
+        },
+        {
+          "type": "sparkles",
+          "count": 8,
+          "spread": 60
+        }
+      ]
+    },
+    "winStar": {
+      "effects": [
+        {
+          "type": "springScale",
+          "amount": 0.5,
+          "time": 0.6,
+          "bounces": 2
+        },
+        {
+          "type": "wiggle",
+          "deg": 12,
+          "time": 0.4
+        },
+        {
+          "type": "sound",
+          "key": "star"
+        },
+        {
+          "type": "sparkles",
+          "count": 10,
+          "spread": 90
+        }
+      ]
+    },
+    "clockTick": {
+      "effects": [
+        {
+          "type": "punchScale",
+          "amount": 0.18,
+          "time": 0.3
+        }
+      ]
+    },
+    "timeUp": {
+      "effects": [
+        {
+          "type": "sound",
+          "key": "timeup"
+        },
+        {
+          "type": "flash",
+          "color": "#d8343e",
+          "alpha": 0.3,
+          "time": 0.5
+        },
+        {
+          "type": "screenShake",
+          "amount": 0.35,
+          "time": 0.4
+        },
+        {
+          "type": "vibrate",
+          "pattern": "60"
+        }
+      ]
+    },
+    "noCoins": {
+      "effects": [
+        {
+          "type": "shake",
+          "px": 14,
+          "time": 0.4
+        },
+        {
+          "type": "shake",
+          "px": 10,
+          "time": 0.4,
+          "target": "id:coins"
+        },
+        {
+          "type": "sound",
+          "key": "invalid"
+        },
+        {
+          "type": "vibrate",
+          "pattern": "30,40,30"
+        }
+      ]
+    },
+    "spend": {
+      "effects": [
+        {
+          "type": "punchScale",
+          "amount": 0.25,
+          "time": 0.35,
+          "target": "id:coins"
+        }
+      ]
+    },
+    "coinsIn": {
+      "effects": [
+        {
+          "type": "sound",
+          "key": "coin"
+        },
+        {
+          "type": "punchScale",
+          "amount": 0.3,
+          "time": 0.4,
+          "target": "id:coins"
+        },
+        {
+          "type": "sparkles",
+          "count": 8,
+          "spread": 70,
+          "target": "id:coins"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,333 @@
+{
+  "kind": "screen",
+  "background": {
+    "color": "#3a86e8"
+  },
+  "preview": {
+    "level": 12,
+    "coins": 150,
+    "hintCost": 30,
+    "category": "PROVERBS"
+  },
+  "objects": [
+    {
+      "type": "sprite",
+      "id": "bg",
+      "src": "assets/bg/bg_game.jpg",
+      "x": 0,
+      "y": 0,
+      "w": null,
+      "h": null,
+      "fit": "cover",
+      "anchor": "stretch",
+      "style": {
+        "width": "100%",
+        "height": "100%"
+      },
+      "enter": {
+        "anim": "popIn"
+      }
+    },
+    {
+      "type": "group",
+      "id": "hud",
+      "x": 0,
+      "y": 0,
+      "w": 1080,
+      "h": 300,
+      "children": [
+        {
+          "type": "button",
+          "id": "pauseBtn",
+          "skin": "plain",
+          "x": 40,
+          "y": 50,
+          "w": 110,
+          "h": 110,
+          "onTap": "call:pause",
+          "anchor": "top-left",
+          "icon": {
+            "src": "assets/icons/gear.png",
+            "scale": 0.8
+          },
+          "tapFeel": "press"
+        },
+        {
+          "type": "nine",
+          "id": "levelPill",
+          "src": "assets/ui/pill_white.png",
+          "slice": [
+            34,
+            34,
+            34,
+            34
+          ],
+          "border": [
+            14,
+            14,
+            14,
+            14
+          ],
+          "x": 360,
+          "y": 50,
+          "w": 360,
+          "h": 110,
+          "children": [
+            {
+              "type": "text",
+              "id": "levelLabel",
+              "text": "LEVEL {{level}}",
+              "x": 20,
+              "y": 12,
+              "w": 320,
+              "h": 86,
+              "textStyle": "btnDark",
+              "size": 54
+            }
+          ],
+          "anchor": "top"
+        },
+        {
+          "type": "nine",
+          "id": "coinBar",
+          "src": "assets/ui/tile_white.png",
+          "slice": [
+            34,
+            34,
+            34,
+            34
+          ],
+          "border": [
+            27,
+            27,
+            27,
+            27
+          ],
+          "x": 750,
+          "y": 50,
+          "w": 300,
+          "h": 112,
+          "children": [
+            {
+              "type": "sprite",
+              "id": "coinIcon",
+              "src": "assets/icons/coin.png",
+              "x": 6,
+              "y": 6,
+              "w": 100,
+              "h": 100
+            },
+            {
+              "type": "text",
+              "id": "coinText",
+              "text": "{{coins}}",
+              "x": 100,
+              "y": 14,
+              "w": 180,
+              "h": 84,
+              "textStyle": "hud",
+              "align": "center"
+            }
+          ],
+          "anchor": "top-right"
+        },
+        {
+          "type": "nine",
+          "id": "heartsPill",
+          "src": "assets/ui/pill_white.png",
+          "slice": [
+            34,
+            34,
+            34,
+            34
+          ],
+          "border": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "x": 40,
+          "y": 190,
+          "w": 340,
+          "h": 96,
+          "anchor": "top-left",
+          "children": [
+            {
+              "type": "group",
+              "id": "triesHearts",
+              "x": 0,
+              "y": 13,
+              "w": 340,
+              "h": 70,
+              "children": []
+            }
+          ]
+        },
+        {
+          "type": "nine",
+          "id": "catPill",
+          "src": "assets/ui/pill_white.png",
+          "slice": [
+            34,
+            34,
+            34,
+            34
+          ],
+          "border": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "x": 560,
+          "y": 190,
+          "w": 480,
+          "h": 96,
+          "anchor": "top-right",
+          "children": [
+            {
+              "type": "sprite",
+              "id": "catIcon",
+              "src": "assets/cat/Proverbs.png",
+              "x": 18,
+              "y": 8,
+              "w": 80,
+              "h": 80
+            },
+            {
+              "type": "text",
+              "id": "catName",
+              "text": "{{category}}",
+              "x": 104,
+              "y": 14,
+              "w": 360,
+              "h": 68,
+              "textStyle": "btnDark",
+              "size": 40,
+              "align": "left"
+            }
+          ]
+        }
+      ],
+      "anchor": "stretch-x top",
+      "enter": {
+        "anim": "popIn",
+        "delay": 0.06
+      }
+    },
+    {
+      "type": "group",
+      "id": "board",
+      "x": 40,
+      "y": 330,
+      "w": 1000,
+      "h": 860,
+      "children": [],
+      "enter": {
+        "anim": "popIn",
+        "delay": 0.12
+      }
+    },
+    {
+      "type": "group",
+      "id": "tools",
+      "x": 0,
+      "y": 1222,
+      "w": 1080,
+      "h": 130,
+      "children": [
+        {
+          "type": "button",
+          "id": "hintBtn",
+          "skin": "blue",
+          "x": 380,
+          "y": 10,
+          "w": 320,
+          "h": 110,
+          "onTap": "call:hint",
+          "children": [
+            {
+              "type": "sprite",
+              "id": "hintIcon",
+              "src": "assets/icons/hint.png",
+              "x": 40,
+              "y": 22,
+              "w": 48,
+              "h": 66
+            },
+            {
+              "type": "nine",
+              "id": "hintCostBack",
+              "src": "assets/ui/pill_white.png",
+              "slice": [
+                34,
+                34,
+                34,
+                34
+              ],
+              "border": [
+                8,
+                8,
+                8,
+                8
+              ],
+              "x": 214,
+              "y": -30,
+              "w": 120,
+              "h": 60,
+              "children": [
+                {
+                  "type": "sprite",
+                  "id": "hintCoin",
+                  "src": "assets/icons/coin.png",
+                  "x": 4,
+                  "y": 6,
+                  "w": 48,
+                  "h": 48
+                },
+                {
+                  "type": "text",
+                  "id": "hintCost",
+                  "text": "{{hintCost}}",
+                  "x": 50,
+                  "y": 4,
+                  "w": 64,
+                  "h": 52,
+                  "textStyle": "btnDark",
+                  "size": 34
+                }
+              ]
+            }
+          ],
+          "label": {
+            "text": "   HINT",
+            "size": 46
+          },
+          "idle": {
+            "anim": "breathe"
+          },
+          "tapFeel": "press"
+        }
+      ],
+      "enter": {
+        "anim": "popIn",
+        "delay": 0.18
+      }
+    },
+    {
+      "type": "group",
+      "id": "keyboard",
+      "x": 24,
+      "y": 1380,
+      "w": 1032,
+      "h": 500,
+      "children": [],
+      "anchor": "bottom",
+      "enter": {
+        "anim": "popIn",
+        "delay": 0.24
+      }
+    }
+  ]
+}

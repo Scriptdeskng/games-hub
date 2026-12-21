@@ -1,0 +1,129 @@
+/* Riddle Tiles - styled with the word-game UI kit (assets/kit). Layout is in 1080x1920 stage pixels (src/ui.js).
+   Elements moved by Tweenline never get a CSS transform here (Tweenline owns it); presses use `translate`. */
+@font-face { font-family: 'Lilita'; src: url('assets/fonts/lilita.woff2') format('woff2'); font-display: block; }
+
+html, body { margin: 0; height: 100%; overflow: hidden; touch-action: none; background: #3aa0cf url('assets/kit/bg_menu.webp') center / cover;
+  -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; font-family: 'Lilita', system-ui, sans-serif; color: #3b3b3b; }
+body.in-game { background-image: url('assets/kit/bg_game.webp'); }
+.hidden { display: none !important; }
+
+.stage { position: fixed; left: 50%; top: 50%; width: 1080px; height: 1920px; transform-origin: 50% 50%; }
+.game-stage { overflow: hidden; }
+.pop-stage { pointer-events: none; z-index: 10; }
+.pop-stage > * { pointer-events: auto; }
+.dim { position: fixed; inset: 0; background: #0d2a3fb8; opacity: 0; pointer-events: none; z-index: 5; }
+
+.screen { position: absolute; inset: 0; }
+.screen-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.fx, .fx-top { position: absolute; inset: 0; pointer-events: none; }
+.fx-top { z-index: 50; overflow: visible; }
+
+/* ---------- kit frames: the kit's flat buttons and boxes, drawn in CSS with its exact colours ---------- */
+.panel { position: absolute; box-sizing: border-box; border-radius: 26px;
+  background: linear-gradient(90deg, #e5e5e8, #f1f2f3 50%, #fefefe); box-shadow: 0 12px 0 #b9b7b7; }
+.btn { position: absolute; cursor: pointer; box-sizing: border-box; border-radius: 20px; }
+.btn.skin-green  { background: #a5bd3a; box-shadow: 0 12px 0 #849b33; }
+.btn.skin-blue, .btn.skin-back, .btn.skin-menu, .btn.skin-help { background: #45578d; box-shadow: 0 12px 0 #374774; }
+.btn.skin-yellow { background: #eccc36; box-shadow: 0 12px 0 #bea430; }
+.btn.skin-red    { background: #c12144; box-shadow: 0 12px 0 #9b2538; }
+.btn.skin-continue, .btn.skin-tryagain { background: center / 100% 100% no-repeat; border-radius: 0; }
+.btn.skin-close { border-radius: 0; }
+.btn.down { translate: 0 8px; box-shadow: 0 4px 0 #0003; }
+.btn.skin-continue.down, .btn.skin-tryagain.down, .btn.skin-close.down { box-shadow: none; filter: brightness(.93); }
+.btn.off { filter: grayscale(1) opacity(.55); }
+.btn-text { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  color: #fff; font-size: 62px; line-height: 1; letter-spacing: 1px; pointer-events: none; }
+.skin-green .btn-text  { text-shadow: 0 5px 0 #849b33; }
+.skin-blue .btn-text   { text-shadow: 0 5px 0 #374774; }
+.skin-yellow .btn-text { text-shadow: 0 5px 0 #bea430; }
+.skin-red .btn-text    { text-shadow: 0 5px 0 #9b2538; }
+.btn-sub { font-size: 34px; margin-top: 6px; opacity: .95; letter-spacing: 0; }
+.btn.big .btn-text { font-size: 96px; }
+.btn.big .btn-sub { font-size: 40px; }
+.btn-icon { position: absolute; left: 50%; top: 50%; translate: -50% -50%; max-width: 64%; max-height: 64%; pointer-events: none; }
+.icon-btn .btn-icon { filter: brightness(2); }   /* the kit's icons are 50% white: full white on the blue button */
+.skin-close .btn-icon { max-width: 100%; max-height: 100%; }
+
+/* ---------- top bar ---------- */
+.hud { position: absolute; left: 0; top: 0; width: 1080px; height: 180px; z-index: 4; }
+.pill { cursor: pointer; }
+.pill-icon { position: absolute; left: 14px; top: 50%; translate: 0 -55%; width: 90px; height: 90px; object-fit: contain; pointer-events: none; }
+.coins-icon { width: 66px; height: 94px; left: 24px; }
+.pill-num { position: absolute; left: 110px; right: 20px; top: 0; bottom: 10px; display: flex; align-items: center; font-size: 60px; color: #3b3b3b; }
+.pill-plus { position: absolute; right: 16px; top: 18px; width: 58px; height: 58px; border-radius: 14px; background: #a6bd3a; box-shadow: 0 6px 0 #7e9629;
+  color: #fff; font-size: 54px; line-height: 60px; text-align: center; }
+.pill.empty .pill-num { color: #c21f45; }
+
+/* ---------- menu ---------- */
+.logo, .menu-mascot { position: absolute; object-fit: contain; }
+.stats .stat-label { position: absolute; top: 22px; font-size: 40px; color: #9a9a9a; }
+.stats .stat-value { position: absolute; top: 70px; font-size: 80px; color: #3b3b3b; }
+.menu-note { position: absolute; left: 0; right: 0; top: 1540px; text-align: center; font-size: 44px; color: #fff; text-shadow: 0 4px 0 #1d6f96, 0 0 10px #1d6f96; }
+
+/* ---------- game ---------- */
+.lvl-badge { position: absolute; }
+.lvl-num { position: absolute; display: flex; align-items: center; justify-content: center; font-size: 72px; color: #fff; text-shadow: 0 5px 0 #a45f12; pointer-events: none; }
+.scorebar .track { position: absolute; left: 22px; right: 22px; top: 18px; height: 58px; border-radius: 29px; background: #d9d9db; box-shadow: inset 0 6px 0 #0000001c; overflow: hidden; }
+.scorebar .fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 29px; background: #e19b0e; box-shadow: inset 0 -8px 0 #c07f0a; }
+.scorebar.reached .fill { background: #a6bd3a; box-shadow: inset 0 -8px 0 #7e9629; }
+.scorebar .goal { position: absolute; top: 0; bottom: 0; width: 6px; margin-left: -3px; background: #3b3b3b; opacity: .5; }
+.score-text { position: absolute; left: 0; right: 0; top: 18px; height: 58px; line-height: 62px; text-align: center; font-size: 36px; color: #fff; text-shadow: 0 0 6px #0008, 0 2px 0 #0006; }
+.score-text b { font-size: 46px; font-weight: normal; }
+.scorebar.neg .score-text b { color: #ffc2cf; }
+.timer-icon { position: absolute; left: 22px; top: 18px; width: 64px; height: 64px; }
+.timer-num { position: absolute; left: 96px; right: 16px; top: 0; bottom: 12px; display: flex; align-items: center; justify-content: center; font-size: 64px; }
+.timer.low .timer-num { color: #c21f45; }
+.timer.out { filter: grayscale(1); opacity: .75; }
+
+.card { position: absolute; box-sizing: border-box; border-radius: 24px; background: #fff; box-shadow: 0 14px 0 #b9b7b7; overflow: hidden; }
+.card-title { position: absolute; left: 0; right: 0; top: 0; height: 104px; background: #13619b; line-height: 108px; text-align: center; font-size: 54px; color: #fff; letter-spacing: 2px; text-shadow: 0 4px 0 #0f4a78; }
+.card-text { position: absolute; inset: 114px 34px 20px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 58px; line-height: 1.18; color: #3b3b3b; }
+
+.slot { position: absolute; border-radius: 22px; background: #e9e9eb; box-shadow: inset 0 -10px 0 #c9c8c8, 0 0 0 4px #ffffffa0; }
+.slot.locked { box-shadow: inset 0 -10px 0 #c9c8c8, 0 0 0 6px #a6bd3a; }
+.rack, .tiles, .slots { position: absolute; inset: 0; pointer-events: none; }
+.slots .slot { pointer-events: none; }
+.socket { position: absolute; border-radius: 26px; background: #0e5c8a40; box-shadow: inset 0 6px 0 #00000018; }
+.tile { position: absolute; left: 0; top: 0; width: 150px; height: 158px; background: center / 100% 100% no-repeat; cursor: pointer; pointer-events: auto;
+  filter: drop-shadow(0 8px 8px #0004); touch-action: none; z-index: 2; }
+.tile.placed { z-index: 3; }
+
+/* ---------- popups ---------- */
+.popup { position: absolute; inset: 0; }
+.pbox { position: absolute; box-sizing: border-box; background: #fff; border: 14px solid #cdc6b6; border-bottom-width: 40px; border-radius: 44px;
+  box-shadow: inset 0 0 0 4px #e6e1d4; margin-left: -14px; margin-top: -14px; }
+.pbox > * { position: absolute; }
+.mascot { position: absolute; object-fit: contain; filter: drop-shadow(0 10px 12px #0004); }
+.ptitle { left: 0; right: 0; text-align: center; font-size: 76px; color: #3b3b3b; letter-spacing: 1px; margin-left: -56px; margin-right: -56px; }
+.ptext { left: 60px; right: 60px; text-align: center; font-size: 46px; line-height: 1.2; color: #555; }
+.ptext.small { font-size: 38px; color: #8a8a8a; }
+.ptext.warn { color: #c21f45; }
+.ptext.big-num { font-size: 110px; color: #e19b0e; text-shadow: 0 6px 0 #a45f12; }
+.pclose { z-index: 3; }
+.star-row { left: 0; right: 0; top: 260px; height: 200px; display: flex; justify-content: center; align-items: center; gap: 24px; margin: 0 -56px; }
+.star { width: 180px; height: 180px; filter: drop-shadow(0 8px 6px #0003); }
+.star:nth-child(2) { width: 210px; height: 210px; margin-top: -40px; }
+.star.dull { filter: grayscale(1) brightness(1.5); opacity: .45; }
+.rewards { display: flex; align-items: center; justify-content: center; gap: 20px; padding-bottom: 8px; }
+.rewards .rw-icon { width: 70px; height: 84px; object-fit: contain; }
+.rewards .rw-num { font-size: 50px; margin-right: 30px; }
+.lives-big .lb-icon { position: absolute; left: 30px; top: 18px; width: 100px; height: 100px; }
+.lives-big .lb-num { position: absolute; left: 150px; top: 6px; font-size: 96px; }
+.how-row { left: 50px; right: 50px; height: 120px; display: flex; align-items: center; gap: 26px; }
+.how-num { flex: none; width: 96px; height: 101px; background: center / 100% 100% no-repeat; }
+.how-text { font-size: 40px; line-height: 1.15; color: #555; }
+.intro-row { left: 90px; right: 50px; height: 100px; display: flex; align-items: center; gap: 26px; font-size: 54px; color: #3b3b3b; }
+.intro-dot { flex: none; width: 90px; height: 95px; background: center / 100% 100% no-repeat; }
+.check-row { position: absolute; left: 80px; right: 80px; height: 130px; display: flex; align-items: center; cursor: pointer; }
+.check-label { flex: 1; font-size: 64px; color: #3b3b3b; }
+.check-box { position: relative; width: 120px; height: 120px; border-radius: 26px; background: #e9e9eb; box-shadow: inset 0 -10px 0 #c9c8c8; }
+.check-mark { position: absolute; left: 6px; top: -4px; width: 110px; height: 112px; }
+
+/* ---------- effects ---------- */
+.spark { position: absolute; pointer-events: none; z-index: 20; }
+.float { position: absolute; z-index: 30; pointer-events: none; font-size: 72px; color: #fff; white-space: nowrap; translate: -50% -50%;
+  text-shadow: 0 5px 0 #7e9629, 0 0 12px #3b3b3b80; }
+.float.big { font-size: 110px; }
+.float.minus { color: #fff; text-shadow: 0 5px 0 #8f1630, 0 0 12px #3b3b3b80; }
+.float.chip { font-size: 48px; }
+.fly-coin { position: absolute; left: 0; top: 0; width: 70px; height: 100px; pointer-events: none; z-index: 60; }

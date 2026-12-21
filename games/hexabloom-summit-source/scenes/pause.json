@@ -1,0 +1,107 @@
+{
+ "kind": "popup",
+ "objects": [
+  {
+   "type": "rect",
+   "id": "panel",
+   "x": 140,
+   "y": 450,
+   "w": 800,
+   "h": 1020,
+   "fill": "#fff6dc",
+   "radius": 60,
+   "shadow": "0 16px 0 #7a3500, 0 30px 60px #0006",
+   "children": [
+    {
+     "type": "text",
+     "id": "title",
+     "text": "PAUSED",
+     "x": 30,
+     "y": 50,
+     "w": 740,
+     "h": 110,
+     "textStyle": "title",
+     "size": 70
+    },
+    {
+     "type": "button",
+     "id": "soundBtn",
+     "skin": "round",
+     "x": 220,
+     "y": 190,
+     "w": 150,
+     "h": 150,
+     "icon": {
+      "src": "assets/ui/ic_sound.svg",
+      "scale": 0.5
+     },
+     "onTap": "call:toggleSound"
+    },
+    {
+     "type": "button",
+     "id": "musicBtn",
+     "skin": "round",
+     "x": 430,
+     "y": 190,
+     "w": 150,
+     "h": 150,
+     "icon": {
+      "src": "assets/ui/ic_music.svg",
+      "scale": 0.5
+     },
+     "onTap": "call:toggleMusic"
+    },
+    {
+     "type": "text",
+     "id": "note",
+     "text": "Your board is saved. Leaving doesn't cost a life.",
+     "x": 50,
+     "y": 360,
+     "w": 700,
+     "h": 110,
+     "textStyle": "body",
+     "size": 32
+    },
+    {
+     "type": "button",
+     "id": "resume",
+     "skin": "green",
+     "label": "RESUME",
+     "x": 110,
+     "y": 500,
+     "w": 580,
+     "h": 160,
+     "onTap": "close"
+    },
+    {
+     "type": "button",
+     "id": "home",
+     "skin": "yellow",
+     "label": {
+      "text": "HOME",
+      "size": 40
+     },
+     "x": 200,
+     "y": 690,
+     "w": 400,
+     "h": 130,
+     "onTap": "call:pauseHome"
+    },
+    {
+     "type": "button",
+     "id": "reset",
+     "skin": "red",
+     "label": {
+      "text": "RESET GAME",
+      "size": 36
+     },
+     "x": 200,
+     "y": 850,
+     "w": 400,
+     "h": 120,
+     "onTap": "call:askReset"
+    }
+   ]
+  }
+ ]
+}

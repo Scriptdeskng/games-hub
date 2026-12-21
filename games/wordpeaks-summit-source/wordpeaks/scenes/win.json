@@ -1,0 +1,225 @@
+{
+ "kind": "popup",
+ "openSound": "",
+ "objects": [
+  {
+   "type": "nine",
+   "id": "panel",
+   "src": "assets/ui/panel_navy.png",
+   "slice": [
+    25,
+    26,
+    39,
+    26
+   ],
+   "border": [
+    44,
+    46,
+    68,
+    46
+   ],
+   "x": 120,
+   "y": 560,
+   "w": 840,
+   "h": 940,
+   "children": [
+    {
+     "type": "text",
+     "id": "pts",
+     "text": "+{{points}} POINTS",
+     "x": 20,
+     "y": 330,
+     "w": 800,
+     "h": 80,
+     "textStyle": "head",
+     "size": 58,
+     "color": "#ffd84a"
+    },
+    {
+     "type": "nine",
+     "id": "statBox",
+     "src": "assets/ui/bar_navy.png",
+     "slice": [
+      0,
+      15,
+      0,
+      16
+     ],
+     "border": [
+      0,
+      44.53125,
+      0,
+      47.5
+     ],
+     "x": 80,
+     "y": 420,
+     "w": 680,
+     "h": 190,
+     "children": [
+      {
+       "type": "text",
+       "id": "statA",
+       "text": "{{statLine}}",
+       "x": 20,
+       "y": 10,
+       "w": 640,
+       "h": 80,
+       "textStyle": "body",
+       "size": 34
+      },
+      {
+       "type": "sprite",
+       "id": "earnCoin",
+       "src": "assets/icons/coin.png",
+       "x": 240,
+       "y": 96,
+       "w": 76,
+       "h": 83
+      },
+      {
+       "type": "text",
+       "id": "earn",
+       "text": "+{{earned}}",
+       "x": 326,
+       "y": 96,
+       "w": 200,
+       "h": 84,
+       "textStyle": "hud",
+       "size": 50,
+       "align": "left"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "id": "next",
+     "skin": "green",
+     "label": {
+      "text": "NEXT",
+      "size": 64
+     },
+     "x": 130,
+     "y": 630,
+     "w": 580,
+     "h": 180,
+     "onTap": "call:next",
+     "enter": {
+      "anim": "popIn",
+      "delay": 1.1
+     },
+     "idle": {
+      "anim": "breathe",
+      "amt": 1.04
+     }
+    },
+    {
+     "type": "button",
+     "id": "home",
+     "skin": "blue",
+     "label": {
+      "text": "HOME",
+      "size": 40
+     },
+     "x": 250,
+     "y": 800,
+     "w": 340,
+     "h": 130,
+     "onTap": "call:home",
+     "enter": {
+      "anim": "popIn",
+      "delay": 1.2
+     }
+    }
+   ]
+  },
+  {
+   "type": "nine",
+   "id": "ribbon",
+   "src": "assets/ui/ribbon_yellow.png",
+   "slice": [
+    0,
+    128,
+    0,
+    129
+   ],
+   "border": [
+    0,
+    128,
+    0,
+    129
+   ],
+   "x": 210.0,
+   "y": 490,
+   "w": 660,
+   "h": 141,
+   "children": [
+    {
+     "type": "text",
+     "id": "ribbonText",
+     "text": "LEVEL CLEAR!",
+     "x": 60,
+     "y": 18,
+     "w": 540,
+     "h": 80,
+     "textStyle": "head",
+     "size": 54,
+     "shadow": "0 4px 0 #9a5a00, 0 0 3px #9a5a00"
+    }
+   ]
+  },
+  {
+   "type": "sprite",
+   "id": "rays",
+   "src": "assets/fx/rotate_line.png",
+   "x": 90,
+   "y": 300,
+   "w": 900,
+   "h": 900,
+   "opacity": 0
+  },
+  {
+   "type": "sprite",
+   "id": "glow",
+   "src": "assets/fx/glow.png",
+   "x": 240,
+   "y": 450,
+   "w": 600,
+   "h": 600,
+   "opacity": 0
+  },
+  {
+   "type": "sprite",
+   "id": "s1",
+   "src": "assets/icons/star.png",
+   "x": 255,
+   "y": 680,
+   "w": 170,
+   "h": 170,
+   "rotation": -14
+  },
+  {
+   "type": "sprite",
+   "id": "s2",
+   "src": "assets/icons/star.png",
+   "x": 435,
+   "y": 640,
+   "w": 210,
+   "h": 210
+  },
+  {
+   "type": "sprite",
+   "id": "s3",
+   "src": "assets/icons/star.png",
+   "x": 655,
+   "y": 680,
+   "w": 170,
+   "h": 170,
+   "rotation": 14
+  }
+ ],
+ "preview": {
+  "points": 420,
+  "statLine": "No mistakes \u00b7 3 moves left",
+  "earned": 20
+ }
+}

@@ -1,0 +1,108 @@
+{
+  "kind": "popup",
+  "openSound": "lose",
+  "objects": [
+    {
+      "type": "sprite",
+      "src": "assets/kit/popups/box2.png",
+      "x": 120,
+      "y": 120,
+      "w": 839,
+      "h": 1238
+    },
+    {
+      "type": "button",
+      "id": "closeX",
+      "x": 846,
+      "y": 285,
+      "w": 113,
+      "h": 113,
+      "onTap": "call:giveup"
+    },
+    {
+      "type": "text",
+      "text": "TIME'S UP!",
+      "x": 150,
+      "y": 775,
+      "w": 780,
+      "h": 90,
+      "size": 80,
+      "color": "#d8343e"
+    },
+    {
+      "type": "text",
+      "text": "Score {{score}} of {{target}}",
+      "x": 150,
+      "y": 865,
+      "w": 780,
+      "h": 60,
+      "textStyle": "dark",
+      "size": 50
+    },
+    {
+      "type": "text",
+      "text": "Keep going: +30 seconds for {{lifeCost}} coins\n(buys a life; −{{pointCost}} points)",
+      "x": 160,
+      "y": 930,
+      "w": 760,
+      "h": 90,
+      "size": 34,
+      "color": "#7a8b95",
+      "lineHeight": 1.3
+    },
+    {
+      "type": "button",
+      "id": "extend",
+      "skin": "small",
+      "label": {
+        "text": "+30 SECONDS",
+        "size": 60
+      },
+      "x": 220,
+      "y": 1035,
+      "w": 640,
+      "h": 130,
+      "onTap": "call:extend",
+      "enter": {
+        "anim": "popIn",
+        "delay": 0.3
+      },
+      "idle": {
+        "anim": "breathe",
+        "amt": 1.04,
+        "dur": 0.9
+      }
+    },
+    {
+      "type": "button",
+      "id": "retry",
+      "x": 210,
+      "y": 1215,
+      "w": 659,
+      "h": 189,
+      "onTap": "call:retry",
+      "children": [
+        {
+          "type": "sprite",
+          "src": "assets/kit/popups/try-again.png",
+          "x": 0,
+          "y": 0,
+          "w": 659,
+          "h": 189
+        }
+      ],
+      "tapFeel": "buttonPress"
+    },
+    {
+      "type": "text",
+      "text": "Trying again uses a life ({{lives}} left)",
+      "x": 150,
+      "y": 1415,
+      "w": 780,
+      "h": 60,
+      "size": 40,
+      "color": "#ffffff",
+      "class": "outline-thin"
+    }
+  ]
+}

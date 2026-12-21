@@ -1,0 +1,316 @@
+{
+ "kind": "screen",
+ "music": "main",
+ "background": {
+  "color": "#58aef5"
+ },
+ "preview": {
+  "livesNote": "3 free lives today",
+  "level": 12,
+  "coins": 150
+ },
+ "objects": [
+  {
+   "type": "sprite",
+   "id": "bg",
+   "src": "assets/bg/bg_menu.jpg",
+   "x": 0,
+   "y": 0,
+   "w": null,
+   "h": null,
+   "fit": "cover",
+   "anchor": "stretch",
+   "style": {
+    "width": "100%",
+    "height": "100%"
+   }
+  },
+  {
+   "type": "group",
+   "id": "top",
+   "x": 0,
+   "y": 0,
+   "w": 1080,
+   "h": 190,
+   "children": [
+    {
+     "type": "nine",
+     "id": "coinBar",
+     "src": "assets/ui/tile.png",
+     "slice": [
+      72,
+      76,
+      80,
+      74
+     ],
+     "border": [
+      30,
+      32,
+      34,
+      31
+     ],
+     "x": 36,
+     "y": 46,
+     "w": 300,
+     "h": 112,
+     "children": [
+      {
+       "type": "sprite",
+       "id": "coinIcon",
+       "src": "assets/icons/coin.png",
+       "x": 6,
+       "y": 6,
+       "w": 100,
+       "h": 100
+      },
+      {
+       "type": "text",
+       "id": "coinText",
+       "text": "{{coins}}",
+       "x": 100,
+       "y": 14,
+       "w": 180,
+       "h": 84,
+       "textStyle": "hud",
+       "align": "center"
+      }
+     ],
+     "anchor": "top-left"
+    },
+    {
+     "type": "button",
+     "id": "gear",
+     "skin": "plain",
+     "x": 914,
+     "y": 40,
+     "w": 130,
+     "h": 130,
+     "onTap": "call:settings",
+     "anchor": "top-right",
+     "icon": {
+      "src": "assets/icons/settings.png",
+      "scale": 1
+     }
+    }
+   ],
+   "anchor": "stretch-x top"
+  },
+  {
+   "type": "sprite",
+   "id": "logo",
+   "src": "assets/ui/logo.png",
+   "x": 90,
+   "y": 190,
+   "w": 900,
+   "h": 412,
+   "enter": {
+    "anim": "elasticIn",
+    "dur": 0.9
+   },
+   "idle": {
+    "anim": "bob",
+    "px": 10,
+    "dur": 2.6
+   }
+  },
+  {
+   "type": "sprite",
+   "id": "playGlow",
+   "src": "assets/fx/shine.png",
+   "x": 290,
+   "y": 640,
+   "w": 500,
+   "h": 500,
+   "opacity": 0.7
+  },
+  {
+   "type": "button",
+   "id": "play",
+   "skin": "roundBlue",
+   "x": 375,
+   "y": 725,
+   "w": 330,
+   "h": 330,
+   "onTap": "call:play",
+   "enter": {
+    "anim": "popIn",
+    "delay": 0.35
+   },
+   "idle": {
+    "anim": "breathe",
+    "amt": 1.05,
+    "dur": 0.9
+   },
+   "icon": {
+    "src": "assets/icons/play.png",
+    "scale": 0.5
+   }
+  },
+  {
+   "type": "nine",
+   "id": "levelPill",
+   "src": "assets/ui/tile_blue.png",
+   "slice": [
+    72,
+    76,
+    80,
+    74
+   ],
+   "border": [
+    36,
+    38,
+    40,
+    37
+   ],
+   "x": 330,
+   "y": 1060,
+   "w": 420,
+   "h": 124,
+   "children": [
+    {
+     "type": "text",
+     "id": "levelText",
+     "text": "LEVEL {{level}}",
+     "x": 20,
+     "y": 16,
+     "w": 380,
+     "h": 90,
+     "textStyle": "btnBlue",
+     "size": 58
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "id": "howBtn",
+   "skin": "white",
+   "x": 290,
+   "y": 1185,
+   "w": 500,
+   "h": 150,
+   "onTap": "call:howTo",
+   "enter": {
+    "anim": "popIn",
+    "delay": 0.5
+   },
+   "label": {
+    "text": "HOW TO PLAY",
+    "size": 46
+   }
+  },
+  {
+   "type": "nine",
+   "id": "livesPanel",
+   "src": "assets/ui/tile.png",
+   "slice": [
+    72,
+    76,
+    80,
+    74
+   ],
+   "border": [
+    36,
+    38,
+    40,
+    37
+   ],
+   "x": 220,
+   "y": 1370,
+   "w": 640,
+   "h": 190,
+   "children": [
+    {
+     "type": "group",
+     "id": "menuHearts",
+     "x": 0,
+     "y": 20,
+     "w": 640,
+     "h": 100,
+     "children": []
+    },
+    {
+     "type": "text",
+     "id": "livesNote",
+     "text": "{{livesNote}}",
+     "x": 20,
+     "y": 112,
+     "w": 600,
+     "h": 50,
+     "textStyle": "small",
+     "size": 30
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "bottom",
+   "x": 0,
+   "y": 1660,
+   "w": 1080,
+   "h": 200,
+   "children": [
+    {
+     "type": "button",
+     "id": "soundBtn",
+     "skin": "roundBlue",
+     "x": 165,
+     "y": 20,
+     "w": 160,
+     "h": 160,
+     "onTap": "call:toggleSound",
+     "icon": {
+      "src": "assets/icons/sound.png",
+      "scale": 0.42
+     },
+     "anchor": "bottom"
+    },
+    {
+     "type": "button",
+     "id": "musicBtn",
+     "skin": "roundBlue",
+     "x": 355,
+     "y": 20,
+     "w": 160,
+     "h": 160,
+     "onTap": "call:toggleMusic",
+     "icon": {
+      "src": "assets/icons/music.png",
+      "scale": 0.42
+     },
+     "anchor": "bottom"
+    },
+    {
+     "type": "button",
+     "id": "shopBtn",
+     "skin": "roundOrange",
+     "x": 565,
+     "y": 20,
+     "w": 160,
+     "h": 160,
+     "onTap": "call:openShop",
+     "icon": {
+      "src": "assets/icons/shop.png",
+      "scale": 0.44
+     },
+     "anchor": "bottom"
+    },
+    {
+     "type": "button",
+     "id": "helpBtn",
+     "skin": "roundBlue",
+     "x": 755,
+     "y": 20,
+     "w": 160,
+     "h": 160,
+     "onTap": "call:howTo",
+     "label": {
+      "text": "?",
+      "size": 84
+     },
+     "anchor": "bottom"
+    }
+   ],
+   "anchor": "stretch-x bottom"
+  }
+ ]
+}

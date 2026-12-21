@@ -1,0 +1,45 @@
+/* Word Bunch: board tiles, effects and small bits the scene files don't cover */
+[data-id="board"], [data-id="demo"] { pointer-events: auto !important; }
+
+/* ---------- tiles ---------- */
+.wb-tile { position: absolute; cursor: pointer; touch-action: none; user-select: none;
+  transition: left .34s cubic-bezier(.3, 1.35, .5, 1), top .34s cubic-bezier(.3, 1.35, .5, 1), translate .18s ease-out; }
+.wb-tile.wb-lift { translate: 0 -10px; z-index: 4; filter: drop-shadow(0 10px 6px #0b2a5c40); }
+.wb-face, .wb-back { position: absolute; inset: 0; pointer-events: none; }
+.wb-back { rotate: -5deg; translate: -6px 6px; opacity: .95; }
+.wb-body { position: absolute; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 0 12px; }
+.wb-word { font-family: 'Tajawal', system-ui, sans-serif; color: #2a4a7f; white-space: nowrap; line-height: 1; padding-top: .12em; letter-spacing: .5px; }
+.wb-icon { object-fit: contain; filter: drop-shadow(0 3px 0 #0003); flex: none; }
+.wb-count { flex: none; display: flex; align-items: center; justify-content: center; padding: .1em .35em 0; border-radius: 99px;
+  background: #fff; font-family: 'Tajawal', system-ui, sans-serif; box-shadow: inset 0 -4px 0 #0001; }
+.wb-pilecount { position: absolute; display: flex; align-items: center; justify-content: center; border-radius: 50%; padding-top: .1em;
+  background: #3d8dff; color: #fff; font-family: 'Tajawal', system-ui, sans-serif; box-shadow: 0 4px 0 #1e5fc0; pointer-events: none; }
+.wb-hint-glow { filter: drop-shadow(0 0 18px #ffe27a) drop-shadow(0 0 8px #fff); }
+
+/* ---------- a solved group ---------- */
+.wb-banner { position: absolute; z-index: 60; pointer-events: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 0 70px 14px; }
+.wb-banner-top { display: flex; align-items: center; gap: 18px; }
+.wb-banner-icon { height: 74px; width: 86px; object-fit: contain; filter: drop-shadow(0 4px 0 #0003); }
+.wb-banner-name { font: 66px/1 'Tajawal', system-ui, sans-serif; color: #fff; padding-top: .12em; white-space: nowrap; }
+.wb-banner-words { font: 36px/1.15 'Tajawal', system-ui, sans-serif; color: #ffffffe8; text-align: center; padding-top: .1em; }
+
+/* ---------- mistakes left ---------- */
+.wb-dot { position: absolute; object-fit: contain; filter: drop-shadow(0 4px 0 #1b4f9c66); }
+.wb-dot-off { opacity: .55; }
+
+/* ---------- hearts, toast, tips ---------- */
+.wb-hearts { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.wb-heart { object-fit: contain; filter: drop-shadow(0 4px 0 #0002); }
+.wb-bought { font-family: 'Tajawal', system-ui, sans-serif; color: #ff9a2a; padding-top: .15em; }
+.wb-toast { position: absolute; left: 50%; top: 330px; translate: -50% 0; z-index: 90; padding: 26px 48px 18px; border-radius: 44px; white-space: nowrap;
+  background: #ffffffee; color: #2a4a7f; font: 42px/1.2 'Tajawal', system-ui, sans-serif; pointer-events: none; box-shadow: 0 8px 0 #1b4f9c55; }
+.wb-tip { position: absolute; left: 50%; top: 300px; translate: -50% 0; padding: 22px 40px 14px; border-radius: 40px; white-space: nowrap; z-index: 30;
+  background: #2f6fd6f2; color: #fff; font: 40px/1.2 'Tajawal', system-ui, sans-serif; box-shadow: 0 6px 0 #1b4f9c; pointer-events: none; }
+.wb-hand { position: absolute; width: 120px; height: 179px; pointer-events: none; z-index: 70; transition: left .45s ease-in-out, top .45s ease-in-out; }
+.wb-fx { position: absolute; pointer-events: none; z-index: 45; }
+.float.wb-plus { font: 64px/1 'Tajawal', system-ui, sans-serif; color: #ffe27a; -webkit-text-stroke: 10px #1e5fc0; paint-order: stroke fill; z-index: 80; }
+.float.wb-plus-big { font-size: 96px; }
+
+/* round buttons with a "?" label */
+[data-id="helpBtn"] .s-btn-text { padding-top: .12em; }
+.s-btn-text, .s-btn-sub { padding-top: .1em; }
