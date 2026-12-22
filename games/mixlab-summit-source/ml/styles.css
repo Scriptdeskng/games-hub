@@ -1,0 +1,36 @@
+/* Mix Lab: beaker, flasks, pour, effects */
+[data-id="shelf"], [data-id="stage"], [data-id="demo"] { pointer-events: auto !important; }
+[data-id="stage"] { pointer-events: none !important; }
+.ml-abs { position: absolute; pointer-events: none; }
+.ml-liquid { position: absolute; overflow: hidden; border-radius: 0 0 50px 50px; pointer-events: none; }
+.ml-layer { position: absolute; left: 0; right: 0; box-shadow: inset 0 6px 0 #ffffff55; }
+.ml-swirl { animation: ml-swirl .9s ease-in-out; filter: saturate(1.2); }
+@keyframes ml-swirl { 0% { transform: none; } 25% { transform: skewX(8deg); } 50% { transform: skewX(-8deg); } 75% { transform: skewX(5deg); } 100% { transform: none; } }
+.ml-glow { filter: drop-shadow(0 0 24px #c8ff6a) brightness(1.15); transition: filter .3s; }
+.ml-shake { animation: ml-shake .08s linear 6; }
+@keyframes ml-shake { 0% { transform: translate(-6px, 2px) rotate(-1deg); } 50% { transform: translate(6px, -2px) rotate(1deg); } 100% { transform: translate(-6px, 2px); } }
+.ml-soot { filter: brightness(.45) sepia(.4); transition: filter 1.2s; }
+.ml-flask { position: absolute; width: 180px; height: 234px; cursor: pointer; touch-action: manipulation; user-select: none; transform-origin: 50% 30%; }
+.ml-flask:active { transform: scale(.96); }
+.ml-fliquid, .ml-fglass { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ml-fliquid { -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
+.ml-flabel { position: absolute; left: -20px; right: -20px; top: 246px; text-align: center; font: 34px/1 'Changa', sans-serif; color: #fff; text-shadow: 0 3px 0 #140e2a; pointer-events: none; }
+.ml-lifted .ml-flabel { opacity: 0; }
+.ml-target { width: 160px; height: 208px; cursor: default; }
+.ml-hint { animation: ml-hintglow .4s ease-in-out infinite alternate; }
+@keyframes ml-hintglow { from { filter: drop-shadow(0 0 4px #ffd23a); } to { filter: drop-shadow(0 0 26px #ffd23a) brightness(1.3); } }
+.ml-stream { position: absolute; width: 24px; border-radius: 12px; transform-origin: 50% 0; pointer-events: none; z-index: 4; }
+.ml-bubble { position: absolute; pointer-events: none; z-index: 6; }
+.ml-mark { position: absolute; top: 0; width: 56px; height: 56px; }
+.ml-dim { opacity: .35; }
+.ml-float { position: absolute; width: 300px; text-align: center; font: 70px/1 'Changa', sans-serif; color: #c8ff6a; text-shadow: 0 5px 0 #2a7a10; pointer-events: none; z-index: 60; }
+.ml-flash { position: absolute; left: 0; width: 100%; top: 640px; text-align: center; font: 110px/1 'Changa', sans-serif; text-shadow: 0 8px 0 #140e2a, 0 0 4px #140e2a; pointer-events: none; z-index: 70; }
+.ml-fx { position: absolute; pointer-events: none; z-index: 50; }
+.ml-demo { cursor: default; width: 150px; height: 195px; }
+.ml-eq { position: absolute; left: 196px; top: 250px; width: 400px; font: 80px/1 'Changa', sans-serif; color: #6a2ad8; white-space: pre; pointer-events: none; }
+.ml-eqlabel { position: absolute; left: 520px; top: 410px; width: 240px; text-align: center; font: 40px/1 'Changa', sans-serif; color: #3a9a1a; pointer-events: none; }
+.stc-hearts { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.stc-heart { object-fit: contain; filter: drop-shadow(0 4px 0 #0003); }
+.stc-toast { position: absolute; left: 50%; top: 330px; translate: -50% 0; z-index: 90; padding: 20px 48px 22px; border-radius: 44px; white-space: nowrap;
+  background: #2a1e52ee; color: #fff; font: 44px/1.2 'Changa', sans-serif; pointer-events: none; box-shadow: 0 8px 0 #0004; }
+.stc-fx { position: absolute; pointer-events: none; z-index: 45; }

@@ -1,0 +1,456 @@
+[
+ {
+  "id": "tummy",
+  "who": "tunde",
+  "pose": "tummy",
+  "face": "pain",
+  "anim": "rock",
+  "say": "My tummy hurts. I ate three plates of rice at the party!",
+  "opts": [
+   "Upset stomach",
+   "Sore throat",
+   "Sprained ankle",
+   "Sunburn"
+  ],
+  "note": "Eating too much, or too fast, can upset the stomach. Rest, sip water and eat light food for a while. See a doctor if the pain is very bad or won't go away.",
+  "adv": [
+   "rest",
+   "water",
+   "doctor"
+  ]
+ },
+ {
+  "id": "cold",
+  "who": "amaka",
+  "pose": "mouth",
+  "face": "cough",
+  "marks": [
+   "rednose"
+  ],
+  "anim": "cough",
+  "say": "I keep coughing and sneezing, and my nose is runny.",
+  "opts": [
+   "Common cold",
+   "Chickenpox",
+   "Toothache",
+   "Sprained ankle"
+  ],
+  "note": "A cold is caused by a virus. Rest, drink plenty of fluids and cover your coughs and sneezes. It usually gets better in about a week.",
+  "adv": [
+   "rest",
+   "water",
+   "wash"
+  ]
+ },
+ {
+  "id": "fever",
+  "who": "zara",
+  "pose": "hug",
+  "face": "sad",
+  "marks": [
+   "flushed",
+   "shiver"
+  ],
+  "anim": "shiver",
+  "say": "I feel so cold, but my forehead is hot.",
+  "opts": [
+   "Fever",
+   "Sunburn",
+   "Allergy",
+   "Nosebleed"
+  ],
+  "note": "Shivering with a hot forehead is a sign of fever: the body is fighting an infection. Rest, drink water and tell an adult. See a doctor if it is very high or lasts more than two days.",
+  "adv": [
+   "rest",
+   "water",
+   "doctor"
+  ]
+ },
+ {
+  "id": "pox",
+  "who": "tunde",
+  "pose": "scratch",
+  "face": "worried",
+  "marks": [
+   "spots"
+  ],
+  "anim": "itch",
+  "say": "I have itchy spots all over, and I feel a bit hot.",
+  "opts": [
+   "Chickenpox",
+   "Sunburn",
+   "Toothache",
+   "Hiccups"
+  ],
+  "note": "Chickenpox is a virus that spreads easily. Stay at home, try not to scratch, keep cool and see a doctor.",
+  "adv": [
+   "rest",
+   "doctor"
+  ]
+ },
+ {
+  "id": "sunburn",
+  "who": "bello",
+  "pose": "rest",
+  "face": "pain",
+  "marks": [
+   "sunburn"
+  ],
+  "anim": "rock",
+  "say": "I worked in the sun all day without a hat. My skin is red and sore.",
+  "opts": [
+   "Sunburn",
+   "Chickenpox",
+   "Common cold",
+   "Earache"
+  ],
+  "note": "Too much sun burns the skin. Get into the shade, cool the skin with water and drink plenty. Wear a hat and sunscreen next time.",
+  "adv": [
+   "shade",
+   "water"
+  ]
+ },
+ {
+  "id": "throat",
+  "who": "amaka",
+  "pose": "throat",
+  "face": "pain",
+  "anim": "rock",
+  "say": "It hurts when I swallow.",
+  "opts": [
+   "Sore throat",
+   "Upset stomach",
+   "Sprained ankle",
+   "Sunburn"
+  ],
+  "note": "A sore throat often comes with a cold or an infection. Warm drinks and rest help. See a doctor if it is very bad or comes with a high fever.",
+  "adv": [
+   "water",
+   "rest",
+   "doctor"
+  ]
+ },
+ {
+  "id": "thirst",
+  "who": "bello",
+  "pose": "head",
+  "face": "tired",
+  "marks": [
+   "sweat"
+  ],
+  "anim": "sway",
+  "say": "I've worked all afternoon and haven't drunk anything. My head aches.",
+  "opts": [
+   "Dehydration",
+   "Chickenpox",
+   "Pink eye",
+   "Toothache"
+  ],
+  "note": "The body needs water, especially in the heat. Sip water slowly and rest somewhere cool.",
+  "adv": [
+   "water",
+   "shade",
+   "rest"
+  ]
+ },
+ {
+  "id": "allergy",
+  "who": "zara",
+  "pose": "eye",
+  "face": "sneeze",
+  "marks": [
+   "watery",
+   "rednose"
+  ],
+  "anim": "sneeze",
+  "say": "Every time I'm near these flowers, I sneeze and my eyes itch.",
+  "opts": [
+   "Allergy (hay fever)",
+   "Broken arm",
+   "Sunburn",
+   "Upset stomach"
+  ],
+  "note": "Some people react to pollen from plants: that's an allergy. Keep away from what sets it off. An adult can ask a pharmacist or doctor about allergy medicine.",
+  "adv": [
+   "wash",
+   "doctor"
+  ]
+ },
+ {
+  "id": "sprain",
+  "who": "tunde",
+  "pose": "rest",
+  "face": "pain",
+  "marks": [
+   "ankle"
+  ],
+  "anim": "rock",
+  "say": "I twisted my foot playing football. My ankle is swollen.",
+  "opts": [
+   "Sprained ankle",
+   "Common cold",
+   "Fever",
+   "Allergy"
+  ],
+  "note": "A sprain is a stretched or torn ligament. Rest it, put ice on it wrapped in a cloth, and keep it raised. See a doctor if you can't stand on it.",
+  "adv": [
+   "rest",
+   "ice",
+   "doctor"
+  ]
+ },
+ {
+  "id": "tooth",
+  "who": "bello",
+  "pose": "cheek",
+  "face": "pain",
+  "marks": [
+   "cheek"
+  ],
+  "anim": "rock",
+  "say": "My tooth hurts so much, and my cheek is swollen.",
+  "opts": [
+   "Toothache",
+   "Earache",
+   "Sore throat",
+   "Sunburn"
+  ],
+  "note": "Tooth pain often comes from tooth decay, and a swollen cheek can mean an infection. See a dentist. Brushing twice a day and eating less sugar keeps teeth healthy.",
+  "adv": [
+   "dentist"
+  ]
+ },
+ {
+  "id": "pinkeye",
+  "who": "amaka",
+  "pose": "eye",
+  "face": "worried",
+  "marks": [
+   "redeye"
+  ],
+  "anim": "sway",
+  "say": "My eye is red and itchy, and it's sticky in the morning.",
+  "opts": [
+   "Pink eye",
+   "Toothache",
+   "Sprained ankle",
+   "Hiccups"
+  ],
+  "note": "Pink eye (conjunctivitis) spreads easily. Don't rub your eyes, wash your hands often and see a doctor.",
+  "adv": [
+   "wash",
+   "doctor"
+  ]
+ },
+ {
+  "id": "sleepy",
+  "who": "zara",
+  "pose": "mouth",
+  "face": "tired",
+  "anim": "sway",
+  "say": "I watched videos until late last night. I can't stop yawning.",
+  "opts": [
+   "Not enough sleep",
+   "Chickenpox",
+   "Sunburn",
+   "Sprained ankle"
+  ],
+  "note": "Children need about 9 to 12 hours of sleep a night. Turn screens off before bed and go to sleep at the same time every night.",
+  "adv": [
+   "sleep"
+  ]
+ },
+ {
+  "id": "malaria",
+  "who": "tunde",
+  "pose": "hug",
+  "face": "sad",
+  "marks": [
+   "flushed",
+   "shiver",
+   "bites"
+  ],
+  "anim": "shiver",
+  "say": "Mosquitoes bit me last week, and now I have a fever and shivers.",
+  "opts": [
+   "Malaria",
+   "Sunburn",
+   "Toothache",
+   "Sprained ankle"
+  ],
+  "note": "Where there is malaria, a fever after mosquito bites needs a doctor quickly for a test. Sleeping under a mosquito net helps prevent it.",
+  "adv": [
+   "doctor",
+   "sleep"
+  ]
+ },
+ {
+  "id": "burn",
+  "who": "amaka",
+  "pose": "finger",
+  "face": "pain",
+  "anim": "rock",
+  "say": "I touched a hot pot while cooking!",
+  "opts": [
+   "Minor burn",
+   "Allergy",
+   "Common cold",
+   "Toothache"
+  ],
+  "note": "Hold a small burn under cool running water for 20 minutes. Don't put ice or butter on it. See a doctor if it is large or blistered.",
+  "adv": [
+   "water",
+   "doctor"
+  ]
+ },
+ {
+  "id": "nosebleed",
+  "who": "bello",
+  "pose": "nose",
+  "face": "worried",
+  "marks": [
+   "nosebleed"
+  ],
+  "anim": "sway",
+  "say": "My nose suddenly started bleeding.",
+  "opts": [
+   "Nosebleed",
+   "Earache",
+   "Fever",
+   "Sunburn"
+  ],
+  "note": "Sit up, lean forward and pinch the soft part of your nose for 10 minutes. See a doctor if it doesn't stop.",
+  "adv": [
+   "firstaid",
+   "doctor"
+  ]
+ },
+ {
+  "id": "hungry",
+  "who": "zara",
+  "pose": "head",
+  "face": "dizzy",
+  "marks": [
+   "sweat"
+  ],
+  "anim": "sway",
+  "say": "I skipped breakfast, and now I feel shaky and dizzy.",
+  "opts": [
+   "Hunger (low energy)",
+   "Chickenpox",
+   "Pink eye",
+   "Sprained ankle"
+  ],
+  "note": "Your body needs food for energy. Sit down and eat something. A good breakfast keeps you going all morning.",
+  "adv": [
+   "eat",
+   "rest"
+  ]
+ },
+ {
+  "id": "ear",
+  "who": "tunde",
+  "pose": "ear",
+  "face": "pain",
+  "anim": "rock",
+  "say": "My ear hurts after swimming.",
+  "opts": [
+   "Earache",
+   "Toothache",
+   "Sunburn",
+   "Common cold"
+  ],
+  "note": "An earache can come from an infection. Keep the ear dry and rest. See a doctor if it hurts a lot or there is fluid coming out.",
+  "adv": [
+   "rest",
+   "doctor"
+  ]
+ },
+ {
+  "id": "sting",
+  "who": "amaka",
+  "pose": "rest",
+  "face": "pain",
+  "marks": [
+   "sting"
+  ],
+  "anim": "rock",
+  "say": "A bee stung my arm. It's red and puffy.",
+  "opts": [
+   "Insect sting",
+   "Chickenpox",
+   "Sunburn",
+   "Common cold"
+  ],
+  "note": "Scrape the sting out, wash the spot and cool it. Get help at once if the person has trouble breathing or their face swells.",
+  "adv": [
+   "wash",
+   "ice",
+   "doctor"
+  ]
+ },
+ {
+  "id": "runs",
+  "who": "bello",
+  "pose": "tummy",
+  "face": "pain",
+  "marks": [
+   "sweat"
+  ],
+  "anim": "rock",
+  "say": "I've been running to the toilet all morning.",
+  "opts": [
+   "Diarrhoea",
+   "Earache",
+   "Pink eye",
+   "Sunburn"
+  ],
+  "note": "Diarrhoea makes the body lose water. Drink plenty; oral rehydration salts help. Wash your hands well. See a doctor if it lasts more than two days or there is blood.",
+  "adv": [
+   "water",
+   "wash",
+   "doctor"
+  ]
+ },
+ {
+  "id": "graze",
+  "who": "zara",
+  "pose": "rest",
+  "face": "pain",
+  "marks": [
+   "knee"
+  ],
+  "anim": "rock",
+  "say": "I fell off my bike and scraped my knee.",
+  "opts": [
+   "Grazed knee",
+   "Sore throat",
+   "Fever",
+   "Allergy"
+  ],
+  "note": "Rinse the graze with clean water, pat it dry and cover it with a plaster. See a doctor if it is deep or won't stop bleeding.",
+  "adv": [
+   "wash",
+   "firstaid"
+  ]
+ },
+ {
+  "id": "screens",
+  "who": "amaka",
+  "pose": "head",
+  "face": "tired",
+  "anim": "sway",
+  "say": "My head hurts after reading on my phone for hours.",
+  "opts": [
+   "Eye strain",
+   "Sprained ankle",
+   "Chickenpox",
+   "Sunburn"
+  ],
+  "note": "Looking at a screen for a long time tires the eyes. Take breaks: every 20 minutes, look at something far away for 20 seconds.",
+  "adv": [
+   "rest",
+   "sleep"
+  ]
+ }
+]

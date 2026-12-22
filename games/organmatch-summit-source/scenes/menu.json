@@ -1,0 +1,370 @@
+{
+  "kind": "screen",
+  "background": {
+    "color": "#0c2a3e"
+  },
+  "preview": {
+    "livesNote": "3 free lives today",
+    "level": 12,
+    "coins": 150
+  },
+  "objects": [
+    {
+      "type": "sprite",
+      "id": "bg",
+      "src": "assets/bg/bg.jpg",
+      "x": 0,
+      "y": 0,
+      "w": null,
+      "h": null,
+      "fit": "cover",
+      "anchor": "stretch",
+      "style": {
+        "width": "100%",
+        "height": "100%"
+      },
+      "under": true
+    },
+    {
+      "type": "sprite",
+      "id": "menuBody",
+      "src": "assets/art/body.png",
+      "x": 0,
+      "y": 0,
+      "w": 1080,
+      "h": 1920,
+      "under": true,
+      "opacity": 0.7
+    },
+    {
+      "type": "group",
+      "id": "menuScene",
+      "x": 0,
+      "y": 0,
+      "w": 1080,
+      "h": 1920,
+      "children": [],
+      "under": true
+    },
+    {
+      "type": "button",
+      "id": "settings",
+      "x": 907,
+      "y": 57.6,
+      "w": 115.1,
+      "h": 115.1,
+      "children": [
+        {
+          "id": "settingsIcon",
+          "x": 0,
+          "y": 0,
+          "w": 115.1,
+          "h": 115.1,
+          "type": "sprite",
+          "src": "assets/icons/ic_setting.png",
+          "fit": "contain"
+        }
+      ],
+      "anchor": "top-right",
+      "onTap": "call:settings",
+      "tapFeel": "press"
+    },
+    {
+      "type": "sprite",
+      "id": "logo",
+      "x": 220.8,
+      "y": 235.8,
+      "w": 638.4,
+      "h": 458.5,
+      "src": "assets/ui/logo.png",
+      "fit": "contain",
+      "enter": {
+        "anim": "elasticIn",
+        "dur": 0.9
+      },
+      "idle": {
+        "anim": "bob",
+        "px": 10,
+        "dur": 2.6
+      }
+    },
+    {
+      "type": "button",
+      "id": "play",
+      "x": 367.3,
+      "y": 772.9,
+      "w": 345.4,
+      "h": 345.4,
+      "skin": "roundGreen",
+      "children": [
+        {
+          "id": "playIcon",
+          "x": 87.66,
+          "y": 73.44,
+          "w": 196.48000000000002,
+          "h": 200.32000000000002,
+          "type": "sprite",
+          "src": "assets/icons/play.png",
+          "fit": "contain"
+        }
+      ],
+      "onTap": "call:play",
+      "enter": {
+        "anim": "popIn",
+        "delay": 0.35
+      },
+      "idle": {
+        "anim": "breathe",
+        "amt": 1.05,
+        "dur": 0.9
+      },
+      "tapFeel": "press"
+    },
+    {
+      "type": "button",
+      "id": "gameModes",
+      "x": 266.5,
+      "y": 1225.9,
+      "w": 546.9,
+      "h": 172.7,
+      "onTap": "call:howTo",
+      "skin": "white",
+      "children": [
+        {
+          "type": "text",
+          "id": "gameModesLabel",
+          "x": 79.4,
+          "y": 44.6,
+          "w": 388.2,
+          "h": 83.4,
+          "text": "HOW TO PLAY",
+          "size": 52,
+          "wrap": false,
+          "overflow": "shrink",
+          "textStyle": "btnWhite"
+        }
+      ],
+      "idle": null,
+      "tapFeel": "press"
+    },
+    {
+      "type": "button",
+      "id": "bottomIcons2",
+      "x": 267.4,
+      "y": 1515.6,
+      "w": 115.1,
+      "h": 115.1,
+      "skin": "roundBlue",
+      "children": [
+        {
+          "type": "sprite",
+          "id": "bottomIcons2Icon",
+          "x": 13.6,
+          "y": 20.1,
+          "w": 73.4,
+          "h": 77.7,
+          "fit": "contain",
+          "src": "assets/icons/ic_sound.png"
+        }
+      ],
+      "class": "set-bottomIcons",
+      "onTap": "call:toggleSound",
+      "tapFeel": "press"
+    },
+    {
+      "type": "button",
+      "id": "bottomIcons3",
+      "x": 410.3,
+      "y": 1515.6,
+      "w": 115.1,
+      "h": 115.1,
+      "skin": "roundBlue",
+      "children": [
+        {
+          "type": "sprite",
+          "id": "bottomIcons3Icon",
+          "x": 18.3,
+          "y": 18.9,
+          "w": 79.2,
+          "h": 79.2,
+          "fit": "contain",
+          "src": "assets/icons/ic_music.png"
+        }
+      ],
+      "class": "set-bottomIcons",
+      "onTap": "call:toggleMusic",
+      "tapFeel": "press"
+    },
+    {
+      "type": "button",
+      "id": "bottomIcons4",
+      "x": 554.2,
+      "y": 1515.6,
+      "w": 115.1,
+      "h": 115.1,
+      "skin": "roundOrange",
+      "children": [
+        {
+          "type": "sprite",
+          "id": "bottomIcons4Icon",
+          "x": 27.5,
+          "y": 22.9,
+          "w": 59,
+          "h": 61.9,
+          "fit": "contain",
+          "src": "assets/icons/shop.png"
+        }
+      ],
+      "class": "set-bottomIcons",
+      "onTap": "call:openShop",
+      "tapFeel": "press"
+    },
+    {
+      "type": "button",
+      "id": "bottomIcons5",
+      "x": 697,
+      "y": 1515.6,
+      "w": 115.1,
+      "h": 115.1,
+      "skin": "roundBlue",
+      "children": [
+        {
+          "type": "sprite",
+          "id": "bottomIcons5Icon",
+          "x": 24.4,
+          "y": 20.1,
+          "w": 66.2,
+          "h": 69.1,
+          "fit": "contain",
+          "src": "assets/icons/ic_help.png"
+        }
+      ],
+      "class": "set-bottomIcons",
+      "onTap": "call:howTo",
+      "tapFeel": "press"
+    },
+    {
+      "type": "nine",
+      "id": "coinBar",
+      "src": "assets/ui/panel_navy.png",
+      "slice": [
+        25,
+        25,
+        37,
+        25
+      ],
+      "border": [
+        22,
+        22,
+        33,
+        22
+      ],
+      "x": 40,
+      "y": 50,
+      "w": 290,
+      "h": 104,
+      "children": [
+        {
+          "type": "sprite",
+          "id": "coinIcon",
+          "src": "assets/icons/coin.png",
+          "x": -18,
+          "y": -4,
+          "w": 112,
+          "h": 112
+        },
+        {
+          "type": "text",
+          "id": "coinText",
+          "text": "{{coins}}",
+          "x": 92,
+          "y": 12,
+          "w": 176,
+          "h": 80,
+          "textStyle": "hud",
+          "align": "center"
+        }
+      ],
+      "anchor": "top-left"
+    },
+    {
+      "type": "nine",
+      "id": "livesPanel",
+      "src": "assets/ui/panel_navy.png",
+      "slice": [
+        25,
+        25,
+        37,
+        25
+      ],
+      "border": [
+        22,
+        22,
+        33,
+        22
+      ],
+      "x": 350,
+      "y": 44,
+      "w": 380,
+      "h": 150,
+      "anchor": "top",
+      "children": [
+        {
+          "type": "group",
+          "id": "menuHearts",
+          "x": 0,
+          "y": 14,
+          "w": 380,
+          "h": 86,
+          "children": []
+        },
+        {
+          "type": "text",
+          "id": "livesNote",
+          "text": "{{livesNote}}",
+          "x": 14,
+          "y": 96,
+          "w": 352,
+          "h": 40,
+          "textStyle": "small",
+          "size": 26
+        }
+      ]
+    },
+    {
+      "type": "nine",
+      "id": "levelPill",
+      "src": "assets/ui/panel_navy.png",
+      "slice": [
+        25,
+        25,
+        37,
+        25
+      ],
+      "border": [
+        18,
+        18,
+        26,
+        18
+      ],
+      "x": 390,
+      "y": 1080,
+      "w": 300,
+      "h": 92,
+      "children": [
+        {
+          "type": "text",
+          "id": "levelText",
+          "text": "LEVEL {{level}}",
+          "x": 10,
+          "y": 6,
+          "w": 280,
+          "h": 80,
+          "textStyle": "hud",
+          "size": 50
+        }
+      ]
+    }
+  ],
+  "bakedFrom": "game-menu"
+}

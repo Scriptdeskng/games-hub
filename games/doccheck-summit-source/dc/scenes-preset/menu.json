@@ -1,0 +1,220 @@
+{
+ "kind": "screen",
+ "background": {
+  "color": "#d8efe9"
+ },
+ "preset": "game-menu",
+ "preview": {
+  "livesNote": "3 free lives today",
+  "level": 12,
+  "coins": 150
+ },
+ "slots": {
+  "settings": {
+   "onTap": "call:settings",
+   "skin": "roundTeal",
+   "iconScale": 0.8
+  },
+  "logo": {
+   "enter": {
+    "anim": "elasticIn",
+    "dur": 0.9
+   },
+   "idle": {
+    "anim": "bob",
+    "px": 10,
+    "dur": 2.6
+   }
+  },
+  "play": {
+   "onTap": "call:play",
+   "iconScale": 1.3,
+   "enter": {
+    "anim": "popIn",
+    "delay": 0.35
+   },
+   "idle": {
+    "anim": "breathe",
+    "amt": 1.05,
+    "dur": 0.9
+   }
+  },
+  "gameModes": {
+   "label": {
+    "text": "HOW TO PLAY"
+   },
+   "onTap": "call:howTo",
+   "skin": "white",
+   "idle": null
+  },
+  "bottomIcons1": false,
+  "bottomIcons6": false,
+  "bottomIcons2": {
+   "onTap": "call:toggleSound",
+   "icon": "assets/icons/ic_sound.png"
+  },
+  "bottomIcons3": {
+   "onTap": "call:toggleMusic",
+   "icon": "assets/icons/ic_music.png"
+  },
+  "bottomIcons4": {
+   "onTap": "call:openShop",
+   "icon": "assets/icons/ic_shop.png",
+   "skin": "roundCoral"
+  },
+  "bottomIcons5": {
+   "onTap": "call:howTo",
+   "icon": "assets/icons/ic_help.png"
+  }
+ },
+ "objects": [
+  {
+   "type": "sprite",
+   "id": "bg",
+   "src": "assets/bg/room.jpg",
+   "x": 0,
+   "y": 0,
+   "w": null,
+   "h": null,
+   "fit": "cover",
+   "anchor": "stretch",
+   "style": {
+    "width": "100%",
+    "height": "100%"
+   },
+   "under": true
+  },
+  {
+   "type": "group",
+   "id": "menuScene",
+   "x": 0,
+   "y": 0,
+   "w": 1080,
+   "h": 1920,
+   "children": [],
+   "under": true
+  },
+  {
+   "type": "nine",
+   "id": "coinBar",
+   "src": "assets/ui/panel_dark.png",
+   "slice": [
+    34,
+    34,
+    40,
+    34
+   ],
+   "border": [
+    27,
+    27,
+    32,
+    27
+   ],
+   "x": 40,
+   "y": 50,
+   "w": 290,
+   "h": 104,
+   "children": [
+    {
+     "type": "sprite",
+     "id": "coinIcon",
+     "src": "assets/icons/ic_coin.png",
+     "x": -14,
+     "y": -4,
+     "w": 112,
+     "h": 112
+    },
+    {
+     "type": "text",
+     "id": "coinText",
+     "text": "{{coins}}",
+     "x": 92,
+     "y": 12,
+     "w": 176,
+     "h": 80,
+     "textStyle": "hud",
+     "align": "center"
+    }
+   ],
+   "anchor": "top-left"
+  },
+  {
+   "type": "nine",
+   "id": "livesPanel",
+   "src": "assets/ui/panel_dark.png",
+   "slice": [
+    34,
+    34,
+    40,
+    34
+   ],
+   "border": [
+    27,
+    27,
+    32,
+    27
+   ],
+   "x": 350,
+   "y": 44,
+   "w": 380,
+   "h": 150,
+   "anchor": "top",
+   "children": [
+    {
+     "type": "group",
+     "id": "menuHearts",
+     "x": 0,
+     "y": 14,
+     "w": 380,
+     "h": 86,
+     "children": []
+    },
+    {
+     "type": "text",
+     "id": "livesNote",
+     "text": "{{livesNote}}",
+     "x": 14,
+     "y": 96,
+     "w": 352,
+     "h": 40,
+     "textStyle": "small",
+     "size": 26
+    }
+   ]
+  },
+  {
+   "type": "nine",
+   "id": "levelPill",
+   "src": "assets/ui/panel_dark.png",
+   "slice": [
+    34,
+    34,
+    40,
+    34
+   ],
+   "border": [
+    20,
+    20,
+    24,
+    20
+   ],
+   "x": 390,
+   "y": 1080,
+   "w": 300,
+   "h": 92,
+   "children": [
+    {
+     "type": "text",
+     "id": "levelText",
+     "text": "LEVEL {{level}}",
+     "x": 10,
+     "y": 6,
+     "w": 280,
+     "h": 80,
+     "textStyle": "hud",
+     "size": 50
+    }
+   ]
+  }
+ ]
+}

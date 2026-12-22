@@ -1,0 +1,84 @@
+{
+ "kind": "popup",
+ "objects": [
+  {
+   "type": "nine",
+   "id": "panel",
+   "src": "assets/ui/card_white.png",
+   "slice": [
+    24,
+    24,
+    32,
+    24
+   ],
+   "border": [
+    38,
+    38,
+    51,
+    38
+   ],
+   "x": 90,
+   "y": 340,
+   "w": 900,
+   "h": 1240
+  },
+  {
+   "type": "text",
+   "id": "htTitle",
+   "text": "HOW TO PLAY",
+   "x": 140,
+   "y": 390,
+   "w": 800,
+   "h": 100,
+   "textStyle": "dark",
+   "size": 72
+  },
+  {
+   "type": "group",
+   "id": "demo",
+   "x": 140,
+   "y": 500,
+   "w": 800,
+   "h": 420,
+   "children": []
+  },
+  {
+   "type": "text",
+   "id": "ht1",
+   "text": "Drag each organ or body part from the tray to where it belongs on the body.",
+   "x": 150,
+   "y": 930,
+   "w": 780,
+   "h": 180,
+   "textStyle": "darkSmall",
+   "size": 36,
+   "wrap": true
+  },
+  {
+   "type": "text",
+   "id": "ht2",
+   "text": "A wrong place costs a try. Run out of tries and you lose a life.",
+   "x": 150,
+   "y": 1110,
+   "w": 780,
+   "h": 130,
+   "textStyle": "darkSmall",
+   "size": 36,
+   "wrap": true
+  },
+  {
+   "type": "button",
+   "id": "htOk",
+   "skin": "green",
+   "x": 340,
+   "y": 1270,
+   "w": 400,
+   "h": 140,
+   "onTap": "close",
+   "label": {
+    "text": "GOT IT",
+    "size": 56
+   }
+  }
+ ]
+}

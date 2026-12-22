@@ -1,0 +1,212 @@
+{
+ "kind": "popup",
+ "openSound": "lose",
+ "preview": {
+  "failMsg": "Get 2 more tries and finish your patients, or start the level again.",
+  "progress": "2 / 5",
+  "lifeCost": 60,
+  "pointCost": 100
+ },
+ "objects": [
+  {
+   "type": "sprite",
+   "id": "bg",
+   "src": "assets/bg/room.jpg",
+   "x": 0,
+   "y": 0,
+   "w": null,
+   "h": null,
+   "fit": "cover",
+   "anchor": "stretch",
+   "style": {
+    "width": "100%",
+    "height": "100%",
+    "filter": "brightness(.62) saturate(.9) blur(4px)"
+   },
+   "under": true
+  },
+  {
+   "type": "text",
+   "id": "title",
+   "x": 108.3,
+   "y": 272.3,
+   "w": 863.5,
+   "h": 176.2,
+   "text": "OUT OF TRIES",
+   "textStyle": "title",
+   "size": 100,
+   "wrap": false,
+   "overflow": "shrink"
+  },
+  {
+   "id": "bestBadge",
+   "x": 583.2,
+   "y": 532.6,
+   "w": 259.1,
+   "h": 259.1,
+   "type": "group",
+   "children": [
+    {
+     "type": "sprite",
+     "id": "bestBadgeBack",
+     "x": 0,
+     "y": 0,
+     "w": 259.1,
+     "h": 259.1,
+     "src": "assets/ui/circle_yellow.png",
+     "fit": "fill"
+    },
+    {
+     "type": "text",
+     "id": "best",
+     "x": 2.3,
+     "y": 72.2,
+     "w": 260.4,
+     "h": 65.3,
+     "text": "LIVES",
+     "textStyle": "darkSmall",
+     "size": 52,
+     "wrap": false,
+     "overflow": "shrink"
+    },
+    {
+     "type": "group",
+     "id": "failHearts",
+     "x": 30,
+     "y": 135,
+     "w": 199,
+     "h": 70,
+     "children": []
+    }
+   ],
+   "_textColor": "#2f6fd6"
+  },
+  {
+   "id": "scoreBadge",
+   "x": 237.8,
+   "y": 536,
+   "w": 259.1,
+   "h": 259.1,
+   "type": "group",
+   "children": [
+    {
+     "type": "sprite",
+     "id": "scoreBadgeBack",
+     "x": 0,
+     "y": 0,
+     "w": 259.1,
+     "h": 259.1,
+     "src": "assets/ui/circle_yellow.png",
+     "fit": "fill"
+    },
+    {
+     "type": "text",
+     "id": "score",
+     "x": 0.8,
+     "y": 61,
+     "w": 260.7,
+     "h": 81.6,
+     "text": "HELPED",
+     "textStyle": "darkSmall",
+     "size": 52,
+     "wrap": false,
+     "overflow": "shrink"
+    },
+    {
+     "type": "text",
+     "id": "scoreValue",
+     "x": -3.4,
+     "y": 133.4,
+     "w": 265.7,
+     "h": 61.6,
+     "text": "{{progress}}",
+     "textStyle": "dark",
+     "size": 64,
+     "wrap": false,
+     "overflow": "shrink"
+    }
+   ],
+   "_textColor": "#2f6fd6"
+  },
+  {
+   "type": "button",
+   "id": "share",
+   "x": 237.8,
+   "y": 888,
+   "w": 604.5,
+   "h": 143.9,
+   "onTap": "call:buyContinue",
+   "skin": "teal",
+   "children": [
+    {
+     "type": "text",
+     "id": "shareLabel",
+     "x": 36.269999999999996,
+     "y": 0,
+     "w": 531.96,
+     "h": 143.9,
+     "text": "+2 TRIES",
+     "size": 52,
+     "wrap": false,
+     "overflow": "shrink",
+     "textStyle": "btn_teal"
+    }
+   ],
+   "idle": {
+    "anim": "breathe",
+    "amt": 1.03
+   }
+  },
+  {
+   "type": "text",
+   "id": "character",
+   "x": -0.2,
+   "y": 1121.7,
+   "w": 1080.3,
+   "h": 107.3,
+   "text": "{{failMsg}}",
+   "textStyle": "head",
+   "size": 38,
+   "wrap": true,
+   "overflow": "shrink"
+  },
+  {
+   "type": "button",
+   "id": "tryAgain",
+   "x": 237.8,
+   "y": 1500,
+   "w": 604.5,
+   "h": 143.9,
+   "onTap": "call:giveUp",
+   "skin": "coral",
+   "children": [
+    {
+     "type": "text",
+     "id": "tryAgainLabel",
+     "x": -0.2,
+     "y": 24.3,
+     "w": 602.7,
+     "h": 93.4,
+     "text": "TRY AGAIN",
+     "size": 52,
+     "wrap": false,
+     "overflow": "shrink",
+     "textStyle": "btn_coral"
+    }
+   ],
+   "idle": null
+  },
+  {
+   "type": "text",
+   "id": "cost",
+   "text": "{{lifeCost}} coins  ·  −{{pointCost}} points",
+   "x": 238,
+   "y": 1036,
+   "w": 604,
+   "h": 50,
+   "textStyle": "small",
+   "size": 30
+  }
+ ],
+ "bakedFrom": "game-over-v1"
+}

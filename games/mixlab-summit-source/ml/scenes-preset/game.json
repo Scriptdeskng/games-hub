@@ -1,0 +1,404 @@
+{
+ "kind": "screen",
+ "background": {
+  "color": "#2a1e52"
+ },
+ "preview": {
+  "level": 12,
+  "coins": 150,
+  "order": "ORDER 1 / 3",
+  "target": "GREEN",
+  "pours": "2 POURS",
+  "hintCost": 30,
+  "tip": "TAP FLASKS TO POUR, THEN MIX"
+ },
+ "objects": [
+  {
+   "type": "sprite",
+   "id": "bg",
+   "src": "assets/bg/lab.jpg",
+   "x": 0,
+   "y": 0,
+   "w": null,
+   "h": null,
+   "fit": "cover",
+   "anchor": "stretch",
+   "style": {
+    "width": "100%",
+    "height": "100%"
+   }
+  },
+  {
+   "type": "group",
+   "id": "hud",
+   "x": 0,
+   "y": 0,
+   "w": 1080,
+   "h": 160,
+   "children": [
+    {
+     "type": "button",
+     "id": "pauseBtn",
+     "skin": "roundViolet",
+     "x": 36,
+     "y": 26,
+     "w": 110,
+     "h": 118,
+     "onTap": "call:pause",
+     "anchor": "top-left",
+     "icon": {
+      "src": "assets/icons/ic_gear.png",
+      "scale": 0.55
+     }
+    },
+    {
+     "type": "nine",
+     "id": "levelPill",
+     "src": "assets/ui/panel.png",
+     "slice": [
+      34,
+      34,
+      40,
+      34
+     ],
+     "border": [
+      24,
+      24,
+      28,
+      24
+     ],
+     "x": 390,
+     "y": 34,
+     "w": 300,
+     "h": 96,
+     "anchor": "top",
+     "children": [
+      {
+       "type": "text",
+       "id": "levelLabel",
+       "text": "LEVEL {{level}}",
+       "x": 10,
+       "y": 8,
+       "w": 280,
+       "h": 80,
+       "textStyle": "hud",
+       "size": 48
+      }
+     ]
+    },
+    {
+     "type": "nine",
+     "id": "coinBar",
+     "src": "assets/ui/panel.png",
+     "slice": [
+      34,
+      34,
+      40,
+      34
+     ],
+     "border": [
+      27,
+      27,
+      32,
+      27
+     ],
+     "x": 750,
+     "y": 34,
+     "w": 290,
+     "h": 104,
+     "children": [
+      {
+       "type": "sprite",
+       "id": "coinIcon",
+       "src": "assets/icons/ic_coin.png",
+       "x": -14,
+       "y": -4,
+       "w": 112,
+       "h": 112
+      },
+      {
+       "type": "text",
+       "id": "coinText",
+       "text": "{{coins}}",
+       "x": 92,
+       "y": 12,
+       "w": 176,
+       "h": 80,
+       "textStyle": "hud",
+       "align": "center"
+      }
+     ],
+     "anchor": "top-right"
+    }
+   ],
+   "anchor": "stretch-x top"
+  },
+  {
+   "type": "group",
+   "id": "row2",
+   "x": 0,
+   "y": 150,
+   "w": 1080,
+   "h": 110,
+   "children": [
+    {
+     "type": "nine",
+     "id": "triesPill",
+     "src": "assets/ui/panel.png",
+     "slice": [
+      34,
+      34,
+      40,
+      34
+     ],
+     "border": [
+      24,
+      24,
+      28,
+      24
+     ],
+     "x": 36,
+     "y": 8,
+     "w": 300,
+     "h": 90,
+     "anchor": "top-left",
+     "children": [
+      {
+       "type": "group",
+       "id": "tries",
+       "x": 0,
+       "y": 9,
+       "w": 300,
+       "h": 72,
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "nine",
+     "id": "orderPill",
+     "src": "assets/ui/panel.png",
+     "slice": [
+      34,
+      34,
+      40,
+      34
+     ],
+     "border": [
+      24,
+      24,
+      28,
+      24
+     ],
+     "x": 400,
+     "y": 8,
+     "w": 280,
+     "h": 90,
+     "anchor": "top",
+     "children": [
+      {
+       "type": "text",
+       "id": "orderLabel",
+       "text": "{{order}}",
+       "x": 10,
+       "y": 12,
+       "w": 260,
+       "h": 66,
+       "textStyle": "hud",
+       "size": 36
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "id": "hintBtn",
+     "skin": "roundOrange",
+     "x": 930,
+     "y": 0,
+     "w": 110,
+     "h": 118,
+     "onTap": "call:hint",
+     "anchor": "top-right",
+     "children": [
+      {
+       "type": "nine",
+       "id": "hintCostBack",
+       "src": "assets/ui/panel.png",
+       "slice": [
+        34,
+        34,
+        40,
+        34
+       ],
+       "border": [
+        12,
+        12,
+        14,
+        12
+       ],
+       "x": -10,
+       "y": 92,
+       "w": 130,
+       "h": 50,
+       "children": [
+        {
+         "type": "sprite",
+         "id": "hintCoin",
+         "src": "assets/icons/ic_coin.png",
+         "x": 4,
+         "y": 2,
+         "w": 46,
+         "h": 46
+        },
+        {
+         "type": "text",
+         "id": "hintCost",
+         "text": "{{hintCost}}",
+         "x": 50,
+         "y": 2,
+         "w": 70,
+         "h": 46,
+         "textStyle": "hud",
+         "size": 32
+        }
+       ]
+      }
+     ],
+     "icon": {
+      "src": "assets/icons/ic_hint.png",
+      "scale": 0.7
+     }
+    }
+   ],
+   "anchor": "stretch-x top"
+  },
+  {
+   "type": "group",
+   "id": "board",
+   "x": 40,
+   "y": 280,
+   "w": 1000,
+   "h": 300,
+   "children": [
+    {
+     "type": "sprite",
+     "id": "boardArt",
+     "src": "assets/art/board.png",
+     "x": 0,
+     "y": 0,
+     "w": 1000,
+     "h": 300
+    },
+    {
+     "type": "group",
+     "id": "targetFlask",
+     "x": 60,
+     "y": 40,
+     "w": 170,
+     "h": 220,
+     "children": []
+    },
+    {
+     "type": "text",
+     "id": "makeLabel",
+     "text": "MAKE",
+     "x": 270,
+     "y": 44,
+     "w": 400,
+     "h": 50,
+     "textStyle": "chalkSmall",
+     "align": "left"
+    },
+    {
+     "type": "text",
+     "id": "targetName",
+     "text": "{{target}}",
+     "x": 270,
+     "y": 88,
+     "w": 640,
+     "h": 90,
+     "textStyle": "chalk",
+     "align": "left",
+     "overflow": "shrink"
+    },
+    {
+     "type": "text",
+     "id": "poursLabel",
+     "text": "{{pours}}",
+     "x": 270,
+     "y": 182,
+     "w": 400,
+     "h": 56,
+     "textStyle": "chalkSmall",
+     "align": "left"
+    },
+    {
+     "type": "group",
+     "id": "doneMarks",
+     "x": 700,
+     "y": 190,
+     "w": 260,
+     "h": 60,
+     "children": []
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "stage",
+   "x": 0,
+   "y": 0,
+   "w": 1080,
+   "h": 1920,
+   "children": []
+  },
+  {
+   "type": "button",
+   "id": "mixBtn",
+   "skin": "lime",
+   "x": 740,
+   "y": 980,
+   "w": 300,
+   "h": 140,
+   "onTap": "call:mix",
+   "label": {
+    "text": "MIX!",
+    "size": 64
+   }
+  },
+  {
+   "type": "button",
+   "id": "emptyBtn",
+   "skin": "roundOrange",
+   "x": 150,
+   "y": 1000,
+   "w": 120,
+   "h": 130,
+   "onTap": "call:empty",
+   "icon": {
+    "src": "assets/icons/ic_trash.png",
+    "scale": 0.6
+   }
+  },
+  {
+   "type": "group",
+   "id": "shelf",
+   "x": 40,
+   "y": 1330,
+   "w": 1000,
+   "h": 380,
+   "children": []
+  },
+  {
+   "type": "text",
+   "id": "tipLine",
+   "text": "{{tip}}",
+   "x": 40,
+   "y": 1760,
+   "w": 1000,
+   "h": 60,
+   "textStyle": "tip",
+   "anchor": "bottom"
+  }
+ ]
+}

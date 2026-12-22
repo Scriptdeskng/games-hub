@@ -1,0 +1,476 @@
+{
+  "kind": "popup",
+  "objects": [
+    {
+      "type": "sprite",
+      "id": "bg",
+      "src": "assets/bg/bg.jpg",
+      "x": 0,
+      "y": 0,
+      "w": null,
+      "h": null,
+      "fit": "cover",
+      "anchor": "stretch",
+      "style": {
+        "width": "100%",
+        "height": "100%",
+        "filter": "brightness(.55) saturate(.85) blur(3px)"
+      },
+      "under": true,
+      "enter": {
+        "anim": "popIn"
+      }
+    },
+    {
+      "type": "button",
+      "id": "back",
+      "x": 57.5,
+      "y": 56.9,
+      "w": 72.5,
+      "h": 72.5,
+      "sound": "close",
+      "children": [
+        {
+          "type": "sprite",
+          "id": "backIcon",
+          "x": 0,
+          "y": 0,
+          "w": 72.5,
+          "h": 72.5,
+          "src": "assets/icons/back.png",
+          "fit": "contain"
+        }
+      ],
+      "anchor": "top-left",
+      "onTap": "call:resume",
+      "tapFeel": "press",
+      "enter": {
+        "anim": "riseIn",
+        "delay": 0.06
+      }
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "x": 164.7,
+      "y": 204.2,
+      "w": 750.7,
+      "h": 126.2,
+      "text": "SETTINGS",
+      "textStyle": "title",
+      "size": 104,
+      "wrap": false,
+      "overflow": "shrink",
+      "anchor": "top",
+      "enter": {
+        "anim": "dropIn",
+        "delay": 0.12
+      }
+    },
+    {
+      "type": "text",
+      "id": "music",
+      "x": 324.3,
+      "y": 636.7,
+      "w": 260.4,
+      "h": 65.3,
+      "text": "MUSIC",
+      "textStyle": "head",
+      "size": 52,
+      "align": "left",
+      "wrap": false,
+      "overflow": "shrink",
+      "enter": {
+        "anim": "dropIn",
+        "delay": 0.3
+      }
+    },
+    {
+      "type": "button",
+      "id": "musicToggle",
+      "x": 604.7,
+      "y": 612.1,
+      "w": 273.5,
+      "h": 115.1,
+      "sound": "click",
+      "children": [
+        {
+          "type": "nine",
+          "src": "assets/ui/btn_gray.png",
+          "slice": [
+            30,
+            31,
+            160,
+            31
+          ],
+          "border": [
+            10,
+            12,
+            44,
+            12
+          ],
+          "id": "musicToggleTrackOff",
+          "x": 0,
+          "y": 0,
+          "w": 273.5,
+          "h": 115.1,
+          "style": {
+            "opacity": 0
+          }
+        },
+        {
+          "type": "nine",
+          "src": "assets/ui/btn_green.png",
+          "slice": [
+            30,
+            31,
+            160,
+            31
+          ],
+          "border": [
+            10,
+            12,
+            44,
+            12
+          ],
+          "id": "musicToggleTrack",
+          "x": 0,
+          "y": 0,
+          "w": 273.5,
+          "h": 115.1
+        },
+        {
+          "type": "sprite",
+          "id": "musicToggleKnob",
+          "x": 178,
+          "y": 21.4,
+          "w": 72,
+          "h": 72,
+          "src": "assets/ui/circle_orange.png"
+        },
+        {
+          "type": "text",
+          "id": "musicToggleState",
+          "x": 23.5,
+          "y": 0,
+          "w": 154.5,
+          "h": 115.1,
+          "text": "ON",
+          "size": 39,
+          "color": "#ffffff",
+          "wrap": false
+        }
+      ],
+      "_toggle": {
+        "onX": 178,
+        "offX": 23.5,
+        "knobW": 72,
+        "knobX": 23.5,
+        "w": 273.5,
+        "on": {
+          "type": "nine",
+          "src": "assets/ui/btn_green.png",
+          "slice": [
+            30,
+            31,
+            160,
+            31
+          ],
+          "border": [
+            10,
+            12,
+            44,
+            12
+          ]
+        },
+        "off": {
+          "type": "nine",
+          "src": "assets/ui/btn_gray.png",
+          "slice": [
+            30,
+            31,
+            160,
+            31
+          ],
+          "border": [
+            10,
+            12,
+            44,
+            12
+          ]
+        },
+        "textColor": "#ffffff"
+      },
+      "onTap": "call:toggleMusic",
+      "tapFeel": "press",
+      "enter": {
+        "anim": "riseIn",
+        "delay": 0.18
+      }
+    },
+    {
+      "id": "musicIcon",
+      "x": 207.1,
+      "y": 631.6,
+      "w": 86.4,
+      "h": 86.4,
+      "type": "sprite",
+      "src": "assets/icons/ic_music.png",
+      "fit": "contain",
+      "enter": {
+        "anim": "popIn",
+        "delay": 0.24
+      }
+    },
+    {
+      "type": "text",
+      "id": "sound",
+      "x": 326.7,
+      "y": 811.9,
+      "w": 258.7,
+      "h": 63.4,
+      "text": "SOUND",
+      "textStyle": "head",
+      "size": 52,
+      "align": "left",
+      "wrap": false,
+      "overflow": "shrink",
+      "enter": {
+        "anim": "dropIn",
+        "delay": 0.48
+      }
+    },
+    {
+      "type": "button",
+      "id": "soundToggle",
+      "x": 604.7,
+      "y": 786.6,
+      "w": 273.5,
+      "h": 115.1,
+      "sound": "click",
+      "children": [
+        {
+          "type": "nine",
+          "src": "assets/ui/btn_gray.png",
+          "slice": [
+            30,
+            31,
+            160,
+            31
+          ],
+          "border": [
+            10,
+            12,
+            44,
+            12
+          ],
+          "id": "soundToggleTrackOff",
+          "x": 0,
+          "y": 0,
+          "w": 273.5,
+          "h": 115.1
+        },
+        {
+          "type": "nine",
+          "src": "assets/ui/btn_green.png",
+          "slice": [
+            30,
+            31,
+            160,
+            31
+          ],
+          "border": [
+            10,
+            12,
+            44,
+            12
+          ],
+          "id": "soundToggleTrack",
+          "x": 0,
+          "y": 0,
+          "w": 273.5,
+          "h": 115.1,
+          "style": {
+            "opacity": 0
+          }
+        },
+        {
+          "type": "sprite",
+          "id": "soundToggleKnob",
+          "x": 23.69999999999999,
+          "y": 20.8,
+          "w": 72,
+          "h": 72,
+          "src": "assets/ui/circle_orange.png"
+        },
+        {
+          "type": "text",
+          "id": "soundToggleState",
+          "x": 95.69999999999999,
+          "y": 0,
+          "w": -154.10000000000002,
+          "h": 115.1,
+          "text": "OFF",
+          "size": 39,
+          "color": "#ffffff",
+          "wrap": false
+        }
+      ],
+      "_toggle": {
+        "onX": 177.8,
+        "offX": 23.69999999999999,
+        "knobW": 72,
+        "knobX": 177.8,
+        "w": 273.5,
+        "on": {
+          "type": "nine",
+          "src": "assets/ui/btn_green.png",
+          "slice": [
+            30,
+            31,
+            160,
+            31
+          ],
+          "border": [
+            10,
+            12,
+            44,
+            12
+          ]
+        },
+        "off": {
+          "type": "nine",
+          "src": "assets/ui/btn_gray.png",
+          "slice": [
+            30,
+            31,
+            160,
+            31
+          ],
+          "border": [
+            10,
+            12,
+            44,
+            12
+          ]
+        },
+        "textColor": "#ffffff"
+      },
+      "onTap": "call:toggleSound",
+      "tapFeel": "press",
+      "enter": {
+        "anim": "riseIn",
+        "delay": 0.36
+      }
+    },
+    {
+      "id": "soundIcon",
+      "x": 214.9,
+      "y": 801.2,
+      "w": 86.4,
+      "h": 86.4,
+      "type": "sprite",
+      "src": "assets/icons/ic_sound.png",
+      "fit": "contain",
+      "enter": {
+        "anim": "popIn",
+        "delay": 0.42
+      }
+    },
+    {
+      "type": "button",
+      "id": "removeAds",
+      "x": 201.8,
+      "y": 1017.9,
+      "w": 676.5,
+      "h": 143.9,
+      "onTap": "call:askReset",
+      "skin": "red",
+      "children": [
+        {
+          "type": "text",
+          "id": "removeAdsLabel",
+          "x": 40.589999999999996,
+          "y": 0,
+          "w": 595.32,
+          "h": 143.9,
+          "text": "RESET GAME",
+          "size": 52,
+          "wrap": false,
+          "overflow": "shrink",
+          "textStyle": "btnRed"
+        }
+      ],
+      "tapFeel": "press",
+      "enter": {
+        "anim": "popIn",
+        "delay": 0.54
+      }
+    },
+    {
+      "type": "button",
+      "id": "backButton",
+      "x": 201.8,
+      "y": 1500.6,
+      "w": 676.5,
+      "h": 143.9,
+      "onTap": "call:resume",
+      "skin": "green",
+      "children": [
+        {
+          "type": "text",
+          "id": "backButtonLabel",
+          "x": 257.5,
+          "y": 1.1,
+          "w": 219,
+          "h": 141.6,
+          "text": "BACK",
+          "size": 52,
+          "wrap": false,
+          "overflow": "shrink",
+          "textStyle": "btnGreen"
+        },
+        {
+          "id": "backButtonIcon",
+          "x": 219.8,
+          "y": 48,
+          "w": 48.9,
+          "h": 48.9,
+          "rotation": 180,
+          "type": "svg",
+          "markup": "<svg id=\"Layer_1\" data-name=\"Layer 1\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\" width=\"100%\" height=\"100%\" preserveAspectRatio=\"xMidYMid meet\" fill=\"#ffffff\"><polygon points=\"14.27 40 28.73 25.19 33.81 20 28.73 14.81 14.27 0 9.2 5.19 23.65 20 9.2 34.81 14.27 40\"/></svg>"
+        }
+      ],
+      "idle": {
+        "anim": "breathe",
+        "amt": 1.03,
+        "dur": 0.9
+      },
+      "tapFeel": "press",
+      "enter": {
+        "anim": "riseIn",
+        "delay": 0.66
+      }
+    },
+    {
+      "type": "button",
+      "id": "homeBtn2",
+      "skin": "blue",
+      "x": 202,
+      "y": 1250,
+      "w": 676,
+      "h": 144,
+      "onTap": "call:pauseHome",
+      "label": {
+        "text": "HOME",
+        "size": 56
+      },
+      "tapFeel": "press",
+      "enter": {
+        "anim": "riseIn",
+        "delay": 0.6
+      }
+    }
+  ],
+  "bakedFrom": "settings"
+}

@@ -1,0 +1,64 @@
+{
+ "kind": "popup",
+ "preset": "settings",
+ "slots": {
+  "back": {
+   "onTap": "call:resume"
+  },
+  "title": {
+   "text": "SETTINGS"
+  },
+  "musicToggle": {
+   "onTap": "call:toggleMusic",
+   "sound": "click"
+  },
+  "soundToggle": {
+   "onTap": "call:toggleSound",
+   "sound": "click"
+  },
+  "removeAds": {
+   "label": {
+    "text": "RESET GAME"
+   },
+   "skin": "red",
+   "icon": false,
+   "onTap": "call:askReset"
+  },
+  "backButton": {
+   "onTap": "call:resume"
+  }
+ },
+ "objects": [
+  {
+   "type": "sprite",
+   "id": "bg",
+   "src": "assets/bg/bg.jpg",
+   "x": 0,
+   "y": 0,
+   "w": null,
+   "h": null,
+   "fit": "cover",
+   "anchor": "stretch",
+   "style": {
+    "width": "100%",
+    "height": "100%",
+    "filter": "brightness(.55) saturate(.85) blur(3px)"
+   },
+   "under": true
+  },
+  {
+   "type": "button",
+   "id": "homeBtn2",
+   "skin": "blue",
+   "x": 202,
+   "y": 1250,
+   "w": 676,
+   "h": 144,
+   "onTap": "call:pauseHome",
+   "label": {
+    "text": "HOME",
+    "size": 56
+   }
+  }
+ ]
+}
