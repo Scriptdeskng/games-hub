@@ -1,0 +1,144 @@
+{
+ "kind": "popup",
+ "openSound": "win",
+ "preset": "level-complete-v2",
+ "preview": {
+  "lvl": 12,
+  "best": 420,
+  "earned": 20,
+  "rightCount": "4 GOALS \u00b7 TARGET 150"
+ },
+ "slots": {
+  "back": {
+   "onTap": "call:home"
+  },
+  "title": {
+   "text": "LEVEL {{lvl}}",
+   "size": 100
+  },
+  "subtitle": {
+   "text": "TARGET BEATEN!"
+  },
+  "score": {
+   "text": "SCORE"
+  },
+  "scoreValue": {
+   "text": "0",
+   "size": 80
+  },
+  "best": {
+   "text": "BEST"
+  },
+  "bestValue": {
+   "text": "{{best}}",
+   "size": 80
+  },
+  "youGot": {
+   "text": "YOU GOT"
+  },
+  "youGotValue": {
+   "text": "+{{earned}}"
+  },
+  "diamond": {
+   "src": "assets/icons/coin.png"
+  },
+  "share": false,
+  "restart": {
+   "onTap": "call:home",
+   "icon": false,
+   "label": {
+    "text": "MENU"
+   }
+  },
+  "next": {
+   "onTap": "call:next",
+   "label": {
+    "text": "NEXT"
+   }
+  }
+ },
+ "objects": [
+  {
+   "type": "sprite",
+   "id": "bg",
+   "src": "assets/bg/stadium.jpg",
+   "x": 0,
+   "y": 0,
+   "w": null,
+   "h": null,
+   "fit": "cover",
+   "anchor": "stretch",
+   "style": {
+    "width": "100%",
+    "height": "100%",
+    "filter": "brightness(.55) saturate(.85) blur(3px)"
+   },
+   "under": true
+  },
+  {
+   "type": "sprite",
+   "id": "rays",
+   "src": "assets/fx/rotate_line.png",
+   "x": 40,
+   "y": 0,
+   "w": 1000,
+   "h": 1000,
+   "opacity": 0,
+   "under": true
+  },
+  {
+   "type": "nine",
+   "id": "coinBar",
+   "src": "assets/ui/sb_board.png",
+   "slice": [
+    46,
+    46,
+    50,
+    46
+   ],
+   "border": [
+    23,
+    23,
+    25,
+    23
+   ],
+   "x": 750,
+   "y": 48,
+   "w": 290,
+   "h": 104,
+   "children": [
+    {
+     "type": "sprite",
+     "id": "coinIcon",
+     "src": "assets/icons/coin.png",
+     "x": -18,
+     "y": -4,
+     "w": 112,
+     "h": 112
+    },
+    {
+     "type": "text",
+     "id": "coinText",
+     "text": "{{coins}}",
+     "x": 92,
+     "y": 12,
+     "w": 176,
+     "h": 80,
+     "textStyle": "hud",
+     "align": "center"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "rightLine",
+   "text": "{{rightCount}}",
+   "x": 90,
+   "y": 1190,
+   "w": 900,
+   "h": 70,
+   "textStyle": "head",
+   "size": 46
+  }
+ ]
+}

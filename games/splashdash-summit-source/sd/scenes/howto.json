@@ -1,0 +1,89 @@
+{
+ "kind": "popup",
+ "preview": {
+  "howtoTitle": "FREESTYLE",
+  "howto1": "Tap LEFT and RIGHT in turn, like arm strokes.",
+  "howto2": "Keep a steady beat: tap when the ring meets the pad. Too fast or out of turn tires your swimmer."
+ },
+ "objects": [
+  {
+   "type": "nine",
+   "id": "panel",
+   "src": "assets/ui/card.png",
+   "slice": [
+    40,
+    40,
+    48,
+    40
+   ],
+   "border": [
+    64,
+    64,
+    77,
+    64
+   ],
+   "x": 90,
+   "y": 310,
+   "w": 900,
+   "h": 1300
+  },
+  {
+   "type": "text",
+   "id": "htTitle",
+   "text": "{{howtoTitle}}",
+   "x": 140,
+   "y": 340,
+   "w": 800,
+   "h": 100,
+   "textStyle": "dark",
+   "size": 80
+  },
+  {
+   "type": "group",
+   "id": "demo",
+   "x": 140,
+   "y": 450,
+   "w": 800,
+   "h": 440,
+   "children": []
+  },
+  {
+   "type": "text",
+   "id": "ht1",
+   "text": "{{howto1}}",
+   "x": 150,
+   "y": 900,
+   "w": 780,
+   "h": 150,
+   "textStyle": "dark",
+   "size": 42,
+   "wrap": true
+  },
+  {
+   "type": "text",
+   "id": "ht2",
+   "text": "{{howto2}}",
+   "x": 150,
+   "y": 1050,
+   "w": 780,
+   "h": 200,
+   "textStyle": "darkSmall",
+   "size": 36,
+   "wrap": true
+  },
+  {
+   "type": "button",
+   "id": "htOk",
+   "skin": "green",
+   "x": 340,
+   "y": 1290,
+   "w": 400,
+   "h": 140,
+   "onTap": "close",
+   "label": {
+    "text": "GOT IT",
+    "size": 60
+   }
+  }
+ ]
+}

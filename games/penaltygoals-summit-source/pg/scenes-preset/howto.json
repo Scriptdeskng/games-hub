@@ -1,0 +1,84 @@
+{
+ "kind": "popup",
+ "objects": [
+  {
+   "type": "nine",
+   "id": "panel",
+   "src": "assets/ui/sb_card.png",
+   "slice": [
+    46,
+    46,
+    50,
+    46
+   ],
+   "border": [
+    46,
+    46,
+    50,
+    46
+   ],
+   "x": 90,
+   "y": 340,
+   "w": 900,
+   "h": 1240
+  },
+  {
+   "type": "text",
+   "id": "htTitle",
+   "text": "HOW TO PLAY",
+   "x": 140,
+   "y": 390,
+   "w": 800,
+   "h": 100,
+   "textStyle": "dark",
+   "size": 72
+  },
+  {
+   "type": "group",
+   "id": "demo",
+   "x": 140,
+   "y": 500,
+   "w": 800,
+   "h": 420,
+   "children": []
+  },
+  {
+   "type": "text",
+   "id": "ht1",
+   "text": "Swipe up from the ball, or tap a spot in the goal, to shoot. The corners are worth the most points.",
+   "x": 150,
+   "y": 930,
+   "w": 780,
+   "h": 180,
+   "textStyle": "darkSmall",
+   "size": 36,
+   "wrap": true
+  },
+  {
+   "type": "text",
+   "id": "ht2",
+   "text": "Beat the keeper and reach the target score in 5 kicks. Miss the target and you lose a life.",
+   "x": 150,
+   "y": 1110,
+   "w": 780,
+   "h": 130,
+   "textStyle": "darkSmall",
+   "size": 36,
+   "wrap": true
+  },
+  {
+   "type": "button",
+   "id": "htOk",
+   "skin": "green",
+   "x": 340,
+   "y": 1270,
+   "w": 400,
+   "h": 140,
+   "onTap": "close",
+   "label": {
+    "text": "GOT IT",
+    "size": 56
+   }
+  }
+ ]
+}

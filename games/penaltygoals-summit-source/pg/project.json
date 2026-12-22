@@ -1,0 +1,516 @@
+{
+  "summit": 2,
+  "id": "penaltygoals",
+  "name": "Penalty Goals",
+  "version": "1.0.0",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "orientation": "portrait",
+  "startScene": "menu",
+  "main": "scripts/main.js",
+  "styles": "styles.css",
+  "themeColor": "#1d3360",
+  "defaultFont": "Russo",
+  "fonts": [
+    {
+      "family": "Russo",
+      "file": "assets/fonts/RussoOne.woff2"
+    }
+  ],
+  "page": {
+    "color": "#0e1c40"
+  },
+  "display": {
+    "scaleMode": "expand",
+    "letterbox": "#0e1c40",
+    "fitVisible": true
+  },
+  "dimColor": "#050b1ec0",
+  "buttonSound": "click",
+  "devConsole": false,
+  "motion": {
+    "titles3d": false
+  },
+  "save": {
+    "key": "penaltygoals_save_v1",
+    "defaults": {
+      "level": 1,
+      "coins": 150,
+      "total": 0,
+      "best": {},
+      "bestPts": {},
+      "sound": true,
+      "music": true,
+      "seenGuide": false
+    },
+    "keepOnReset": [
+      "sound",
+      "music",
+      "coins",
+      "total",
+      "seenGuide"
+    ]
+  },
+  "audio": {
+    "base": "assets/audio/",
+    "sfx": {
+      "click": "click.mp3",
+      "kick": "kick.mp3",
+      "goal": "goal.mp3",
+      "cheer": "cheer.mp3",
+      "wow": "wow.mp3",
+      "save": "save.mp3",
+      "oh": "oh.mp3",
+      "post": "post.mp3",
+      "miss": "miss.mp3",
+      "win": "win.mp3",
+      "lose": "lose.mp3",
+      "levelup": "levelup.mp3",
+      "coin": "coin.mp3",
+      "banner": "banner.mp3",
+      "whistle": "whistle.mp3"
+    },
+    "volumes": {
+      "click": 0.5,
+      "kick": 0.8,
+      "goal": 0.7,
+      "cheer": 0.6,
+      "post": 0.7,
+      "win": 0.8,
+      "lose": 0.6
+    },
+    "music": {
+      "main": {
+        "file": "music.mp3",
+        "duration": 60.029
+      }
+    },
+    "musicVolume": 0.22
+  },
+  "fx": {
+    "sparkle": "assets/fx/star_white.png"
+  },
+  "portals": {
+    "active": "vuma",
+    "targets": {
+      "vuma": {
+        "type": "vuma",
+        "score": true,
+        "lives": {
+          "lifeCost": 60,
+          "pointCost": 100
+        }
+      }
+    }
+  },
+  "skins": {
+    "green": {
+      "nine": "assets/ui/sb_btn_green.png",
+      "slice": [
+        50,
+        50,
+        56,
+        50
+      ],
+      "border": [
+        40,
+        40,
+        46,
+        40
+      ],
+      "textStyle": "btnGreen"
+    },
+    "yellow": {
+      "nine": "assets/ui/sb_btn_amber.png",
+      "slice": [
+        50,
+        50,
+        56,
+        50
+      ],
+      "border": [
+        40,
+        40,
+        46,
+        40
+      ],
+      "textStyle": "btnYellow"
+    },
+    "blue": {
+      "nine": "assets/ui/sb_btn_blue.png",
+      "slice": [
+        50,
+        50,
+        56,
+        50
+      ],
+      "border": [
+        40,
+        40,
+        46,
+        40
+      ],
+      "textStyle": "btnBlue"
+    },
+    "red": {
+      "nine": "assets/ui/sb_btn_red.png",
+      "slice": [
+        50,
+        50,
+        56,
+        50
+      ],
+      "border": [
+        40,
+        40,
+        46,
+        40
+      ],
+      "textStyle": "btnRed"
+    },
+    "orange": {
+      "nine": "assets/ui/sb_btn_amber.png",
+      "slice": [
+        50,
+        50,
+        56,
+        50
+      ],
+      "border": [
+        40,
+        40,
+        46,
+        40
+      ],
+      "textStyle": "btnYellow"
+    },
+    "purple": {
+      "nine": "assets/ui/sb_btn_purple.png",
+      "slice": [
+        50,
+        50,
+        56,
+        50
+      ],
+      "border": [
+        40,
+        40,
+        46,
+        40
+      ],
+      "textStyle": "btnPurple"
+    },
+    "white": {
+      "nine": "assets/ui/sb_btn_white.png",
+      "slice": [
+        50,
+        50,
+        56,
+        50
+      ],
+      "border": [
+        40,
+        40,
+        46,
+        40
+      ],
+      "textStyle": "btnWhite"
+    },
+    "sky": {
+      "nine": "assets/ui/sb_btn_sky.png",
+      "slice": [
+        50,
+        50,
+        56,
+        50
+      ],
+      "border": [
+        40,
+        40,
+        46,
+        40
+      ],
+      "textStyle": "btnBlue"
+    },
+    "gray": {
+      "nine": "assets/ui/sb_btn_steel.png",
+      "slice": [
+        50,
+        50,
+        56,
+        50
+      ],
+      "border": [
+        40,
+        40,
+        46,
+        40
+      ],
+      "textStyle": "btnGrey"
+    },
+    "roundBlue": {
+      "sprite": "assets/ui/sb_round_blue.png"
+    },
+    "roundOrange": {
+      "sprite": "assets/ui/sb_round_amber.png"
+    },
+    "roundGreen": {
+      "sprite": "assets/ui/sb_round_green.png"
+    },
+    "roundRed": {
+      "sprite": "assets/ui/sb_round_red.png"
+    },
+    "roundWhite": {
+      "sprite": "assets/ui/sb_round_white.png"
+    },
+    "plain": {
+      "textStyle": "btnBlue"
+    }
+  },
+  "textStyles": {
+    "title": {
+      "font": "Russo",
+      "size": 72,
+      "color": "#ffffff",
+      "shadow": "0 6px 0 #0b0f16, 0 0 3px #0b0f16",
+      "outline": "8px #0b0f16",
+      "wrap": false
+    },
+    "head": {
+      "font": "Russo",
+      "size": 48,
+      "color": "#ffffff",
+      "shadow": "0 4px 0 #0b0f16",
+      "wrap": false
+    },
+    "body": {
+      "font": "Russo",
+      "size": 33,
+      "color": "#e8f2ff",
+      "lineHeight": 1.25
+    },
+    "small": {
+      "font": "Russo",
+      "size": 26,
+      "color": "#cfe3ff"
+    },
+    "hud": {
+      "font": "Russo",
+      "size": 40,
+      "color": "#ffd27a",
+      "shadow": "0 0 10px #ffb21a88, 0 3px 0 #000",
+      "wrap": false
+    },
+    "btnGreen": {
+      "font": "Russo",
+      "size": 48,
+      "color": "#ffffff",
+      "shadow": "0 4px 0 #1f7a12, 0 0 2px #1f7a12",
+      "wrap": false
+    },
+    "btnYellow": {
+      "font": "Russo",
+      "size": 41,
+      "color": "#ffffff",
+      "shadow": "0 4px 0 #b06a00, 0 0 2px #b06a00",
+      "wrap": false
+    },
+    "btnBlue": {
+      "font": "Russo",
+      "size": 41,
+      "color": "#ffffff",
+      "shadow": "0 4px 0 #0a3f8a, 0 0 2px #0a3f8a",
+      "wrap": false
+    },
+    "btnRed": {
+      "font": "Russo",
+      "size": 41,
+      "color": "#ffffff",
+      "shadow": "0 4px 0 #8a1616, 0 0 2px #8a1616",
+      "wrap": false
+    },
+    "btnOrange": {
+      "font": "Russo",
+      "size": 41,
+      "color": "#ffffff",
+      "shadow": "0 4px 0 #9a4300, 0 0 2px #9a4300",
+      "wrap": false
+    },
+    "btnPurple": {
+      "font": "Russo",
+      "size": 41,
+      "color": "#ffffff",
+      "wrap": false,
+      "shadow": "0 4px 0 #4a1a8a, 0 0 2px #4a1a8a"
+    },
+    "btnWhite": {
+      "font": "Russo",
+      "size": 41,
+      "color": "#1a2433",
+      "wrap": false
+    },
+    "q": {
+      "font": "Russo",
+      "size": 46,
+      "color": "#1a2433",
+      "wrap": true,
+      "lineHeight": 1.15
+    },
+    "dark": {
+      "font": "Russo",
+      "size": 34,
+      "color": "#1a2433",
+      "wrap": false
+    },
+    "darkSmall": {
+      "font": "Russo",
+      "size": 26,
+      "color": "#566477",
+      "wrap": false
+    },
+    "answer": {
+      "font": "Russo",
+      "size": 43,
+      "color": "#ffffff",
+      "wrap": false,
+      "shadow": "0 4px 0 #0a3f8a, 0 0 2px #0a3f8a"
+    },
+    "banner": {
+      "font": "Russo",
+      "size": 95,
+      "color": "#ffffff",
+      "shadow": "0 8px 0 #0b0f16, 0 0 4px #0b0f16",
+      "wrap": false
+    },
+    "tip": {
+      "font": "Russo",
+      "size": 31,
+      "color": "#e8f2ff",
+      "shadow": "0 3px 0 #0b0f16",
+      "wrap": false
+    },
+    "btnGrey": {
+      "font": "Russo",
+      "size": 41,
+      "color": "#ffffff",
+      "shadow": "0 4px 0 #3a4454",
+      "wrap": false
+    }
+  },
+  "uiTheme": {
+    "title": {
+      "textStyle": "title"
+    },
+    "subtitle": {
+      "textStyle": "head"
+    },
+    "label": {
+      "textStyle": "head",
+      "inBox": {
+        "textStyle": "darkSmall"
+      }
+    },
+    "value": {
+      "textStyle": "head",
+      "inBox": {
+        "textStyle": "dark"
+      }
+    },
+    "button": {
+      "primary": {
+        "skin": "green",
+        "idle": {
+          "anim": "breathe",
+          "amt": 1.03,
+          "dur": 0.9
+        }
+      },
+      "secondary": {
+        "skin": "white",
+        "iconColor": "#1a2433"
+      }
+    },
+    "bigButton": {
+      "skin": "roundGreen"
+    },
+    "iconButton": {
+      "skin": "roundBlue"
+    },
+    "back": {
+      "src": "assets/icons/back.png"
+    },
+    "card": {
+      "nine": "assets/ui/sb_card.png",
+      "slice": [
+        46,
+        46,
+        50,
+        46
+      ],
+      "border": [
+        46,
+        46,
+        50,
+        46
+      ]
+    },
+    "badge": {
+      "sprite": "assets/ui/sb_round_amber.png"
+    },
+    "star": {
+      "src": "assets/icons/star.png",
+      "emptySrc": "assets/icons/star_off.png",
+      "scale": 1.5
+    },
+    "toggle": {
+      "on": {
+        "nine": "assets/ui/sb_btn_green.png",
+        "slice": [
+          50,
+          50,
+          56,
+          50
+        ],
+        "border": [
+          22,
+          22,
+          26,
+          22
+        ]
+      },
+      "off": {
+        "nine": "assets/ui/sb_btn_steel.png",
+        "slice": [
+          50,
+          50,
+          56,
+          50
+        ],
+        "border": [
+          22,
+          22,
+          26,
+          22
+        ]
+      },
+      "knob": {
+        "sprite": "assets/ui/sb_round_white.png"
+      },
+      "textColor": "#ffffff"
+    },
+    "logo": {
+      "src": "assets/ui/logo.png"
+    },
+    "icon": {
+      "iconColor": "#ffffff"
+    },
+    "icons": {
+      "play": "assets/icons/play.png",
+      "settings-solid-1": "assets/icons/ic_setting.png",
+      "audio-video-solid-21": "assets/icons/ic_music.png",
+      "audio-video-solid-8": "assets/icons/ic_sound.png"
+    }
+  }
+}

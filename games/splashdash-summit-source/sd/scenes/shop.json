@@ -1,0 +1,257 @@
+{
+ "kind": "popup",
+ "preview": {
+  "coins": 240,
+  "lifeCost": 60,
+  "pointCost": 100,
+  "boughtLives": 0
+ },
+ "objects": [
+  {
+   "type": "sprite",
+   "id": "bg",
+   "src": "assets/bg/pool.jpg",
+   "x": 0,
+   "y": 0,
+   "w": null,
+   "h": null,
+   "fit": "cover",
+   "anchor": "stretch",
+   "style": {
+    "width": "100%",
+    "height": "100%",
+    "filter": "brightness(.62) saturate(.9) blur(4px)"
+   }
+  },
+  {
+   "type": "button",
+   "id": "backBtn",
+   "skin": "roundNavy",
+   "x": 36,
+   "y": 46,
+   "w": 120,
+   "h": 128,
+   "onTap": "close",
+   "sound": "click",
+   "icon": {
+    "src": "assets/icons/ic_back.png",
+    "scale": 0.5
+   }
+  },
+  {
+   "type": "nine",
+   "id": "coinBar",
+   "src": "assets/ui/panel.png",
+   "slice": [
+    40,
+    40,
+    48,
+    40
+   ],
+   "border": [
+    32,
+    32,
+    38,
+    32
+   ],
+   "x": 750,
+   "y": 48,
+   "w": 290,
+   "h": 104,
+   "children": [
+    {
+     "type": "sprite",
+     "id": "coinIcon",
+     "src": "assets/icons/ic_coin.png",
+     "x": -14,
+     "y": -4,
+     "w": 112,
+     "h": 112
+    },
+    {
+     "type": "text",
+     "id": "coinText",
+     "text": "{{coins}}",
+     "x": 92,
+     "y": 12,
+     "w": 176,
+     "h": 80,
+     "textStyle": "hud",
+     "align": "center"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "shopTitle",
+   "text": "SHOP",
+   "x": 140,
+   "y": 200,
+   "w": 800,
+   "h": 120,
+   "textStyle": "title",
+   "size": 100
+  },
+  {
+   "type": "nine",
+   "id": "lifeCard",
+   "src": "assets/ui/card.png",
+   "slice": [
+    40,
+    40,
+    48,
+    40
+   ],
+   "border": [
+    60,
+    60,
+    72,
+    60
+   ],
+   "x": 90,
+   "y": 330,
+   "w": 900,
+   "h": 380,
+   "children": [
+    {
+     "type": "sprite",
+     "id": "icon",
+     "src": "assets/icons/ic_heart.png",
+     "x": 50,
+     "y": 80,
+     "w": 220,
+     "h": 200
+    },
+    {
+     "type": "text",
+     "id": "lifeTitle",
+     "text": "EXTRA LIFE",
+     "x": 300,
+     "y": 50,
+     "w": 560,
+     "h": 80,
+     "textStyle": "dark",
+     "size": 62,
+     "align": "left"
+    },
+    {
+     "type": "text",
+     "id": "lifeInfo",
+     "text": "Never runs out, keeps between days. Costs {{pointCost}} leaderboard points.",
+     "x": 300,
+     "y": 124,
+     "w": 560,
+     "h": 110,
+     "textStyle": "darkSmall",
+     "size": 31,
+     "align": "left",
+     "wrap": true
+    },
+    {
+     "type": "button",
+     "id": "buy",
+     "skin": "green",
+     "x": 300,
+     "y": 238,
+     "w": 360,
+     "h": 116,
+     "onTap": "call:buyLife",
+     "children": [
+      {
+       "type": "sprite",
+       "id": "buyCoin",
+       "src": "assets/icons/ic_coin.png",
+       "x": 70,
+       "y": 18,
+       "w": 80,
+       "h": 80
+      }
+     ],
+     "label": {
+      "text": "   {{lifeCost}}",
+      "size": 50
+     }
+    },
+    {
+     "type": "text",
+     "id": "owned",
+     "text": "You have {{boughtLives}}",
+     "x": 670,
+     "y": 264,
+     "w": 210,
+     "h": 70,
+     "textStyle": "darkSmall",
+     "size": 28
+    }
+   ]
+  },
+  {
+   "type": "nine",
+   "id": "capsCard",
+   "src": "assets/ui/card.png",
+   "slice": [
+    40,
+    40,
+    48,
+    40
+   ],
+   "border": [
+    60,
+    60,
+    72,
+    60
+   ],
+   "x": 90,
+   "y": 740,
+   "w": 900,
+   "h": 760,
+   "children": [
+    {
+     "type": "text",
+     "id": "capsTitle",
+     "text": "SWIM CAPS",
+     "x": 40,
+     "y": 34,
+     "w": 820,
+     "h": 80,
+     "textStyle": "dark",
+     "size": 62
+    },
+    {
+     "type": "text",
+     "id": "capsInfo",
+     "text": "Just for looks: they never change your speed.",
+     "x": 40,
+     "y": 104,
+     "w": 820,
+     "h": 50,
+     "textStyle": "darkSmall",
+     "size": 30
+    },
+    {
+     "type": "group",
+     "id": "caps",
+     "x": 30,
+     "y": 170,
+     "w": 840,
+     "h": 560,
+     "children": []
+    }
+   ]
+  },
+  {
+   "type": "button",
+   "id": "shopBack",
+   "skin": "green",
+   "x": 290,
+   "y": 1560,
+   "w": 500,
+   "h": 150,
+   "onTap": "close",
+   "label": {
+    "text": "BACK",
+    "size": 60
+   }
+  }
+ ]
+}

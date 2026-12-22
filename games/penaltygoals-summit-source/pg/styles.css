@@ -1,0 +1,33 @@
+/* Penalty Goals: zones, keeper, ball, aim, effects */
+[data-id="stage"], [data-id="demo"] { pointer-events: auto !important; touch-action: none; }
+[data-id="menuScene"] { pointer-events: none !important; }
+[data-id="banner"] { pointer-events: none !important; opacity: 0; }
+.pg-zone { position: absolute; border-radius: 10px; border: 4px dashed #ffffffcc; background: #0b0f1633; display: flex; align-items: center; justify-content: center; pointer-events: none; transition: background .2s; }
+.pg-gold { border-color: #ffd23a; background: #ffd23a33; }
+.pg-silver { border-color: #cfe8ffaa; }
+.pg-zonepts { font: 44px/1 'Russo', sans-serif; color: #fff; text-shadow: 0 3px 0 #0008; background: #0b0f16cc; border-radius: 30px; padding: 6px 18px 8px; }
+.pg-gold .pg-zonepts { color: #ffe066; background: #3a2a00dd; }
+.pg-hit { background: #ffe06688 !important; border-style: solid; }
+.pg-net { position: absolute; pointer-events: none; transform-origin: 50% 40%; transition: transform .15s; }
+.pg-bulge { transform: scale(1.03, 1.05); filter: brightness(1.6); }
+.pg-kcanvas { position: absolute; pointer-events: none; z-index: 10; filter: drop-shadow(0 6px 5px #0006); }
+@keyframes pg-sway { 0%, 100% { transform: translateX(-10px); } 50% { transform: translateX(10px); } }
+.pg-ball { position: absolute; pointer-events: none; z-index: 20; filter: drop-shadow(0 6px 4px #0006); }
+.pg-shadow { position: absolute; border-radius: 50%; background: #000; filter: blur(4px); pointer-events: none; }
+.pg-reticle { position: absolute; width: 72px; height: 72px; border-radius: 50%; border: 6px solid #fff; box-shadow: 0 0 0 4px #0006, inset 0 0 0 4px #0004; pointer-events: none; z-index: 30; display: none; }
+.pg-reticle::after { content: ''; position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; margin: -6px; border-radius: 50%; background: #ffe066; }
+.pg-locked { border-color: #ffe066; transform: scale(.7); transition: transform .2s; }
+.pg-flash { position: absolute; left: 0; width: 100%; top: 420px; text-align: center; font: 120px/1 'Russo', sans-serif; text-shadow: 0 8px 0 #0b0f16, 0 0 4px #0b0f16; pointer-events: none; z-index: 70; }
+.pg-float { position: absolute; width: 300px; text-align: center; font: 70px/1 'Russo', sans-serif; color: #ffe066; text-shadow: 0 5px 0 #7a4a00; pointer-events: none; z-index: 60; }
+.pg-kick { position: absolute; opacity: .9; }
+.pg-kgoal { opacity: 1; filter: drop-shadow(0 0 6px #3ad870); }
+.pg-kmiss { opacity: .35; filter: grayscale(1); }
+.pg-kmark { position: absolute; display: flex; align-items: center; justify-content: center; font: 40px/1 'Russo', sans-serif; color: #fff; text-shadow: 0 2px 0 #000; pointer-events: none; }
+.pg-reached { filter: drop-shadow(0 0 10px #3ad870); }
+.pg-demogoal { position: absolute; left: 160px; top: 40px; width: 480px; height: 220px; border: 10px solid #fff; border-bottom: none; border-radius: 6px 6px 0 0; background: repeating-linear-gradient(90deg, #ffffff22 0 2px, transparent 2px 18px), repeating-linear-gradient(0deg, #ffffff22 0 2px, transparent 2px 18px), #1d6a3a; }
+.pg-demoimg { position: absolute; z-index: 12; }
+.stc-hearts { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.stc-heart { object-fit: contain; filter: drop-shadow(0 4px 0 #0003); }
+.stc-toast { position: absolute; left: 50%; top: 330px; translate: -50% 0; z-index: 90; padding: 20px 48px 22px; border-radius: 44px; white-space: nowrap;
+  background: #0c2a3aee; color: #fff; font: 46px/1.2 'Russo', system-ui, sans-serif; pointer-events: none; box-shadow: 0 8px 0 #0004; }
+.stc-fx { position: absolute; pointer-events: none; z-index: 45; }

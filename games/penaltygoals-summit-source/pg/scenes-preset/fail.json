@@ -1,0 +1,111 @@
+{
+ "kind": "popup",
+ "openSound": "lose",
+ "preset": "game-over-v1",
+ "preview": {
+  "failMsg": "Take 2 more kicks and keep going, or start the level again.",
+  "progress": "110 / 150",
+  "lifeCost": 60,
+  "pointCost": 100
+ },
+ "slots": {
+  "topIcons1": false,
+  "topIcons2": false,
+  "topIcons3": false,
+  "title": {
+   "text": "SHORT OF TARGET",
+   "size": 90
+  },
+  "score": {
+   "text": "SCORE"
+  },
+  "scoreValue": {
+   "text": "{{progress}}",
+   "size": 50
+  },
+  "best": {
+   "text": "LIVES"
+  },
+  "bestValue": false,
+  "bestBadge": {
+   "children": [
+    {
+     "type": "group",
+     "id": "failHearts",
+     "x": 30,
+     "y": 135,
+     "w": 199,
+     "h": 70,
+     "children": []
+    }
+   ]
+  },
+  "share": {
+   "label": {
+    "text": "+2 KICKS"
+   },
+   "skin": "green",
+   "icon": false,
+   "onTap": "call:buyContinue",
+   "idle": {
+    "anim": "breathe",
+    "amt": 1.03
+   }
+  },
+  "character": {
+   "text": "{{failMsg}}",
+   "size": 38,
+   "wrap": true,
+   "overflow": "shrink"
+  },
+  "iconButtons1": false,
+  "iconButtons2": false,
+  "iconButtons3": false,
+  "iconButtons4": false,
+  "iconButtons5": false,
+  "tryAgain": {
+   "onTap": "call:giveUp",
+   "skin": "orange",
+   "idle": null
+  }
+ },
+ "objects": [
+  {
+   "type": "sprite",
+   "id": "bg",
+   "src": "assets/bg/stadium.jpg",
+   "x": 0,
+   "y": 0,
+   "w": null,
+   "h": null,
+   "fit": "cover",
+   "anchor": "stretch",
+   "style": {
+    "width": "100%",
+    "height": "100%",
+    "filter": "brightness(.55) saturate(.85) blur(3px)"
+   },
+   "under": true
+  },
+  {
+   "type": "text",
+   "id": "cost",
+   "text": "{{lifeCost}} coins  \u00b7  \u2212{{pointCost}} points",
+   "x": 238,
+   "y": 1036,
+   "w": 604,
+   "h": 50,
+   "textStyle": "small",
+   "size": 30
+  },
+  {
+   "type": "sprite",
+   "id": "failBall",
+   "src": "assets/art/ball.png",
+   "x": 470,
+   "y": 1260,
+   "w": 140,
+   "h": 140
+  }
+ ]
+}

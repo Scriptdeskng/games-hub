@@ -1,0 +1,299 @@
+{
+ "kind": "screen",
+ "background": {
+  "color": "#0e1c40"
+ },
+ "preview": {
+  "level": 12,
+  "coins": 150,
+  "scoreLine": "120 / 150",
+  "tip": "SWIPE UP FROM THE BALL, OR TAP THE GOAL"
+ },
+ "objects": [
+  {
+   "type": "group",
+   "id": "bgfill",
+   "x": 0,
+   "y": 0,
+   "w": 1080,
+   "h": 1920,
+   "children": [],
+   "anchor": "stretch",
+   "style": {
+    "background": "linear-gradient(#060e24 0%, #060e24 45%, #35803f 55%, #35803f 100%)"
+   }
+  },
+  {
+   "type": "sprite",
+   "id": "bg",
+   "src": "assets/bg/stadium.jpg",
+   "x": 0,
+   "y": 0,
+   "w": 1080,
+   "h": 1920
+  },
+  {
+   "type": "group",
+   "id": "stage",
+   "x": 0,
+   "y": 0,
+   "w": 1080,
+   "h": 1920,
+   "children": []
+  },
+  {
+   "type": "group",
+   "id": "hud",
+   "x": 0,
+   "y": 0,
+   "w": 1080,
+   "h": 160,
+   "children": [
+    {
+     "type": "button",
+     "id": "pauseBtn",
+     "skin": "roundBlue",
+     "x": 36,
+     "y": 30,
+     "w": 110,
+     "h": 122,
+     "onTap": "call:pause",
+     "anchor": "top-left",
+     "icon": {
+      "src": "assets/icons/ic_setting.png",
+      "scale": 0.6
+     }
+    },
+    {
+     "type": "nine",
+     "id": "levelPill",
+     "src": "assets/ui/sb_board.png",
+     "slice": [
+      46,
+      46,
+      50,
+      46
+     ],
+     "border": [
+      20,
+      20,
+      22,
+      20
+     ],
+     "x": 390,
+     "y": 40,
+     "w": 300,
+     "h": 96,
+     "anchor": "top",
+     "children": [
+      {
+       "type": "text",
+       "id": "levelLabel",
+       "text": "LEVEL {{level}}",
+       "x": 10,
+       "y": 8,
+       "w": 280,
+       "h": 80,
+       "textStyle": "hud",
+       "size": 48
+      }
+     ]
+    },
+    {
+     "type": "nine",
+     "id": "coinBar",
+     "src": "assets/ui/sb_board.png",
+     "slice": [
+      46,
+      46,
+      50,
+      46
+     ],
+     "border": [
+      23,
+      23,
+      25,
+      23
+     ],
+     "x": 750,
+     "y": 40,
+     "w": 290,
+     "h": 104,
+     "children": [
+      {
+       "type": "sprite",
+       "id": "coinIcon",
+       "src": "assets/icons/coin.png",
+       "x": -18,
+       "y": -4,
+       "w": 112,
+       "h": 112
+      },
+      {
+       "type": "text",
+       "id": "coinText",
+       "text": "{{coins}}",
+       "x": 92,
+       "y": 12,
+       "w": 176,
+       "h": 80,
+       "textStyle": "hud",
+       "align": "center"
+      }
+     ],
+     "anchor": "top-right"
+    }
+   ],
+   "anchor": "stretch-x top"
+  },
+  {
+   "type": "group",
+   "id": "row2",
+   "x": 0,
+   "y": 160,
+   "w": 1080,
+   "h": 110,
+   "children": [
+    {
+     "type": "nine",
+     "id": "kicksPill",
+     "src": "assets/ui/sb_board.png",
+     "slice": [
+      46,
+      46,
+      50,
+      46
+     ],
+     "border": [
+      20,
+      20,
+      22,
+      20
+     ],
+     "x": 36,
+     "y": 8,
+     "w": 420,
+     "h": 92,
+     "anchor": "top-left",
+     "children": [
+      {
+       "type": "group",
+       "id": "kicks",
+       "x": 0,
+       "y": 10,
+       "w": 420,
+       "h": 72,
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "nine",
+     "id": "scorePill",
+     "src": "assets/ui/sb_board.png",
+     "slice": [
+      46,
+      46,
+      50,
+      46
+     ],
+     "border": [
+      20,
+      20,
+      22,
+      20
+     ],
+     "x": 624,
+     "y": 8,
+     "w": 420,
+     "h": 92,
+     "anchor": "top-right",
+     "children": [
+      {
+       "type": "text",
+       "id": "scoreTitle",
+       "text": "SCORE",
+       "x": 20,
+       "y": 14,
+       "w": 140,
+       "h": 64,
+       "textStyle": "small",
+       "size": 30,
+       "align": "left"
+      },
+      {
+       "type": "text",
+       "id": "scoreLine",
+       "text": "{{scoreLine}}",
+       "x": 140,
+       "y": 8,
+       "w": 260,
+       "h": 76,
+       "textStyle": "hud",
+       "size": 46,
+       "align": "right"
+      }
+     ]
+    }
+   ],
+   "anchor": "stretch-x top"
+  },
+  {
+   "type": "text",
+   "id": "tipLine",
+   "text": "{{tip}}",
+   "x": 40,
+   "y": 1700,
+   "w": 1000,
+   "h": 60,
+   "textStyle": "tip",
+   "anchor": "bottom"
+  },
+  {
+   "type": "button",
+   "id": "skipBtn",
+   "skin": "orange",
+   "x": 760,
+   "y": 1780,
+   "w": 280,
+   "h": 110,
+   "onTap": "call:skipPractice",
+   "anchor": "bottom-right",
+   "label": {
+    "text": "SKIP",
+    "size": 46
+   }
+  },
+  {
+   "type": "group",
+   "id": "banner",
+   "x": 0,
+   "y": 980,
+   "w": 1080,
+   "h": 200,
+   "children": [
+    {
+     "type": "text",
+     "id": "bannerText",
+     "text": "{{banner}}",
+     "x": 0,
+     "y": 0,
+     "w": 1080,
+     "h": 130,
+     "textStyle": "banner"
+    },
+    {
+     "type": "text",
+     "id": "bannerSub",
+     "text": "{{bannerSub}}",
+     "x": 0,
+     "y": 128,
+     "w": 1080,
+     "h": 60,
+     "textStyle": "head",
+     "size": 44
+    }
+   ]
+  }
+ ]
+}

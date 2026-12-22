@@ -1,0 +1,114 @@
+{
+ "kind": "popup",
+ "openSound": "swipe",
+ "preview": {
+  "raceName": "25M FREESTYLE",
+  "qualify": "TOP 3 TO GO THROUGH",
+  "bonusText": "Dive +50  ·  Rhythm +72  ·  Target time +80"
+ },
+ "objects": [
+  {
+   "type": "nine",
+   "id": "panel",
+   "src": "assets/ui/card.png",
+   "slice": [
+    40,
+    40,
+    48,
+    40
+   ],
+   "border": [
+    64,
+    64,
+    77,
+    64
+   ],
+   "x": 90,
+   "y": 290,
+   "w": 900,
+   "h": 1340
+  },
+  {
+   "type": "text",
+   "id": "rsTitle",
+   "text": "RESULTS",
+   "x": 140,
+   "y": 330,
+   "w": 800,
+   "h": 100,
+   "textStyle": "dark",
+   "size": 86
+  },
+  {
+   "type": "text",
+   "id": "rsRace",
+   "text": "{{raceName}}",
+   "x": 140,
+   "y": 430,
+   "w": 800,
+   "h": 60,
+   "textStyle": "darkSmall",
+   "size": 40
+  },
+  {
+   "type": "group",
+   "id": "rows",
+   "x": 130,
+   "y": 510,
+   "w": 820,
+   "h": 560,
+   "children": []
+  },
+  {
+   "type": "text",
+   "id": "rsBonus",
+   "text": "{{bonusText}}",
+   "x": 130,
+   "y": 1080,
+   "w": 820,
+   "h": 110,
+   "textStyle": "darkSmall",
+   "size": 34,
+   "wrap": true
+  },
+  {
+   "type": "text",
+   "id": "rsQualify",
+   "text": "{{qualify}}",
+   "x": 130,
+   "y": 1190,
+   "w": 820,
+   "h": 70,
+   "textStyle": "dark",
+   "size": 46
+  },
+  {
+   "type": "button",
+   "id": "rsNext",
+   "skin": "green",
+   "x": 290,
+   "y": 1290,
+   "w": 500,
+   "h": 150,
+   "onTap": "call:resultsNext",
+   "label": {
+    "text": "CONTINUE",
+    "size": 60
+   }
+  },
+  {
+   "type": "button",
+   "id": "rsRetry",
+   "skin": "yellow",
+   "x": 290,
+   "y": 1290,
+   "w": 500,
+   "h": 150,
+   "onTap": "call:resultsRetry",
+   "label": {
+    "text": "RACE AGAIN",
+    "size": 60
+   }
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+goalkeeper.webp
+	size: 350, 125
+	filter: Linear, Linear
+goallkeeper/keeper_arm_l
+	bounds: 170, 0, 70, 70
+goallkeeper/keeper_arm_r
+	bounds: 245, 0, 70, 70
+goallkeeper/keeper_body
+	bounds: 90, 0, 75, 105
+goallkeeper/keeper_eye_l
+	bounds: 220, 95, 5, 5
+goallkeeper/keeper_eye_l1
+	bounds: 220, 75, 10, 5
+goallkeeper/keeper_eye_r
+	bounds: 230, 95, 5, 5
+goallkeeper/keeper_eye_r1
+	bounds: 220, 85, 10, 5
+goallkeeper/keeper_hans_up
+	bounds: 0, 0, 85, 125
+goallkeeper/keeper_head
+	bounds: 240, 75, 35, 50
+goallkeeper/keeper_leg_l
+	bounds: 280, 75, 30, 70
+	rotate: 270
+goallkeeper/keeper_leg_r
+	bounds: 320, 0, 30, 70
+goallkeeper/keeper_shadow
+	bounds: 90, 110, 145, 15
+goallkeeper/keeper_short_l
+	bounds: 170, 75, 25, 20
+	rotate: 270
+goallkeeper/keeper_short_r
+	bounds: 195, 75, 25, 20
+	rotate: 270

@@ -1,0 +1,543 @@
+{
+ "kind": "screen",
+ "background": {
+  "color": "#0e2a54"
+ },
+ "preview": {
+  "level": 12,
+  "coins": 150,
+  "race": "25M FREESTYLE",
+  "time": "0.00",
+  "place": "1ST",
+  "tip": "TAP LEFT, RIGHT, LEFT, RIGHT"
+ },
+ "objects": [
+  {
+   "type": "group",
+   "id": "fill",
+   "x": 0,
+   "y": 0,
+   "w": 1080,
+   "h": 1920,
+   "children": [],
+   "anchor": "stretch",
+   "style": {
+    "background": "linear-gradient(#e9eef3 50%, #0e2a54 50%)"
+   }
+  },
+  {
+   "type": "sprite",
+   "id": "pool",
+   "src": "assets/bg/pool.jpg",
+   "x": 0,
+   "y": 0,
+   "w": 1080,
+   "h": 1920
+  },
+  {
+   "type": "group",
+   "id": "caustics",
+   "x": 40,
+   "y": 300,
+   "w": 1000,
+   "h": 990,
+   "children": []
+  },
+  {
+   "type": "group",
+   "id": "swim",
+   "x": 0,
+   "y": 0,
+   "w": 1080,
+   "h": 1920,
+   "children": []
+  },
+  {
+   "type": "group",
+   "id": "hud",
+   "x": 0,
+   "y": 0,
+   "w": 1080,
+   "h": 160,
+   "children": [
+    {
+     "type": "button",
+     "id": "pauseBtn",
+     "skin": "roundNavy",
+     "x": 36,
+     "y": 26,
+     "w": 110,
+     "h": 118,
+     "onTap": "call:pause",
+     "anchor": "top-left",
+     "icon": {
+      "src": "assets/icons/ic_gear.png",
+      "scale": 0.55
+     }
+    },
+    {
+     "type": "nine",
+     "id": "levelPill",
+     "src": "assets/ui/panel.png",
+     "slice": [
+      40,
+      40,
+      48,
+      40
+     ],
+     "border": [
+      28,
+      28,
+      34,
+      28
+     ],
+     "x": 390,
+     "y": 34,
+     "w": 300,
+     "h": 96,
+     "anchor": "top",
+     "children": [
+      {
+       "type": "text",
+       "id": "levelLabel",
+       "text": "LEVEL {{level}}",
+       "x": 10,
+       "y": 8,
+       "w": 280,
+       "h": 80,
+       "textStyle": "hud",
+       "size": 50
+      }
+     ]
+    },
+    {
+     "type": "nine",
+     "id": "coinBar",
+     "src": "assets/ui/panel.png",
+     "slice": [
+      40,
+      40,
+      48,
+      40
+     ],
+     "border": [
+      32,
+      32,
+      38,
+      32
+     ],
+     "x": 750,
+     "y": 34,
+     "w": 290,
+     "h": 104,
+     "children": [
+      {
+       "type": "sprite",
+       "id": "coinIcon",
+       "src": "assets/icons/ic_coin.png",
+       "x": -14,
+       "y": -4,
+       "w": 112,
+       "h": 112
+      },
+      {
+       "type": "text",
+       "id": "coinText",
+       "text": "{{coins}}",
+       "x": 92,
+       "y": 12,
+       "w": 176,
+       "h": 80,
+       "textStyle": "hud",
+       "align": "center"
+      }
+     ],
+     "anchor": "top-right"
+    }
+   ],
+   "anchor": "stretch-x top"
+  },
+  {
+   "type": "group",
+   "id": "row2",
+   "x": 0,
+   "y": 150,
+   "w": 1080,
+   "h": 110,
+   "children": [
+    {
+     "type": "nine",
+     "id": "triesPill",
+     "src": "assets/ui/panel.png",
+     "slice": [
+      40,
+      40,
+      48,
+      40
+     ],
+     "border": [
+      28,
+      28,
+      34,
+      28
+     ],
+     "x": 36,
+     "y": 8,
+     "w": 300,
+     "h": 90,
+     "anchor": "top-left",
+     "children": [
+      {
+       "type": "group",
+       "id": "tries",
+       "x": 0,
+       "y": 9,
+       "w": 300,
+       "h": 72,
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "nine",
+     "id": "racePill",
+     "src": "assets/ui/panel.png",
+     "slice": [
+      40,
+      40,
+      48,
+      40
+     ],
+     "border": [
+      28,
+      28,
+      34,
+      28
+     ],
+     "x": 360,
+     "y": 8,
+     "w": 380,
+     "h": 90,
+     "anchor": "top",
+     "children": [
+      {
+       "type": "group",
+       "id": "tracker",
+       "x": 16,
+       "y": 10,
+       "w": 348,
+       "h": 70,
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "nine",
+     "id": "timePill",
+     "src": "assets/ui/panel.png",
+     "slice": [
+      40,
+      40,
+      48,
+      40
+     ],
+     "border": [
+      28,
+      28,
+      34,
+      28
+     ],
+     "x": 764,
+     "y": 8,
+     "w": 280,
+     "h": 90,
+     "anchor": "top-right",
+     "children": [
+      {
+       "type": "sprite",
+       "id": "clock",
+       "src": "assets/icons/ic_clock.png",
+       "x": 6,
+       "y": 4,
+       "w": 82,
+       "h": 82
+      },
+      {
+       "type": "text",
+       "id": "timeLabel",
+       "text": "{{time}}",
+       "x": 90,
+       "y": 12,
+       "w": 176,
+       "h": 66,
+       "textStyle": "hud",
+       "size": 46
+      }
+     ]
+    }
+   ],
+   "anchor": "stretch-x top"
+  },
+  {
+   "type": "text",
+   "id": "callout",
+   "text": "",
+   "x": 0,
+   "y": 680,
+   "w": 1080,
+   "h": 160,
+   "textStyle": "title",
+   "size": 120
+  },
+  {
+   "type": "group",
+   "id": "deck",
+   "x": 0,
+   "y": 1400,
+   "w": 1080,
+   "h": 520,
+   "children": [
+    {
+     "type": "sprite",
+     "id": "boltIcon",
+     "src": "assets/icons/ic_bolt.png",
+     "x": 36,
+     "y": 4,
+     "w": 76,
+     "h": 76
+    },
+    {
+     "type": "nine",
+     "id": "staminaBack",
+     "src": "assets/ui/panel.png",
+     "slice": [
+      40,
+      40,
+      48,
+      40
+     ],
+     "border": [
+      20,
+      20,
+      24,
+      20
+     ],
+     "x": 108,
+     "y": 10,
+     "w": 410,
+     "h": 64,
+     "children": [
+      {
+       "type": "group",
+       "id": "staminaFill",
+       "x": 12,
+       "y": 13,
+       "w": 386,
+       "h": 34,
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "nine",
+     "id": "speedPill",
+     "src": "assets/ui/panel.png",
+     "slice": [
+      40,
+      40,
+      48,
+      40
+     ],
+     "border": [
+      24,
+      24,
+      29,
+      24
+     ],
+     "x": 534,
+     "y": 2,
+     "w": 236,
+     "h": 80,
+     "children": [
+      {
+       "type": "text",
+       "id": "speedLabel",
+       "text": "{{speed}}",
+       "x": 8,
+       "y": 6,
+       "w": 220,
+       "h": 68,
+       "textStyle": "hud",
+       "size": 42
+      }
+     ]
+    },
+    {
+     "type": "nine",
+     "id": "placePill",
+     "src": "assets/ui/panel.png",
+     "slice": [
+      40,
+      40,
+      48,
+      40
+     ],
+     "border": [
+      24,
+      24,
+      29,
+      24
+     ],
+     "x": 786,
+     "y": 2,
+     "w": 254,
+     "h": 80,
+     "children": [
+      {
+       "type": "text",
+       "id": "placeLabel",
+       "text": "{{place}}",
+       "x": 8,
+       "y": 6,
+       "w": 238,
+       "h": 68,
+       "textStyle": "hud",
+       "size": 48
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "id": "beat",
+     "x": 40,
+     "y": 96,
+     "w": 1000,
+     "h": 64,
+     "children": []
+    },
+    {
+     "type": "nine",
+     "id": "padL",
+     "src": "assets/ui/pad.png",
+     "slice": [
+      44,
+      44,
+      52,
+      44
+     ],
+     "border": [
+      44,
+      44,
+      52,
+      44
+     ],
+     "x": 40,
+     "y": 176,
+     "w": 490,
+     "h": 288,
+     "children": [
+      {
+       "type": "group",
+       "id": "ringL",
+       "x": 0,
+       "y": 0,
+       "w": 490,
+       "h": 288,
+       "children": []
+      },
+      {
+       "type": "sprite",
+       "id": "arrowL",
+       "src": "assets/icons/ic_stroke_l.png",
+       "x": 165,
+       "y": 34,
+       "w": 160,
+       "h": 140
+      },
+      {
+       "type": "text",
+       "id": "padLText",
+       "text": "LEFT",
+       "x": 0,
+       "y": 186,
+       "w": 490,
+       "h": 80,
+       "textStyle": "pad"
+      }
+     ]
+    },
+    {
+     "type": "nine",
+     "id": "padR",
+     "src": "assets/ui/pad.png",
+     "slice": [
+      44,
+      44,
+      52,
+      44
+     ],
+     "border": [
+      44,
+      44,
+      52,
+      44
+     ],
+     "x": 550,
+     "y": 176,
+     "w": 490,
+     "h": 288,
+     "children": [
+      {
+       "type": "group",
+       "id": "ringR",
+       "x": 0,
+       "y": 0,
+       "w": 490,
+       "h": 288,
+       "children": []
+      },
+      {
+       "type": "sprite",
+       "id": "arrowR",
+       "src": "assets/icons/ic_stroke_r.png",
+       "x": 165,
+       "y": 34,
+       "w": 160,
+       "h": 140
+      },
+      {
+       "type": "text",
+       "id": "padRText",
+       "text": "RIGHT",
+       "x": 0,
+       "y": 186,
+       "w": 490,
+       "h": 80,
+       "textStyle": "pad"
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "id": "tipLine",
+     "text": "{{tip}}",
+     "x": 0,
+     "y": 474,
+     "w": 1080,
+     "h": 46,
+     "textStyle": "tip",
+     "size": 34
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "id": "coach",
+   "x": 0,
+   "y": 0,
+   "w": 1080,
+   "h": 1920,
+   "children": []
+  }
+ ]
+}
