@@ -1,0 +1,513 @@
+{
+  "summit": 2,
+  "id": "doccheck",
+  "name": "Doc Check",
+  "version": "1.0.0",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "orientation": "portrait",
+  "startScene": "menu",
+  "main": "scripts/main.js",
+  "styles": "styles.css",
+  "themeColor": "#22b3a6",
+  "defaultFont": "Baloo",
+  "fonts": [
+    {
+      "family": "Baloo",
+      "file": "assets/fonts/Baloo.woff2"
+    }
+  ],
+  "page": {
+    "color": "#d8efe9"
+  },
+  "display": {
+    "scaleMode": "expand",
+    "letterbox": "#d8efe9",
+    "fitVisible": true
+  },
+  "dimColor": "#0c2e38b8",
+  "buttonSound": "click",
+  "devConsole": false,
+  "motion": {
+    "titles3d": false
+  },
+  "save": {
+    "key": "doccheck_save_v1",
+    "defaults": {
+      "level": 1,
+      "coins": 150,
+      "total": 0,
+      "best": {},
+      "bestPts": {},
+      "sound": true,
+      "music": true,
+      "seenGuide": false,
+      "seen": []
+    },
+    "keepOnReset": [
+      "sound",
+      "music",
+      "coins",
+      "total",
+      "seenGuide"
+    ]
+  },
+  "audio": {
+    "base": "assets/audio/",
+    "sfx": {
+      "click": "click.mp3",
+      "correct": "correct.mp3",
+      "wrong": "wrong.mp3",
+      "win": "win.mp3",
+      "lose": "lose.mp3",
+      "wow": "wow.mp3",
+      "cool": "cool.mp3",
+      "levelup": "levelup.mp3",
+      "coin": "coin.mp3",
+      "pop": "pop.mp3",
+      "start": "start.mp3",
+      "joy": "joy.mp3",
+      "swipe": "swipe.mp3",
+      "oh": "oh.mp3"
+    },
+    "volumes": {
+      "click": 0.5,
+      "swipe": 0.4,
+      "win": 0.8,
+      "lose": 0.6
+    },
+    "music": {
+      "main": {
+        "file": "music.mp3",
+        "duration": 60.029
+      }
+    },
+    "musicVolume": 0.2
+  },
+  "fx": {
+    "sparkle": "assets/fx/star_white.png"
+  },
+  "portals": {
+    "active": "vuma",
+    "targets": {
+      "vuma": {
+        "type": "vuma",
+        "score": true,
+        "lives": {
+          "lifeCost": 60,
+          "pointCost": 100
+        }
+      }
+    }
+  },
+  "skins": {
+    "teal": {
+      "nine": "assets/ui/btn_teal.png",
+      "slice": [
+        56,
+        60,
+        62,
+        60
+      ],
+      "border": [
+        44,
+        48,
+        50,
+        48
+      ],
+      "textStyle": "btn_teal"
+    },
+    "coral": {
+      "nine": "assets/ui/btn_coral.png",
+      "slice": [
+        56,
+        60,
+        62,
+        60
+      ],
+      "border": [
+        44,
+        48,
+        50,
+        48
+      ],
+      "textStyle": "btn_coral"
+    },
+    "yellow": {
+      "nine": "assets/ui/btn_yellow.png",
+      "slice": [
+        56,
+        60,
+        62,
+        60
+      ],
+      "border": [
+        44,
+        48,
+        50,
+        48
+      ],
+      "textStyle": "btn_yellow"
+    },
+    "white": {
+      "nine": "assets/ui/btn_white.png",
+      "slice": [
+        56,
+        60,
+        62,
+        60
+      ],
+      "border": [
+        44,
+        48,
+        50,
+        48
+      ],
+      "textStyle": "btn_white"
+    },
+    "grey": {
+      "nine": "assets/ui/btn_grey.png",
+      "slice": [
+        56,
+        60,
+        62,
+        60
+      ],
+      "border": [
+        44,
+        48,
+        50,
+        48
+      ],
+      "textStyle": "btn_grey"
+    },
+    "blue": {
+      "nine": "assets/ui/btn_blue.png",
+      "slice": [
+        56,
+        60,
+        62,
+        60
+      ],
+      "border": [
+        44,
+        48,
+        50,
+        48
+      ],
+      "textStyle": "btn_blue"
+    },
+    "green": {
+      "nine": "assets/ui/btn_green.png",
+      "slice": [
+        56,
+        60,
+        62,
+        60
+      ],
+      "border": [
+        44,
+        48,
+        50,
+        48
+      ],
+      "textStyle": "btn_green"
+    },
+    "red": {
+      "nine": "assets/ui/btn_red.png",
+      "slice": [
+        56,
+        60,
+        62,
+        60
+      ],
+      "border": [
+        44,
+        48,
+        50,
+        48
+      ],
+      "textStyle": "btn_red"
+    },
+    "roundTeal": {
+      "sprite": "assets/ui/circle_teal.png",
+      "textStyle": "btn_teal"
+    },
+    "roundCoral": {
+      "sprite": "assets/ui/circle_coral.png",
+      "textStyle": "btn_teal"
+    },
+    "roundYellow": {
+      "sprite": "assets/ui/circle_yellow.png",
+      "textStyle": "btn_teal"
+    },
+    "roundGreen": {
+      "sprite": "assets/ui/circle_green.png",
+      "textStyle": "btn_teal"
+    },
+    "roundBlue": {
+      "sprite": "assets/ui/circle_blue.png",
+      "textStyle": "btn_teal"
+    },
+    "plain": {
+      "textStyle": "btn_teal"
+    }
+  },
+  "textStyles": {
+    "title": {
+      "font": "Baloo",
+      "size": 84,
+      "color": "#ffffff",
+      "wrap": false,
+      "shadow": "0 6px 0 #0f3a44, 0 0 3px #0f3a44"
+    },
+    "head": {
+      "font": "Baloo",
+      "size": 56,
+      "color": "#ffffff",
+      "wrap": false,
+      "shadow": "0 4px 0 #0f3a44"
+    },
+    "body": {
+      "font": "Baloo",
+      "size": 38,
+      "color": "#e8fbff",
+      "wrap": true,
+      "lineHeight": 1.2
+    },
+    "small": {
+      "font": "Baloo",
+      "size": 30,
+      "color": "#d8f4ef",
+      "wrap": false
+    },
+    "hud": {
+      "font": "Baloo",
+      "size": 46,
+      "color": "#ffffff",
+      "wrap": false,
+      "shadow": "0 3px 0 #0c2e38"
+    },
+    "dark": {
+      "font": "Baloo",
+      "size": 42,
+      "color": "#1f4a5a",
+      "wrap": false
+    },
+    "darkSmall": {
+      "font": "Baloo",
+      "size": 32,
+      "color": "#4a6a78",
+      "wrap": false
+    },
+    "say": {
+      "font": "Baloo",
+      "size": 36,
+      "color": "#1f3a48",
+      "wrap": true,
+      "lineHeight": 1.18
+    },
+    "q": {
+      "font": "Baloo",
+      "size": 44,
+      "color": "#1f4a5a",
+      "wrap": false
+    },
+    "noteTitle": {
+      "font": "Baloo",
+      "size": 58,
+      "color": "#ffc83d",
+      "wrap": false,
+      "shadow": "0 4px 0 #0c2e38"
+    },
+    "note": {
+      "font": "Baloo",
+      "size": 34,
+      "color": "#e8fbff",
+      "wrap": true,
+      "lineHeight": 1.22
+    },
+    "adv": {
+      "font": "Baloo",
+      "size": 28,
+      "color": "#bfe8e0",
+      "wrap": false
+    },
+    "opt": {
+      "font": "Baloo",
+      "size": 44,
+      "color": "#1f4a5a",
+      "wrap": false
+    },
+    "btn_teal": {
+      "font": "Baloo",
+      "size": 50,
+      "color": "#ffffff",
+      "wrap": false,
+      "shadow": "0 4px 0 #0f5a54"
+    },
+    "btn_coral": {
+      "font": "Baloo",
+      "size": 50,
+      "color": "#ffffff",
+      "wrap": false,
+      "shadow": "0 4px 0 #9a3424"
+    },
+    "btn_yellow": {
+      "font": "Baloo",
+      "size": 50,
+      "color": "#5a3a00",
+      "wrap": false
+    },
+    "btn_white": {
+      "font": "Baloo",
+      "size": 50,
+      "color": "#16857c",
+      "wrap": false
+    },
+    "btn_grey": {
+      "font": "Baloo",
+      "size": 50,
+      "color": "#ffffff",
+      "wrap": false,
+      "shadow": "0 4px 0 #5a676e"
+    },
+    "btn_blue": {
+      "font": "Baloo",
+      "size": 50,
+      "color": "#ffffff",
+      "wrap": false,
+      "shadow": "0 4px 0 #123f8a"
+    },
+    "btn_green": {
+      "font": "Baloo",
+      "size": 50,
+      "color": "#ffffff",
+      "wrap": false,
+      "shadow": "0 4px 0 #176a34"
+    },
+    "btn_red": {
+      "font": "Baloo",
+      "size": 50,
+      "color": "#ffffff",
+      "wrap": false,
+      "shadow": "0 4px 0 #7a1a20"
+    }
+  },
+  "uiTheme": {
+    "title": {
+      "textStyle": "title"
+    },
+    "subtitle": {
+      "textStyle": "head"
+    },
+    "label": {
+      "textStyle": "head",
+      "inBox": {
+        "textStyle": "darkSmall"
+      }
+    },
+    "value": {
+      "textStyle": "head",
+      "inBox": {
+        "textStyle": "dark"
+      }
+    },
+    "button": {
+      "primary": {
+        "skin": "teal",
+        "idle": {
+          "anim": "breathe",
+          "amt": 1.03,
+          "dur": 0.9
+        }
+      },
+      "secondary": {
+        "skin": "white",
+        "iconColor": "#16857c"
+      }
+    },
+    "bigButton": {
+      "skin": "roundCoral"
+    },
+    "iconButton": {
+      "skin": "roundTeal"
+    },
+    "back": {
+      "src": "assets/icons/ic_back.png"
+    },
+    "card": {
+      "nine": "assets/ui/card.png",
+      "slice": [
+        34,
+        34,
+        40,
+        34
+      ],
+      "border": [
+        34,
+        34,
+        40,
+        34
+      ]
+    },
+    "badge": {
+      "sprite": "assets/ui/circle_yellow.png"
+    },
+    "star": {
+      "src": "assets/icons/ic_star.png",
+      "emptySrc": "assets/icons/ic_star_off.png",
+      "scale": 1.4
+    },
+    "toggle": {
+      "on": {
+        "nine": "assets/ui/btn_teal.png",
+        "slice": [
+          56,
+          60,
+          62,
+          60
+        ],
+        "border": [
+          30,
+          32,
+          32,
+          32
+        ]
+      },
+      "off": {
+        "nine": "assets/ui/btn_grey.png",
+        "slice": [
+          56,
+          60,
+          62,
+          60
+        ],
+        "border": [
+          30,
+          32,
+          32,
+          32
+        ]
+      },
+      "knob": {
+        "sprite": "assets/ui/circle_white.png"
+      },
+      "textColor": "#ffffff"
+    },
+    "logo": {
+      "src": "assets/ui/logo.png"
+    },
+    "icon": {
+      "iconColor": "#ffffff"
+    },
+    "icons": {
+      "play": "assets/icons/ic_play.png",
+      "settings-solid-1": "assets/icons/ic_gear.png",
+      "audio-video-solid-21": "assets/icons/ic_music.png",
+      "audio-video-solid-8": "assets/icons/ic_sound.png"
+    }
+  }
+}

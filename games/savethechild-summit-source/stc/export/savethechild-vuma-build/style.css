@@ -1,0 +1,151 @@
+/* Summit runtime base styles. Every game gets these; its own styles.css is added after.
+   Elements moved by Tweenline never get a CSS transform here (Tweenline owns it): use `translate`, `rotate`, `scale`. */
+html, body { margin: 0; height: 100%; overflow: hidden; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+img { -webkit-user-drag: none; }
+
+.s-stage { position: fixed; left: 50%; top: 50%; transform-origin: 50% 50%; }
+/* taps on empty parts of the game stage reach whatever is behind it (a fullscreen 3D world) */
+.s-game-stage { pointer-events: none; }
+.s-game-stage > .s-screen { pointer-events: auto; }
+/* "passThrough" screens: only their buttons and tappable objects catch taps (e.g. a HUD over a 3D world) */
+.s-game-stage > .s-screen.s-pass, .s-scene.s-pass { pointer-events: none; }
+.s-pass .s-node:not(.s-group):not(.s-textbox), .s-pass .s-tappable { pointer-events: auto; }
+
+.s-game-stage { overflow: hidden; }
+.s-pop-stage { pointer-events: none; z-index: 10; }
+.s-pop-stage > * { pointer-events: auto; }
+.s-pop-stage > .s-fx-top { pointer-events: none; }
+.s-top-stage { pointer-events: none; z-index: 50; }
+.s-brand-bg { position: fixed; inset: 0; z-index: 49; transition: opacity .35s; }
+.s-brand-bg.s-gone { opacity: 0; pointer-events: none; }
+.s-dim { position: fixed; inset: 0; background: #000a; opacity: 0; pointer-events: none; z-index: 5; }
+
+.s-scene { position: absolute; inset: 0; }
+.s-popup { pointer-events: none; }
+.s-popup .s-node { pointer-events: auto; }
+.s-overlay { pointer-events: none; z-index: 30; }
+.s-overlay .s-node { pointer-events: auto; }
+.s-scene-bg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.s-hidden { display: none !important; }
+.s-fx { position: absolute; inset: 0; pointer-events: none; z-index: 40; }
+.s-fx-top { z-index: 50; }
+
+.s-node { position: absolute; box-sizing: border-box; }
+.s-group:not(.s-tappable) { pointer-events: none; }
+.s-group:not(.s-tappable) > .s-node { pointer-events: auto; }
+.s-sprite { display: block; }
+.s-textbox { display: flex; line-height: 1.15; white-space: pre-line; }
+:where(.s-svg) svg { width: 100%; height: 100%; display: block; }   /* zero specificity: project styles win */
+.s-tappable { cursor: pointer; }
+
+.s-button { cursor: pointer; }
+.s-fling-line { position: absolute; height: 10px; margin-top: -5px; transform-origin: 0 50%; background: repeating-linear-gradient(90deg, #fff 0 18px, transparent 18px 30px); border-radius: 5px; opacity: .85; pointer-events: none; z-index: 60; }
+.s-nine { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; }
+.s-btn-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.s-btn-icon { position: absolute; left: 50%; top: 50%; translate: -50% -50%; max-width: 60%; max-height: 60%; pointer-events: none; }
+.s-btn-label { position: absolute; inset: 0; display: flex; pointer-events: none; line-height: 1; }
+.s-btn-sub { margin-top: 8px; font-size: 0.5em; opacity: .95; letter-spacing: 0; }
+.s-button.s-down { translate: 0 6px; filter: brightness(.94); }
+.s-off { filter: grayscale(1) opacity(.55); }
+
+.spark { position: absolute; pointer-events: none; z-index: 20; }
+.float { position: absolute; z-index: 30; pointer-events: none; white-space: nowrap; translate: -50% -50%; }
+.feel-text { font-size: 60px; font-weight: 800; color: #fff; -webkit-text-stroke: 9px #0009; paint-order: stroke fill; }
+.s-fly { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 60; }
+
+/* ---------------------------------------------------------------- 0.3.4 kit: tilemaps, animations, dialogue, dev console */
+.s-tilemap { overflow: visible; }
+.s-tilemap-layers { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.s-tilemap-layer { position: absolute; inset: 0; pointer-events: none; }
+.s-tilemap-layer canvas { position: absolute; display: block; }
+.s-pixelated, .s-pixelated canvas, .s-pixelated img, .s-pixelated .s-anim-frame { image-rendering: pixelated; image-rendering: crisp-edges; }
+.s-anim { overflow: visible; }
+.s-anim-frame { position: absolute; background-repeat: no-repeat; pointer-events: none; }
+
+.s-dlg { position: absolute; left: 0; right: 0; bottom: 0; padding: 28px; z-index: 50; font-size: 42px; pointer-events: auto; }
+.s-dlg-panel { position: relative; display: flex; gap: 24px; align-items: flex-start; min-height: 220px; padding: 30px 36px 44px;
+  background: rgba(16, 18, 32, 0.92); color: #fff; border: 4px solid rgba(255, 255, 255, 0.85); border-radius: 26px; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5); }
+.s-dlg-face { width: 170px; height: 170px; object-fit: contain; flex: none; border-radius: 16px; background: rgba(255, 255, 255, 0.08); }
+.s-dlg-body { flex: 1; min-width: 0; }
+.s-dlg-name { font-weight: 800; color: #ffd75e; margin-bottom: 10px; font-size: 0.85em; letter-spacing: 0.02em; }
+.s-dlg-text { line-height: 1.3; white-space: pre-wrap; min-height: 2.6em; }
+.s-dlg-opts { display: flex; flex-direction: column; gap: 14px; margin-top: 18px; }
+.s-dlg-opt { font: inherit; font-size: 0.9em; text-align: left; padding: 18px 26px; border-radius: 16px; border: 3px solid #ffd75e; background: rgba(255, 215, 94, 0.12); color: #fff; cursor: pointer; }
+.s-dlg-opt:disabled { opacity: 0.35; border-color: #888; }
+.s-dlg-more { position: absolute; right: 30px; bottom: 10px; font-size: 26px; opacity: 0; animation: s-dlg-blink 0.9s infinite; }
+.s-dlg-ready .s-dlg-more { opacity: 1; }
+.s-dlg-choosing .s-dlg-more { display: none; }
+.s-dlg-hidden-wait { visibility: hidden; }
+@keyframes s-dlg-blink { 50% { transform: translateY(6px); } }
+
+.s-dev { position: fixed; left: 0; right: 0; top: 0; height: 46vh; z-index: 2147483000; display: flex; flex-direction: column; font: 12px/1.45 ui-monospace, Menlo, Consolas, monospace;
+  color: #e8e8f0; background: rgba(14, 15, 22, 0.94); border-bottom: 1px solid #3a3d52; box-shadow: 0 6px 30px rgba(0, 0, 0, 0.5); }
+.s-dev[hidden], .s-dev-pill[hidden] { display: none; }
+.s-dev-bar { display: flex; align-items: center; gap: 4px; padding: 5px 8px; background: #1c1e2b; border-bottom: 1px solid #3a3d52; }
+.s-dev-bar b { color: #ffb23d; margin-right: 6px; }
+.s-dev-bar button, .s-dev-cmd button { font: inherit; color: #cfd2e6; background: #2a2d40; border: 1px solid #3f4360; border-radius: 4px; padding: 3px 10px; cursor: pointer; }
+.s-dev-bar button.on { background: #3d7cf0; border-color: #3d7cf0; color: #fff; }
+.s-dev-fps { margin-left: auto; color: #8bd17c; padding: 0 8px; }
+.s-dev-body { flex: 1; overflow: auto; padding: 6px 8px; user-select: text; }
+.s-dev-line { white-space: pre-wrap; word-break: break-word; padding: 1px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.04); }
+.s-dev-warn { color: #ffd36b; } .s-dev-error { color: #ff7a7a; } .s-dev-cmd { color: #8fb6ff; } .s-dev-result { color: #9ee69e; }
+.s-dev-info { color: #9fc7ff; }
+.s-dev-empty { color: #888; padding: 10px 0; }
+.s-dev-table { border-collapse: collapse; width: 100%; } .s-dev-table td { padding: 3px 8px; border-bottom: 1px solid #2a2d40; vertical-align: top; } .s-dev-table td:first-child { color: #ffb23d; width: 30%; }
+.s-dev-scene { margin: 8px 0 2px; color: #ffb23d; }
+.s-dev-tree { list-style: none; margin: 0; padding: 0; }
+.s-dev-tree li { display: flex; justify-content: space-between; gap: 10px; padding: 1px 0; }
+.s-dev-tree li span { color: #8a8fa8; }
+.s-dev-cmd { display: flex; gap: 6px; padding: 6px 8px; border-top: 1px solid #3a3d52; background: #161722; }
+.s-dev-cmd input { flex: 1; font: inherit; color: #fff; background: #0e0f16; border: 1px solid #3f4360; border-radius: 4px; padding: 5px 8px; outline: none; }
+.s-dev-pill { position: fixed; left: 8px; top: 8px; z-index: 2147483000; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 12px; background: #e5484d; color: #fff;
+  font: bold 13px/24px system-ui, sans-serif; text-align: center; cursor: pointer; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4); }
+
+/* Summit Motion: the layer a sequence's spawned objects live in (above popups) */
+.s-motion { position: absolute; inset: 0; z-index: 500; pointer-events: none; }
+.s-motion.s-motion-skip { pointer-events: auto; cursor: pointer; }
+.s-motion .s-node { pointer-events: none; }
+.s-motion-flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+
+@font-face { font-family: 'Lilita'; src: url('assets/fonts/LilitaOne.woff2') format('woff2'); font-display: block; }
+:root { --c-primary: #3b82f6; --c-accent: #f59e0b; --c-background: #1e2235; --c-surface: #2b3150; --c-text: #ffffff; --c-muted: #a3abc8; --c-success: #34c759; --c-warning: #ffb020; --c-error: #ff4d4f; --c-disabled: #6b7080; }
+html, body { background: #2f9fbf; font-family: 'Lilita', system-ui, sans-serif; }
+.s-dim { background: #06263ab8; }
+/* Save the Child: scene parts, answer buttons, meter, effects */
+[data-id="answers"], [data-id="stage"], [data-id="demo"], [data-id="menuScene"], [data-id="failCroc"] { pointer-events: auto !important; }
+[data-id="menuScene"], [data-id="failCroc"] { pointer-events: none !important; }
+.stc-fill { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; user-select: none; -webkit-user-drag: none; }
+.stc-croc { position: absolute; pointer-events: none; }
+.stc-crocbob { position: absolute; inset: 0; animation: stc-bob 3.2s ease-in-out infinite; }
+@keyframes stc-bob { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(7px) rotate(-.4deg); } }
+.stc-swing { position: absolute; width: 0; height: 0; transform-origin: 0 0; animation: stc-swing 3.6s ease-in-out infinite; pointer-events: none; }
+@keyframes stc-swing { 0%, 100% { transform: rotate(2.2deg); } 50% { transform: rotate(-2.2deg); } }
+.stc-rope { position: absolute; left: -9px; top: 0; width: 18px; background: 0 0 / 18px 40px repeat-y; box-shadow: 2px 0 3px #0003; }
+.stc-child { position: absolute; transform-origin: 50% 0; }
+.stc-pulley { position: absolute; width: 96px; height: 96px; pointer-events: none; filter: drop-shadow(0 4px 4px #0006); }
+
+/* question card */
+.stc-ans { position: absolute; background: center / 100% 100% no-repeat; display: flex; align-items: center; justify-content: center; cursor: pointer;
+  user-select: none; touch-action: manipulation; }
+.stc-anstext { font: 50px/1.05 'Lilita', system-ui, sans-serif; color: #fff; text-shadow: 0 4px 0 #0005, 0 0 2px #0006; padding: 0 22px 12px; text-align: center; white-space: nowrap; }
+[data-id="timerFill"] { border-radius: 11px; width: 100%; background: linear-gradient(#8ef05a, #3fb51f); box-shadow: inset 0 3px 0 #fff6; }
+
+/* height meter */
+.stc-meterbar { position: absolute; left: 24px; top: 24px; width: 22px; height: 700px; border-radius: 11px; border: 4px solid #0c2a3a;
+  background: linear-gradient(#5fd46a, #f0d040 55%, #e2483a); box-shadow: 0 4px 0 #0004; }
+.stc-meterdot { position: absolute; left: 28px; width: 14px; height: 4px; margin-top: -2px; background: #0c2a3aaa; border-radius: 2px; }
+.stc-metergoal { position: absolute; left: 0; top: -54px; width: 70px; height: 59px; filter: drop-shadow(0 3px 0 #0005); }
+.stc-marker { position: absolute; left: -7px; width: 84px; height: 98px; filter: drop-shadow(0 4px 3px #0007); }
+
+/* hearts, toast, effects */
+.stc-hearts { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.stc-heart { object-fit: contain; filter: drop-shadow(0 4px 0 #0003); }
+.stc-toast { position: absolute; left: 50%; top: 330px; translate: -50% 0; z-index: 90; padding: 20px 48px 22px; border-radius: 44px; white-space: nowrap;
+  background: #0c2a3aee; color: #fff; font: 46px/1.2 'Lilita', system-ui, sans-serif; pointer-events: none; box-shadow: 0 8px 0 #0004; }
+.stc-float { position: absolute; width: 200px; text-align: center; font: 64px/1 'Lilita', system-ui, sans-serif; color: #ffe066;
+  text-shadow: 0 4px 0 #7a4a00, 0 0 3px #7a4a00; pointer-events: none; z-index: 60; }
+.stc-fx { position: absolute; pointer-events: none; z-index: 45; }
+.stc-tag { position: absolute; left: 0; top: 150px; width: 300px; text-align: center; font: 44px/1.1 'Lilita', system-ui, sans-serif; color: #fff;
+  padding: 14px 0; border-radius: 24px; }
+.stc-tagok { background: #3fb51f; box-shadow: 0 6px 0 #1f7a12; }
+.stc-tagbad { background: #e0362a; box-shadow: 0 6px 0 #8a1616; }

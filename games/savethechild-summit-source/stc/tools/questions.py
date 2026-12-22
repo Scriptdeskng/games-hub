@@ -1,0 +1,196 @@
+# Save the Child question bank -> data/questions.json. Maths questions are made by the game (scripts/main.js).
+# Each written question: text, the right answer first, then three wrong ones; d = difficulty 1 (easy) .. 3 (hard).
+import json, os
+GK = [  # (question, right, wrong1, wrong2, wrong3, difficulty)
+ ("How many legs does a spider have?", "8", "6", "10", "4", 1),
+ ("Which animal is known as the King of the Jungle?", "Lion", "Tiger", "Elephant", "Gorilla", 1),
+ ("What colour do you get by mixing blue and yellow?", "Green", "Purple", "Orange", "Brown", 1),
+ ("How many days are in a week?", "7", "5", "6", "8", 1),
+ ("Which planet do we live on?", "Earth", "Mars", "Venus", "Jupiter", 1),
+ ("What do bees make?", "Honey", "Milk", "Silk", "Wax paper", 1),
+ ("Which is the largest ocean on Earth?", "Pacific", "Atlantic", "Indian", "Arctic", 1),
+ ("How many continents are there?", "7", "5", "6", "8", 1),
+ ("What is frozen water called?", "Ice", "Steam", "Fog", "Dew", 1),
+ ("Which animal has a long trunk?", "Elephant", "Giraffe", "Rhino", "Hippo", 1),
+ ("Which is the tallest animal?", "Giraffe", "Elephant", "Camel", "Ostrich", 1),
+ ("How many hours are in a day?", "24", "12", "20", "36", 1),
+ ("What gas do plants take in from the air?", "Carbon dioxide", "Oxygen", "Helium", "Hydrogen", 2),
+ ("Which is the closest star to Earth?", "The Sun", "Sirius", "Polaris", "The Moon", 2),
+ ("How many sides does a hexagon have?", "6", "5", "7", "8", 1),
+ ("Which bird is a symbol of peace?", "Dove", "Eagle", "Crow", "Parrot", 1),
+ ("What is the capital city of Nigeria?", "Abuja", "Lagos", "Kano", "Ibadan", 1),
+ ("What is the capital city of Ghana?", "Accra", "Kumasi", "Lomé", "Tamale", 2),
+ ("What is the capital city of Kenya?", "Nairobi", "Mombasa", "Kampala", "Kisumu", 2),
+ ("What is the capital city of France?", "Paris", "Lyon", "Rome", "Madrid", 1),
+ ("What is the capital city of Japan?", "Tokyo", "Osaka", "Kyoto", "Seoul", 1),
+ ("What is the capital city of Egypt?", "Cairo", "Alexandria", "Luxor", "Tunis", 2),
+ ("What is the capital city of Canada?", "Ottawa", "Toronto", "Vancouver", "Montreal", 2),
+ ("What is the capital city of Australia?", "Canberra", "Sydney", "Melbourne", "Perth", 3),
+ ("Which South African city is the seat of government?", "Pretoria", "Durban", "Soweto", "Polokwane", 3),
+ ("Which is the longest river in Africa?", "Nile", "Niger", "Congo", "Zambezi", 2),
+ ("Which is the largest desert in Africa?", "Sahara", "Kalahari", "Namib", "Gobi", 2),
+ ("Which is the highest mountain in Africa?", "Kilimanjaro", "Mount Kenya", "Atlas", "Ruwenzori", 2),
+ ("Which is the highest mountain in the world?", "Everest", "Kilimanjaro", "K2", "Mont Blanc", 2),
+ ("Which country is shaped like a boot?", "Italy", "Spain", "Greece", "Chile", 2),
+ ("In which continent is Brazil?", "South America", "Africa", "Europe", "Asia", 1),
+ ("Which river flows through Nigeria and gives it its name?", "Niger", "Benue", "Nile", "Volta", 2),
+ ("How many players does a football team have on the pitch?", "11", "10", "9", "12", 1),
+ ("How many rings are on the Olympic flag?", "5", "4", "6", "7", 2),
+ ("In which sport do you hit a shuttlecock?", "Badminton", "Tennis", "Squash", "Volleyball", 2),
+ ("How many points is a basket from far out in basketball?", "3", "2", "4", "1", 2),
+ ("What is the largest planet in our solar system?", "Jupiter", "Saturn", "Earth", "Neptune", 2),
+ ("Which planet is known as the Red Planet?", "Mars", "Venus", "Mercury", "Saturn", 1),
+ ("Which planet has big bright rings?", "Saturn", "Mars", "Mercury", "Venus", 1),
+ ("Which planet is closest to the Sun?", "Mercury", "Venus", "Earth", "Mars", 2),
+ ("What do caterpillars turn into?", "Butterflies", "Bees", "Spiders", "Beetles", 1),
+ ("What is a baby frog called?", "Tadpole", "Cub", "Kid", "Chick", 1),
+ ("What is a baby cat called?", "Kitten", "Puppy", "Calf", "Foal", 1),
+ ("What is a baby horse called?", "Foal", "Calf", "Lamb", "Joey", 2),
+ ("What is a baby kangaroo called?", "Joey", "Kit", "Cub", "Fawn", 2),
+ ("Which animal is the largest on Earth?", "Blue whale", "Elephant", "Shark", "Giraffe", 2),
+ ("Which is the fastest land animal?", "Cheetah", "Lion", "Horse", "Antelope", 1),
+ ("Which animal can change colour to hide?", "Chameleon", "Zebra", "Rabbit", "Frog", 2),
+ ("How many legs does an insect have?", "6", "8", "4", "10", 2),
+ ("Which animal is a mammal?", "Dolphin", "Shark", "Crocodile", "Salmon", 2),
+ ("Which animal lays eggs?", "Crocodile", "Cow", "Dog", "Elephant", 1),
+ ("What do crocodiles mostly eat?", "Meat and fish", "Grass", "Fruit", "Leaves", 1),
+ ("Where do penguins mostly live?", "Antarctica", "The Sahara", "The Arctic", "The Amazon", 2),
+ ("What part of the plant takes in water from the soil?", "Roots", "Leaves", "Flowers", "Fruit", 1),
+ ("What do we call animals that eat only plants?", "Herbivores", "Carnivores", "Omnivores", "Predators", 2),
+ ("How many bones does an adult human have?", "206", "106", "306", "250", 3),
+ ("Which organ pumps blood around the body?", "Heart", "Lungs", "Liver", "Brain", 1),
+ ("Which organ do we use to breathe?", "Lungs", "Heart", "Stomach", "Kidneys", 1),
+ ("How many teeth does an adult usually have?", "32", "28", "24", "36", 3),
+ ("Which sense do we use our nose for?", "Smell", "Taste", "Touch", "Sight", 1),
+ ("What is the boiling point of water in °C?", "100", "50", "90", "212", 2),
+ ("What is the freezing point of water in °C?", "0", "10", "32", "-10", 2),
+ ("What force pulls things down to the ground?", "Gravity", "Magnetism", "Friction", "Wind", 2),
+ ("What do we call a scientist who studies rocks?", "Geologist", "Biologist", "Chemist", "Astronomer", 3),
+ ("Which metal is liquid at room temperature?", "Mercury", "Iron", "Gold", "Copper", 3),
+ ("What is H2O better known as?", "Water", "Salt", "Air", "Sugar", 2),
+ ("What gives plants their green colour?", "Chlorophyll", "Sunlight", "Water", "Soil", 3),
+ ("Which shape has three sides?", "Triangle", "Square", "Circle", "Pentagon", 1),
+ ("How many minutes are in an hour?", "60", "100", "30", "24", 1),
+ ("How many months have 31 days?", "7", "6", "5", "8", 3),
+ ("Which month comes after March?", "April", "May", "February", "June", 1),
+ ("How many seconds are in a minute?", "60", "100", "30", "90", 1),
+ ("How many years are in a century?", "100", "10", "1000", "50", 2),
+ ("How many years are in a decade?", "10", "100", "5", "12", 2),
+ ("Which is the shortest month of the year?", "February", "April", "June", "November", 1),
+ ("What do you call a word that means the opposite?", "Antonym", "Synonym", "Noun", "Verb", 3),
+ ("Who wrote 'Romeo and Juliet'?", "Shakespeare", "Dickens", "Chaucer", "Austen", 2),
+ ("Who painted the Mona Lisa?", "Leonardo da Vinci", "Picasso", "Van Gogh", "Michelangelo", 2),
+ ("Who wrote 'Things Fall Apart'?", "Chinua Achebe", "Wole Soyinka", "Ngugi wa Thiong'o", "Ben Okri", 2),
+ ("Which instrument has 88 keys?", "Piano", "Guitar", "Violin", "Trumpet", 2),
+ ("How many strings does a standard guitar have?", "6", "4", "5", "8", 2),
+ ("What do you call a person who flies a plane?", "Pilot", "Sailor", "Driver", "Captain", 1),
+ ("What do we call the meal eaten in the morning?", "Breakfast", "Lunch", "Dinner", "Supper", 1),
+ ("Which fruit is yellow and curved?", "Banana", "Apple", "Grape", "Cherry", 1),
+ ("Which vegetable is orange and long?", "Carrot", "Potato", "Cabbage", "Onion", 1),
+ ("What is jollof rice cooked with to make it red?", "Tomatoes", "Beans", "Milk", "Spinach", 1),
+ ("Which food is made from milk?", "Cheese", "Bread", "Rice", "Yam", 1),
+ ("How many wheels does a tricycle have?", "3", "2", "4", "1", 1),
+ ("What do you use to see things far away in the sky?", "Telescope", "Microscope", "Periscope", "Stethoscope", 2),
+ ("What does a thermometer measure?", "Temperature", "Weight", "Length", "Time", 2),
+ ("Which direction does the Sun rise from?", "East", "West", "North", "South", 2),
+ ("How many colours are in a rainbow?", "7", "5", "6", "8", 1),
+ ("Which is the coldest continent?", "Antarctica", "Europe", "Asia", "Africa", 2),
+ ("What is the largest country in Africa by area?", "Algeria", "Nigeria", "Egypt", "Sudan", 3),
+ ("What is the largest country in the world by area?", "Russia", "China", "Canada", "USA", 2),
+ ("Which country has the most people in Africa?", "Nigeria", "Egypt", "Ethiopia", "South Africa", 2),
+ ("Which is the largest lake in Africa?", "Lake Victoria", "Lake Chad", "Lake Volta", "Lake Malawi", 3),
+ ("Which ocean is to the west of Africa?", "Atlantic", "Indian", "Pacific", "Arctic", 2),
+ ("What is the currency of Nigeria?", "Naira", "Cedi", "Rand", "Shilling", 1),
+ ("What is the currency of Ghana?", "Cedi", "Naira", "Dollar", "Franc", 2),
+ ("What is the currency of the United Kingdom?", "Pound", "Euro", "Dollar", "Franc", 2),
+ ("Which animal is on the coat of arms of Nigeria?", "Horses", "Lions", "Elephants", "Leopards", 3),
+ ("What colour are the stripes on Nigeria's flag?", "Green and white", "Red and white", "Green and yellow", "Blue and white", 1),
+ ("Which country is home to the pyramids of Giza?", "Egypt", "Sudan", "Morocco", "Libya", 1),
+ ("Which animal is famous for its black and white stripes?", "Zebra", "Panda", "Tiger", "Skunk", 1),
+ ("Which animal sleeps hanging upside down?", "Bat", "Owl", "Monkey", "Sloth", 2),
+ ("Which bird cannot fly but runs very fast?", "Ostrich", "Eagle", "Pigeon", "Parrot", 1),
+ ("What do pandas mainly eat?", "Bamboo", "Fish", "Bananas", "Grass", 2),
+ ("Which sea creature has eight arms?", "Octopus", "Starfish", "Jellyfish", "Crab", 1),
+ ("How many hearts does an octopus have?", "3", "1", "2", "8", 3),
+ ("What is the hardest natural material?", "Diamond", "Gold", "Iron", "Granite", 3),
+ ("Which is the smallest prime number?", "2", "1", "3", "0", 3),
+ ("What is the name of our galaxy?", "Milky Way", "Andromeda", "Orion", "Big Dipper", 3),
+ ("Which planet is the hottest?", "Venus", "Mercury", "Mars", "Jupiter", 3),
+ ("What does a caterpillar make before it changes?", "Cocoon", "Nest", "Web", "Shell", 2),
+ ("What comes out of an erupting volcano as hot liquid rock?", "Lava", "Sand", "Mud", "Snow", 2),
+ ("Which tool is used to cut paper?", "Scissors", "Hammer", "Spoon", "Brush", 1),
+]
+OPP = [("hot", "cold"), ("big", "small"), ("fast", "slow"), ("happy", "sad"), ("up", "down"), ("open", "closed"), ("light", "dark"),
+       ("early", "late"), ("full", "empty"), ("strong", "weak"), ("tall", "short"), ("rich", "poor"), ("old", "young"), ("hard", "soft"),
+       ("wet", "dry"), ("clean", "dirty"), ("loud", "quiet"), ("near", "far"), ("thick", "thin"), ("heavy", "light"), ("push", "pull"),
+       ("win", "lose"), ("buy", "sell"), ("give", "take"), ("begin", "end"), ("brave", "afraid"), ("friend", "enemy"), ("always", "never"),
+       ("inside", "outside"), ("above", "below"), ("arrive", "leave"), ("remember", "forget"), ("accept", "refuse"), ("ancient", "modern"),
+       ("generous", "selfish"), ("increase", "decrease"), ("victory", "defeat"), ("artificial", "natural"), ("expand", "shrink"),
+       ("polite", "rude"), ("cheap", "expensive"), ("sharp", "blunt"), ("question", "answer"), ("asleep", "awake"), ("smooth", "rough"),
+       ("narrow", "wide"), ("safe", "dangerous"), ("simple", "complicated"), ("public", "private"), ("major", "minor")]
+SYN = [("big", "large"), ("small", "tiny"), ("happy", "glad"), ("fast", "quick"), ("begin", "start"), ("end", "finish"), ("shut", "close"),
+       ("smart", "clever"), ("angry", "cross"), ("scared", "afraid"), ("look", "see"), ("talk", "speak"), ("gift", "present"), ("rich", "wealthy"),
+       ("brave", "bold"), ("tired", "sleepy"), ("silent", "quiet"), ("huge", "giant"), ("easy", "simple"), ("shout", "yell"), ("jump", "leap"),
+       ("choose", "pick"), ("rapid", "swift"), ("help", "assist"), ("correct", "right"), ("fix", "repair"), ("journey", "trip"), ("ill", "sick")]
+SPELL = ["because", "beautiful", "friend", "necessary", "separate", "definitely", "receive", "believe", "calendar", "library", "February",
+         "Wednesday", "tomorrow", "different", "favourite", "government", "knowledge", "neighbour", "rhythm", "science", "special",
+         "surprise", "thought", "through", "weather", "whether", "address", "answer", "business", "chocolate", "dangerous", "environment",
+         "exercise", "language", "minute", "occasion", "parallel", "possible", "probably", "question", "restaurant", "sentence",
+         "temperature", "vegetable", "accommodate", "embarrass", "millennium", "conscience", "guarantee", "immediately"]
+# hand-made misspellings: each a believable slip
+MIS = {"because": ["becuase", "becouse", "beacause"], "beautiful": ["beautifull", "beutiful", "beatiful"], "friend": ["freind", "frend", "friand"],
+ "necessary": ["neccessary", "necesary", "neccesary"], "separate": ["seperate", "separete", "seperete"], "definitely": ["definately", "definitly", "defenitely"],
+ "receive": ["recieve", "receeve", "resieve"], "believe": ["beleive", "belive", "beleave"], "calendar": ["calender", "calandar", "callendar"],
+ "library": ["libary", "liberry", "librery"], "February": ["Febuary", "Feburary", "Februery"], "Wednesday": ["Wensday", "Wednsday", "Wedensday"],
+ "tomorrow": ["tommorow", "tomorow", "tommorrow"], "different": ["diffrent", "diferent", "differant"], "favourite": ["favorit", "favourit", "favoruite"],
+ "government": ["goverment", "governmant", "govermant"], "knowledge": ["knowlege", "knowladge", "nowledge"], "neighbour": ["nieghbour", "neighbur", "naibour"],
+ "rhythm": ["rythm", "rhythem", "rythym"], "science": ["sience", "scince", "sciense"], "special": ["speshal", "specail", "speacial"],
+ "surprise": ["suprise", "surprize", "surpise"], "thought": ["thougt", "thaught", "thougth"], "through": ["throught", "thrugh", "throgh"],
+ "weather": ["waether", "weathar", "weahter"], "whether": ["wheather", "whethar", "wheter"], "address": ["adress", "addres", "adddress"],
+ "answer": ["anser", "answar", "ansewr"], "business": ["buisness", "bussiness", "busness"], "chocolate": ["choclate", "chocolat", "chocolote"],
+ "dangerous": ["dangerus", "dangeros", "dangreous"], "environment": ["enviroment", "environmant", "envirnment"], "exercise": ["excercise", "exercize", "exersise"],
+ "language": ["langauge", "languege", "langwage"], "minute": ["minite", "minnute", "minut"], "occasion": ["ocassion", "occassion", "ocasion"],
+ "parallel": ["paralel", "parrallel", "parralel"], "possible": ["possable", "posible", "possibel"], "probably": ["probly", "probaly", "probabley"],
+ "question": ["questoin", "qestion", "quesion"], "restaurant": ["resturant", "restarant", "restaurent"], "sentence": ["sentance", "sentense", "sentnce"],
+ "temperature": ["temprature", "temperture", "temperatur"], "vegetable": ["vegtable", "vegetabel", "vegitable"], "accommodate": ["accomodate", "acommodate", "accommadate"],
+ "embarrass": ["embarass", "embarras", "emberrass"], "millennium": ["millenium", "milennium", "millenniam"], "conscience": ["concience", "conscence", "consience"],
+ "guarantee": ["garantee", "guarentee", "gaurantee"], "immediately": ["immediatly", "imediately", "immediatley"]}
+ODD = [  # odd one out: (odd, three that belong, what they are)
+ ("Carrot", ["Apple", "Mango", "Banana"], "fruits"), ("Shark", ["Lion", "Cow", "Goat"], "land mammals"), ("Table", ["Red", "Blue", "Green"], "colours"),
+ ("Moon", ["Mars", "Venus", "Saturn"], "planets"), ("Spoon", ["Dog", "Cat", "Horse"], "animals"), ("Piano", ["Football", "Tennis", "Boxing"], "sports"),
+ ("Square", ["Monday", "Friday", "Sunday"], "days"), ("Rose", ["Oak", "Palm", "Mango tree"], "trees"), ("Ten", ["Two", "Four", "Eight"], "powers of two"),
+ ("Nine", ["Two", "Four", "Six"], "even numbers"), ("Spider", ["Ant", "Bee", "Beetle"], "insects"), ("Bat", ["Eagle", "Owl", "Parrot"], "birds"),
+ ("Whale", ["Shark", "Tuna", "Salmon"], "fish"), ("Kano", ["Ghana", "Kenya", "Egypt"], "countries"), ("Lagos", ["Paris", "Abuja", "Tokyo"], "capital cities"),
+ ("Bus", ["Boat", "Ship", "Canoe"], "water transport"), ("Pencil", ["Shirt", "Trousers", "Skirt"], "clothes"), ("Run", ["Happy", "Tall", "Green"], "adjectives"),
+ ("Quickly", ["Jump", "Swim", "Write"], "verbs"), ("Gold", ["Water", "Juice", "Milk"], "liquids"), ("Drum", ["Eye", "Ear", "Nose"], "body parts"),
+ ("Cube", ["Circle", "Square", "Triangle"], "flat shapes"), ("Kilogram", ["Metre", "Kilometre", "Centimetre"], "lengths"), ("Hour", ["Litre", "Gallon", "Pint"], "volumes"),
+ ("Snake", ["Frog", "Toad", "Newt"], "amphibians"), ("Tomato", ["Potato", "Yam", "Cassava"], "root crops"), ("Glass", ["Iron", "Copper", "Silver"], "metals"),
+ ("July", ["Spring", "Summer", "Winter"], "seasons"), ("Lion", ["Cow", "Goat", "Sheep"], "farm animals"), ("Seven", ["Three", "Five", "Eleven"], "... no: all primes"),
+]
+ODD = [o for o in ODD if '...' not in o[2]]
+out = {'gk': [{'q': q, 'a': [a, b, c, d], 'd': lv} for q, a, b, c, d, lv in GK]}
+# wrong options are picked here, not in the game, so none of them can also be right
+import random
+GROUP = {}
+for g in [['small', 'short', 'thin', 'narrow', 'minor', 'tiny'], ['down', 'below'], ['young', 'modern'], ['late', 'slow'], ['lose', 'defeat'],
+          ['decrease', 'shrink'], ['closed', 'close'], ['quiet', 'silent'], ['afraid', 'scared'], ['end', 'finish', 'leave'], ['weak', 'soft'], ['sad', 'angry', 'cross']]:
+    for w in g: GROUP[w] = g[0]
+grp = lambda w: GROUP.get(w, w)
+rnd = random.Random(21)
+def wrongs(w, ans, pool, n=3):
+    c = sorted({p for p in pool if grp(p) != grp(ans) and p != w and grp(p) != grp(w)})
+    rnd.shuffle(c); return c[:n]
+opp_ans = [b for _, b in OPP]
+out['opp'] = [{'w': a, 'a': [b] + wrongs(a, b, opp_ans)} for a, b in OPP]
+syn_pool = opp_ans + [b for _, b in SYN]
+# a synonym question's wrong options must not mean the same as the word either
+SAME = {a: {a, b} for a, b in SYN}
+out['syn'] = [{'w': a, 'a': [b] + wrongs(a, b, [p for p in syn_pool if p not in SAME[a] and p not in ('large', 'giant', 'huge', 'bold', 'glad')])} for a, b in SYN]
+out['spell'] = [{'w': w, 'x': MIS[w]} for w in SPELL]
+out['odd'] = [{'odd': o, 'in': i, 'what': w} for o, i, w in ODD]
+os.makedirs('/home/claude/stc/data', exist_ok=True)
+json.dump(out, open('/home/claude/stc/data/questions.json', 'w'), ensure_ascii=False)
+# checks: no duplicate options, the right answer isn't among the wrong ones, misspellings differ from the word
+for q in out['gk']: assert len(set(q['a'])) == 4, q
+for s in out['spell']: assert s['w'] not in s['x'] and len(set(s['x'])) == 3, s
+print({k: len(v) for k, v in out.items()})

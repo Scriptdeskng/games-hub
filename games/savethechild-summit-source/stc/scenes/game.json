@@ -1,0 +1,266 @@
+{
+ "kind": "screen",
+ "background": {
+  "color": "#2f9fbf"
+ },
+ "preview": {
+  "level": 12,
+  "coins": 150,
+  "category": "MATHS",
+  "qnum": "QUESTION 3",
+  "question": "What is 7 × 8?"
+ },
+ "objects": [
+  {
+   "type": "sprite",
+   "id": "bg",
+   "src": "assets/bg/scene.jpg",
+   "x": 0,
+   "y": 0,
+   "w": null,
+   "h": null,
+   "fit": "cover",
+   "anchor": "stretch",
+   "style": {
+    "width": "100%",
+    "height": "100%"
+   }
+  },
+  {
+   "type": "group",
+   "id": "stage",
+   "x": 0,
+   "y": 0,
+   "w": 1080,
+   "h": 1240,
+   "children": []
+  },
+  {
+   "type": "group",
+   "id": "meter",
+   "x": 980,
+   "y": 330,
+   "w": 70,
+   "h": 760,
+   "children": []
+  },
+  {
+   "type": "group",
+   "id": "hud",
+   "x": 0,
+   "y": 0,
+   "w": 1080,
+   "h": 160,
+   "children": [
+    {
+     "type": "button",
+     "id": "pauseBtn",
+     "skin": "roundBlue",
+     "x": 36,
+     "y": 30,
+     "w": 110,
+     "h": 122,
+     "onTap": "call:pause",
+     "anchor": "top-left",
+     "icon": {
+      "src": "assets/icons/ic_setting.png",
+      "scale": 0.6
+     }
+    },
+    {
+     "type": "nine",
+     "id": "levelPill",
+     "src": "assets/ui/panel_navy.png",
+     "slice": [
+      25,
+      25,
+      37,
+      25
+     ],
+     "border": [
+      20,
+      20,
+      30,
+      20
+     ],
+     "x": 390,
+     "y": 40,
+     "w": 300,
+     "h": 96,
+     "anchor": "top",
+     "children": [
+      {
+       "type": "text",
+       "id": "levelLabel",
+       "text": "LEVEL {{level}}",
+       "x": 10,
+       "y": 8,
+       "w": 280,
+       "h": 80,
+       "textStyle": "hud",
+       "size": 48
+      }
+     ]
+    },
+    {
+     "type": "nine",
+     "id": "coinBar",
+     "src": "assets/ui/panel_navy.png",
+     "slice": [
+      25,
+      25,
+      37,
+      25
+     ],
+     "border": [
+      22,
+      22,
+      33,
+      22
+     ],
+     "x": 750,
+     "y": 40,
+     "w": 290,
+     "h": 104,
+     "children": [
+      {
+       "type": "sprite",
+       "id": "coinIcon",
+       "src": "assets/icons/coin.png",
+       "x": -18,
+       "y": -4,
+       "w": 112,
+       "h": 112
+      },
+      {
+       "type": "text",
+       "id": "coinText",
+       "text": "{{coins}}",
+       "x": 92,
+       "y": 12,
+       "w": 176,
+       "h": 80,
+       "textStyle": "hud",
+       "align": "center"
+      }
+     ],
+     "anchor": "top-right"
+    }
+   ],
+   "anchor": "stretch-x top"
+  },
+  {
+   "type": "group",
+   "id": "quiz",
+   "x": 30,
+   "y": 1230,
+   "w": 1020,
+   "h": 660,
+   "children": [
+    {
+     "type": "nine",
+     "id": "card",
+     "src": "assets/ui/card_white.png",
+     "slice": [
+      24,
+      24,
+      32,
+      24
+     ],
+     "border": [
+      38,
+      38,
+      51,
+      38
+     ],
+     "x": 0,
+     "y": 40,
+     "w": 1020,
+     "h": 620
+    },
+    {
+     "type": "sprite",
+     "id": "flag",
+     "src": "assets/ui/flag_blue.png",
+     "x": 330,
+     "y": 0,
+     "w": 360,
+     "h": 128
+    },
+    {
+     "type": "text",
+     "id": "catLabel",
+     "text": "{{category}}",
+     "x": 330,
+     "y": 16,
+     "w": 360,
+     "h": 80,
+     "textStyle": "head",
+     "size": 46
+    },
+    {
+     "type": "nine",
+     "id": "timerBack",
+     "src": "assets/ui/panel_navy.png",
+     "slice": [
+      25,
+      25,
+      37,
+      25
+     ],
+     "border": [
+      12,
+      12,
+      18,
+      12
+     ],
+     "x": 60,
+     "y": 150,
+     "w": 900,
+     "h": 40,
+     "children": [
+      {
+       "type": "group",
+       "id": "timerFill",
+       "x": 8,
+       "y": 7,
+       "w": 884,
+       "h": 22,
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "sprite",
+     "id": "timerIcon",
+     "src": "assets/icons/timer.png",
+     "x": 22,
+     "y": 134,
+     "w": 62,
+     "h": 70
+    },
+    {
+     "type": "text",
+     "id": "qText",
+     "text": "{{question}}",
+     "x": 60,
+     "y": 200,
+     "w": 900,
+     "h": 190,
+     "textStyle": "q",
+     "overflow": "shrink"
+    },
+    {
+     "type": "group",
+     "id": "answers",
+     "x": 30,
+     "y": 400,
+     "w": 960,
+     "h": 240,
+     "children": []
+    }
+   ],
+   "anchor": "bottom"
+  }
+ ]
+}
